@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kaporta & Hasar Takip Paneli</title>
+<title>ORSA OTO KAPORTA ATÖLYESİ TAKİP</title>
 <style>
 :root{
   --bg:#eef2f7;
@@ -28,8 +28,13 @@ body{background:var(--bg);color:var(--text);padding:18px;min-height:100vh}
 }
 .brand-area{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .brand-logo{width:40px;height:40px;border-radius:11px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:1.2rem}
-.brand-area h1{font-size:1.25rem;font-weight:800;letter-spacing:-.2px}
-.brand-area p{color:#cbd5e1;font-size:.8rem;margin-top:2px;font-weight:600}
+.brand-area h1{font-size:1.22rem;font-weight:800;letter-spacing:-.2px}
+.brand-area p{color:#cbd5e1;font-size:.82rem;margin-top:3px;font-weight:600}
+.clock-pill{
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);
+  padding:8px 14px;border-radius:11px;font-size:.84rem;font-weight:800;
+  display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
+}
 .header-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 
 .workspace-bar{
@@ -39,7 +44,7 @@ body{background:var(--bg);color:var(--text);padding:18px;min-height:100vh}
   flex-wrap:wrap;gap:12px;box-shadow:var(--sh);margin-bottom:18px;
 }
 .tab-group{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.tab-btn{background:#f1f5f9;color:#475569;border:1.5px solid transparent;padding:9px 16px;border-radius:10px;font-weight:800;font-size:.84rem}
+.tab-btn{background:#f1f5f9;color:#475569;border:1.5px solid transparent;padding:9px 15px;border-radius:10px;font-weight:800;font-size:.84rem}
 .tab-btn:hover{background:#e2e8f0;color:#0f172a}
 .tab-btn.active{background:#1d4ed8;color:#fff;box-shadow:0 4px 12px rgba(29,78,216,.24)}
 .tab-count{background:rgba(15,23,42,.1);padding:2px 8px;border-radius:999px;font-size:.73rem}
@@ -83,26 +88,37 @@ body.admin .viewer-only{display:none!important}
 .btn-next-step.is-deliver{background:#dcfce7;color:#166534;border-color:#86efac}
 .btn-next-step.is-deliver:hover{background:#bbf7d0}
 
-.stage-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px;margin-bottom:18px}
-.stage-tile{
-  background:var(--surface);border:1.5px solid var(--border);
-  border-radius:14px;padding:14px 16px;box-shadow:var(--sh);
-  cursor:pointer;transition:all .18s ease;display:flex;
-  flex-direction:column;justify-content:space-between;gap:10px;
-  position:relative;overflow:hidden;
+/* Ana Dashboard Kompakt Alt Alta Modüller & Tek Özet Kart */
+.dashboard-stack{display:flex;flex-direction:column;gap:10px;max-width:780px;margin:0 auto 20px}
+.repair-summary-box{
+  background:var(--surface);border:1.5px solid var(--border);border-left:5px solid #2563eb;
+  border-radius:12px;padding:12px 16px;box-shadow:var(--sh);
+  display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;
+  transition:all .16s ease;
 }
-.stage-tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--tile-accent,#2563eb)}
-.stage-tile:hover{transform:translateY(-2px);box-shadow:var(--sh2)}
-.stage-tile.active-card{border-color:var(--tile-accent,#2563eb);background:#f8fbff;box-shadow:0 10px 24px rgba(37,99,235,.14)}
-.stage-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.stage-name{font-size:.86rem;font-weight:800;color:#1e293b;line-height:1.25}
-.stage-count-box{min-width:42px;height:34px;padding:0 10px;border-radius:9px;background:var(--tile-accent,#2563eb);color:#fff;font-size:1.15rem;font-weight:900;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(15,23,42,.14)}
-.stage-sub{font-size:.75rem;color:var(--muted);font-weight:600}
-.tile-approval{--tile-accent:#d97706}
-.tile-parts{--tile-accent:#db2777}
-.tile-repair{--tile-accent:#2563eb}
-.tile-late{--tile-accent:#dc2626}
-.tile-delivered{--tile-accent:#475569}
+.repair-summary-box:hover{background:#f8fbff;box-shadow:var(--sh2)}
+.repair-summary-title{font-size:.9rem;font-weight:800;color:#0f172a}
+.repair-summary-sub{font-size:.75rem;color:var(--muted);font-weight:600;margin-top:2px}
+.repair-summary-badge{
+  background:#2563eb;color:#fff;font-size:1.05rem;font-weight:900;
+  min-width:40px;height:34px;padding:0 11px;border-radius:9px;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.module-card{
+  background:var(--surface);border:1.5px solid var(--border);border-left:5px solid var(--m-accent,#2563eb);
+  border-radius:12px;padding:11px 16px;box-shadow:var(--sh);
+  display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;
+  transition:all .16s ease;
+}
+.module-card:hover{transform:translateX(2px);box-shadow:var(--sh2);background:#f8fbff}
+.module-left{display:flex;align-items:center;gap:12px}
+.module-icon{
+  width:34px;height:34px;border-radius:9px;background:#eff6ff;color:var(--m-accent,#2563eb);
+  display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:800;flex-shrink:0;
+}
+.module-name{font-size:.9rem;font-weight:800;color:#0f172a}
+.module-desc{font-size:.75rem;color:var(--muted);font-weight:600}
+.module-arrow{font-size:.82rem;font-weight:800;color:var(--m-accent,#2563eb);white-space:nowrap}
 
 .dup-alert{display:none;margin-top:6px;padding:8px 11px;border-radius:9px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;font-size:.78rem;font-weight:700;line-height:1.35}
 .dup-alert.visible{display:block}
@@ -117,7 +133,7 @@ body.admin .viewer-only{display:none!important}
 .month-header{background:#f1f5f9;padding:14px 20px;border-bottom:1.5px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
 .month-title{font-weight:800}
 .month-pill{background:#dbeafe;color:#1d4ed8;font-weight:800;font-size:.78rem;padding:5px 12px;border-radius:999px}
-.empty-state{background:var(--surface);border-radius:16px;border:1px solid var(--border);padding:36px 24px;text-align:center;color:var(--muted);font-weight:600}
+.empty-state{background:var(--surface);border-radius:16px;border:1px solid var(--border);padding:32px 24px;text-align:center;color:var(--muted);font-weight:600}
 .table-wrapper{background:var(--surface);border-radius:16px;border:1px solid var(--border);overflow-x:auto;box-shadow:var(--sh2)}
 .month-group .table-wrapper{border:none;border-radius:0;box-shadow:none}
 table{width:100%;border-collapse:collapse;text-align:left;font-size:.88rem}
@@ -149,6 +165,52 @@ tbody tr:hover{background:#f3f7ff;box-shadow:inset 3px 0 0 #3b82f6}
 .st-devam{background:#dbeafe;color:#1e40af;border-color:#bfdbfe}
 .st-kontrol{background:#dcfce7;color:#166534;border-color:#bbf7d0}
 .st-teslim{background:#f1f5f9;color:#334155;border-color:#cbd5e1}
+
+/* Personel & Takvim Stilleri */
+.staff-layout{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;margin-bottom:22px}
+.panel-box{background:var(--surface);border:1.5px solid var(--border);border-radius:16px;padding:18px;box-shadow:var(--sh)}
+.panel-box h3{font-size:1rem;font-weight:800;margin-bottom:12px;color:#0f172a;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.staff-add-form{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;margin-bottom:14px}
+.staff-add-form input,.staff-add-form select{padding:9px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:.86rem;outline:none;background:#fff}
+.staff-row{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:10px 12px;border:1px solid #e2e8f0;border-radius:11px;margin-bottom:8px;background:#f8fafc;
+}
+.staff-meta strong{font-size:.9rem;color:#0f172a}
+.staff-role-tag{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;font-size:.72rem;font-weight:800;background:#e0e7ff;color:#1d4ed8}
+.staff-today-status{font-size:.75rem;font-weight:700;color:#475569;margin-top:3px}
+.att-btns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.btn-att-now{background:#0284c7;color:#fff;padding:6px 10px;font-size:.76rem;border-radius:8px}
+.btn-att-ontime{background:#059669;color:#fff;padding:6px 10px;font-size:.76rem;border-radius:8px}
+.btn-att-absent{background:#e11d48;color:#fff;padding:6px 10px;font-size:.76rem;border-radius:8px}
+
+.cal-header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.cal-header select,.cal-header input{padding:7px 11px;border:1.5px solid #cbd5e1;border-radius:9px;font-size:.84rem;font-weight:700;background:#fff}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:14px}
+.cal-dow{text-align:center;font-size:.72rem;font-weight:800;color:var(--muted);padding:4px 0}
+.cal-day{
+  min-height:54px;border:1.5px solid #e2e8f0;border-radius:10px;padding:6px;
+  background:#fff;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;
+  transition:all .14s ease;
+}
+.cal-day:hover{border-color:#2563eb;background:#f8fbff}
+.cal-day.empty{background:transparent;border-color:transparent;cursor:default}
+.cal-day.selected{border-color:#1d4ed8;background:#eff6ff;box-shadow:0 0 0 2px rgba(37,99,235,.2)}
+.cal-day-num{font-size:.8rem;font-weight:800;color:#0f172a}
+.cal-day-dots{font-size:.68rem;font-weight:800;line-height:1.2}
+.dot-ok{color:#047857}
+.dot-no{color:#be123c}
+
+.day-detail-box{border-top:1.5px solid var(--border);padding-top:12px}
+.day-detail-title{font-size:.9rem;font-weight:800;margin-bottom:10px;color:#1e3a8a}
+.detail-item{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:8px 12px;border-radius:9px;background:#f8fafc;border:1px solid #e2e8f0;margin-bottom:7px;font-size:.84rem;
+}
+.badge-time{background:#dcfce7;color:#166534;padding:3px 9px;border-radius:999px;font-weight:800;font-size:.75rem}
+.badge-absent{background:#ffe4e6;color:#9f1239;padding:3px 9px;border-radius:999px;font-weight:800;font-size:.75rem}
+.badge-none{background:#f1f5f9;color:#64748b;padding:3px 9px;border-radius:999px;font-weight:700;font-size:.75rem}
+
 .modal-backdrop{display:none;position:fixed;inset:0;background:rgba(15,23,42,.6);justify-content:center;align-items:center;padding:16px;z-index:100}
 .modal{background:#fff;width:100%;max-width:620px;border-radius:18px;padding:26px;max-height:92vh;overflow:auto}
 .modal h2{margin-bottom:18px;font-size:1.25rem;font-weight:800}
@@ -158,7 +220,8 @@ tbody tr:hover{background:#f3f7ff;box-shadow:inset 3px 0 0 #3b82f6}
 .form-group label{font-size:.8rem;font-weight:700;color:#334155}
 .form-group input,.form-group select,.form-group textarea{padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:.9rem;outline:none}
 .modal-footer{margin-top:22px;display:flex;justify-content:flex-end;gap:10px}
-@media(max-width:600px){.form-grid{grid-template-columns:1fr}}
+@media(max-width:900px){.staff-layout{grid-template-columns:1fr}}
+@media(max-width:600px){.form-grid,.staff-add-form{grid-template-columns:1fr}}
 @media print{
 .header-actions,.workspace-bar,.toolbar,.btn-small,.btn-icon-edit,.btn-wa,.btn-start-repair,.btn-next-step,.date-input,.mini-x,
 .admin-only,body.admin .admin-only,body.admin td.admin-only,body.admin th.admin-only,body.admin div.admin-only{display:none!important}
@@ -211,18 +274,22 @@ const FILTER_LABELS = {
   "ALL_INC": "Tüm Kayıtlar"
 };
 
-let vehicles = [], archivedVehicles = [], lastResetMonth = null;
+let vehicles = [], archivedVehicles = [], staffList = [], attendanceMap = {}, lastResetMonth = null;
 let vehiclesLoaded = false, metaLoaded = false, isAdmin = false;
-let activeTab = "current", editingDescKey = null, editingDeliveryKey = null, rolloverBusy = false, renderScheduled = false;
+let activeTab = "dashboard", editingDescKey = null, editingDeliveryKey = null, rolloverBusy = false, renderScheduled = false;
+let selectedCalendarDate = todayIso(), calendarYM = curYM();
 
 const vehiclesRef = ref(db, "vehicles");
 const metaRef = ref(db, "meta/lastResetMonth");
+const staffRef = ref(db, "staff");
+const attendanceRef = ref(db, "attendance");
 
 const $ = id => document.getElementById(id);
 const pad = n => String(n).padStart(2, "0");
 const curYM = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}`; };
 const todayTr = () => { const d = new Date(); return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}`; };
 const todayIso = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+const nowHHMM = () => { const d = new Date(); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
 const parseIso = i => { const p = (i || "").split("-"); return p.length === 3 ? new Date(+p[0], +p[1] - 1, +p[2]) : null; };
 const dayDiff = (a, b) => Math.round((b - a) / 864e5);
 const esc = t => t ? t.toString().replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;") : "";
@@ -233,7 +300,7 @@ const normPlate = p => (p || "").toUpperCase().replace(/\s+/g, "");
 function ymFromDelivery(t) { const p = (t || "").split("."); return p.length === 3 && p[2].length === 4 ? `${p[2]}-${p[1].padStart(2, "0")}` : curYM(); }
 function ymLabel(ym) { if (!ym || !ym.includes("-")) return "Diğer Dönem"; const [y, m] = ym.split("-"); return `${MONTHS_TR[+m - 1] || m} ${y}`; }
 
-const safe = p => Promise.resolve(p).catch(e => { console.error(e); alert("Kayıt yapılamadı: " + (e && e.message ? e.message : e) + "\nGiriş yapmış olduğunuzdan emin olun."); });
+const safe = p => Promise.resolve(p).catch(e => { console.error(e); alert("Kayıt yapılamadı: " + (e && e.message ? e.message : e) + "\nYönetici girişi yaptığınızdan emin olun."); });
 
 function clean(v) {
   return {
@@ -253,6 +320,14 @@ function softRender() {
     renderScheduled = false;
     renderAll();
   });
+}
+
+function updateClock() {
+  const now = new Date();
+  const dateStr = now.toLocaleDateString("tr-TR", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+  const timeStr = now.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  if ($("currentDateText")) $("currentDateText").textContent = "Atölye Durum Raporu • " + dateStr;
+  if ($("liveClockText")) $("liveClockText").textContent = `🕒 ${timeStr} • ${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${now.getFullYear()}`;
 }
 
 /* Giriş / çıkış */
@@ -319,15 +394,180 @@ onValue(ref(db, "archived_vehicles"), snap => {
   archivedVehicles = d ? Object.keys(d).map(k => ({ firebaseKey: k, ...d[k] })) : [];
   softRender();
 });
+onValue(staffRef, snap => {
+  const d = snap.val();
+  staffList = d ? Object.keys(d).map(k => ({ id: k, ...d[k] })) : [];
+  softRender();
+});
+onValue(attendanceRef, snap => {
+  attendanceMap = snap.val() || {};
+  softRender();
+});
 
 window.switchTab = function (tab) {
-  activeTab = tab; editingDeliveryKey = null;
+  activeTab = tab;
+  editingDeliveryKey = null;
+  $("tabDashboardBtn").classList.toggle("active", tab === "dashboard");
   $("tabCurrentBtn").classList.toggle("active", tab === "current");
+  $("tabStaffBtn").classList.toggle("active", tab === "staff");
   $("tabArchiveBtn").classList.toggle("active", tab === "archive");
+
+  $("dashboardTabSection").style.display = tab === "dashboard" ? "block" : "none";
   $("currentTabSection").style.display = tab === "current" ? "block" : "none";
+  $("staffTabSection").style.display = tab === "staff" ? "block" : "none";
   $("archiveTabSection").style.display = tab === "archive" ? "block" : "none";
   renderAll();
 };
+
+window.openRepairListFromDashboard = function () {
+  $("statusFilter").value = "ONARIM DEVAM EDİYOR";
+  window.switchTab("current");
+};
+
+/* Personel Ekleme, Silme & Hızlı İşe Giriş */
+window.addStaffMember = function (e) {
+  e.preventDefault();
+  if (!isAdmin) { alert("Personel eklemek için yönetici girişi yapın."); return; }
+  const adSoyad = $("s_adsoyad").value.trim().toUpperCase();
+  const gorev = $("s_gorev").value.trim();
+  if (!adSoyad || !gorev) return;
+  safe(set(push(staffRef), { adSoyad, gorev, createdAt: Date.now() }));
+  $("staffAddForm").reset();
+};
+
+window.deleteStaffMember = function (staffId) {
+  if (!isAdmin) return;
+  if (confirm("Bu personeli listeden silmek istediğinize emin misiniz?")) {
+    safe(remove(ref(db, `staff/${staffId}`)));
+  }
+};
+
+window.markAttendance = function (staffId, mode) {
+  if (!isAdmin) { alert("Yoklama işlemek için yönetici girişi yapın."); return; }
+  const targetDate = $("attTargetDate")?.value || todayIso();
+  selectedCalendarDate = targetDate;
+  calendarYM = targetDate.slice(0, 7);
+  if ($("calMonthSelect")) $("calMonthSelect").value = calendarYM;
+
+  let payload;
+  if (mode === "now") {
+    payload = { status: "geldi", time: nowHHMM(), updatedAt: Date.now() };
+  } else if (mode === "ontime") {
+    payload = { status: "geldi", time: "08:30", updatedAt: Date.now() };
+  } else if (mode === "absent") {
+    payload = { status: "gelmedi", time: "", updatedAt: Date.now() };
+  }
+  safe(set(ref(db, `attendance/${targetDate}/${staffId}`), payload));
+};
+
+function renderStaffAndCalendar() {
+  const targetDate = $("attTargetDate")?.value || todayIso();
+  const dayAtt = attendanceMap[targetDate] || {};
+
+  const listEl = $("staffListContainer");
+  if (!staffList.length) {
+    listEl.innerHTML = `<div class="empty-state">Henüz personel eklenmemiş.</div>`;
+  } else {
+    listEl.innerHTML = staffList.map(s => {
+      const rec = dayAtt[s.id];
+      let statusLabel = "Bugün / Seçili gün için kayıt girilmedi";
+      if (rec) {
+        statusLabel = rec.status === "geldi"
+          ? `✅ İşe Geldi — Saat: ${esc(rec.time || "08:30")} (${fmt(targetDate)})`
+          : `❌ İşe Gelmedi (${fmt(targetDate)})`;
+      }
+      return `
+        <div class="staff-row">
+          <div class="staff-meta">
+            <div><strong>${esc(s.adSoyad)}</strong><span class="staff-role-tag">${esc(s.gorev)}</span></div>
+            <div class="staff-today-status">${statusLabel}</div>
+          </div>
+          <div class="att-btns admin-only">
+            <button type="button" class="btn-att-now" onclick="window.markAttendance('${s.id}','now')">🕒 İşe Geldi</button>
+            <button type="button" class="btn-att-ontime" onclick="window.markAttendance('${s.id}','ontime')">⏱ Zamanında Geldi (08:30)</button>
+            <button type="button" class="btn-att-absent" onclick="window.markAttendance('${s.id}','absent')">✖ Gelmedi</button>
+            <button type="button" class="btn-danger" onclick="window.deleteStaffMember('${s.id}')">Sil</button>
+          </div>
+        </div>`;
+    }).join("");
+  }
+
+  /* Aylık Takvim */
+  const monthSel = $("calMonthSelect");
+  const monthsSet = new Set([curYM(), calendarYM, ...Object.keys(attendanceMap).map(d => d.slice(0, 7))]);
+  const sortedMonths = [...monthsSet].filter(Boolean).sort((a, b) => b.localeCompare(a));
+  if (monthSel) {
+    monthSel.innerHTML = sortedMonths.map(m => `<option value="${m}" ${m === calendarYM ? "selected" : ""}>${esc(ymLabel(m))}</option>`).join("");
+  }
+
+  const [yStr, mStr] = calendarYM.split("-");
+  const year = +yStr, monthIdx = +mStr - 1;
+  const firstDay = new Date(year, monthIdx, 1);
+  const lastDay = new Date(year, monthIdx + 1, 0);
+  const startOffset = (firstDay.getDay() + 6) % 7; // Pazartesi = 0
+
+  const dows = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"];
+  let calHtml = dows.map(d => `<div class="cal-dow">${d}</div>`).join("");
+  for (let i = 0; i < startOffset; i++) {
+    calHtml += `<div class="cal-day empty"></div>`;
+  }
+
+  for (let day = 1; day <= lastDay.getDate(); day++) {
+    const iso = `${year}-${pad(monthIdx + 1)}-${pad(day)}`;
+    const recMap = attendanceMap[iso] || {};
+    const arrivedCount = Object.values(recMap).filter(x => x && x.status === "geldi").length;
+    const absentCount = Object.values(recMap).filter(x => x && x.status === "gelmedi").length;
+    const isSel = iso === selectedCalendarDate ? "selected" : "";
+    calHtml += `
+      <div class="cal-day ${isSel}" onclick="window.selectCalendarDay('${iso}')">
+        <span class="cal-day-num">${day}</span>
+        <div class="cal-day-dots">
+          ${arrivedCount ? `<div class="dot-ok">● ${arrivedCount} geldi</div>` : ""}
+          ${absentCount ? `<div class="dot-no">● ${absentCount} gelmedi</div>` : ""}
+        </div>
+      </div>`;
+  }
+  $("calendarGrid").innerHTML = calHtml;
+  renderSelectedDayDetail();
+}
+
+window.changeCalendarMonth = function (ym) {
+  calendarYM = ym;
+  selectedCalendarDate = `${ym}-01`;
+  renderStaffAndCalendar();
+};
+
+window.selectCalendarDay = function (iso) {
+  selectedCalendarDate = iso;
+  if ($("attTargetDate")) $("attTargetDate").value = iso;
+  renderStaffAndCalendar();
+};
+
+function renderSelectedDayDetail() {
+  const detailBox = $("selectedDayDetail");
+  const recMap = attendanceMap[selectedCalendarDate] || {};
+  $("selectedDayTitle").textContent = `📅 ${fmt(selectedCalendarDate)} — Personel Giriş Durumu`;
+
+  if (!staffList.length) {
+    detailBox.innerHTML = `<div class="empty-state">Kayıtlı personel bulunmuyor.</div>`;
+    return;
+  }
+
+  detailBox.innerHTML = staffList.map(s => {
+    const r = recMap[s.id];
+    let badgeHtml = `<span class="badge-none">Kayıt Yok</span>`;
+    if (r && r.status === "geldi") {
+      badgeHtml = `<span class="badge-time">Giriş Saati: ${esc(r.time || "08:30")}</span>`;
+    } else if (r && r.status === "gelmedi") {
+      badgeHtml = `<span class="badge-absent">İşe Gelmedi</span>`;
+    }
+    return `
+      <div class="detail-item">
+        <div><strong>${esc(s.adSoyad)}</strong> <span class="staff-role-tag">${esc(s.gorev)}</span></div>
+        <div>${badgeHtml}</div>
+      </div>`;
+  }).join("");
+}
 
 /* Gün sayacı, gecikme, sıralama */
 function serviceDaysCount(v) {
@@ -413,7 +653,6 @@ function deliveryCell(v, col) {
 /* Filtre, istatistik */
 function syncActiveCard() {
   const val = $("statusFilter").value;
-  document.querySelectorAll(".stage-tile").forEach(c => c.classList.toggle("active-card", c.dataset.filter === val));
   const pill = $("activeFilterPill");
   if (activeTab === "current" && val !== "ALL") {
     $("activeFilterText").textContent = "Filtre: " + (FILTER_LABELS[val] || val);
@@ -422,7 +661,6 @@ function syncActiveCard() {
     pill.classList.remove("visible");
   }
 }
-window.selectGroupFilter = function (f) { const s = $("statusFilter"); s.value = s.value === f ? "ALL" : f; renderAll(); };
 window.resetFilters = function () {
   $("searchInput").value = "";
   $("statusFilter").value = "ALL";
@@ -442,18 +680,10 @@ function updateInsuranceDropdown() {
   sel.value = cur;
 }
 function updateStats() {
-  const n = s => vehicles.filter(v => v.surec === s).length;
-  const modul = n("MODÜL ONAY BEKLİYOR"), eksper = n("EKSPER ONAYI BEKLİYOR");
-  const randevu = n("ONARIM RANDEVUSU VERİLDİ"), onarim = n("ONARIM DEVAM EDİYOR"), kontrol = n("SON KONTROLDE");
-  $("statApproval").textContent = modul + eksper;
-  $("statApprovalSub").textContent = `Modül: ${modul} • Eksper: ${eksper}`;
-  $("statParts").textContent = n("PARÇALARI SİPARİŞ EDİLDİ");
-  $("statRepairGroup").textContent = randevu + onarim + kontrol;
-  $("statRepairSub").textContent = `Randevu: ${randevu} • Onarımda: ${onarim} • Kontrol: ${kontrol}`;
-  $("statLate").textContent = vehicles.filter(isLate).length;
-  $("statDelivered").textContent = n("TESLİM EDİLDİ");
-  $("statDeliveredSub").textContent = `${ymLabel(curYM())} teslimatı`;
+  const inRepairCount = vehicles.filter(v => v.surec === "ONARIM DEVAM EDİYOR").length;
+  if ($("dashRepairCount")) $("dashRepairCount").textContent = inRepairCount;
   $("activeTabCount").textContent = vehicles.filter(v => v.surec !== "TESLİM EDİLDİ").length;
+  $("staffTabCount").textContent = staffList.length;
   $("archiveTabCount").textContent = archivedVehicles.length;
 }
 function matchesStatus(v, f) {
@@ -533,7 +763,6 @@ function notesCell(v, col) {
   </div>`;
 }
 
-/* SADECE OK GÖSTEREN SONRAKİ AŞAMA BUTONU */
 function nextStepButtonHtml(v) {
   const step = NEXT_STEP_MAP[v.surec];
   if (!step) return "";
@@ -613,7 +842,15 @@ function renderArchive() {
       </table></div>
     </div>`).join("");
 }
-function renderAll() { updateStats(); updateInsuranceDropdown(); renderCurrentTable(); renderArchive(); syncActiveCard(); }
+
+function renderAll() {
+  updateStats();
+  updateInsuranceDropdown();
+  renderCurrentTable();
+  renderStaffAndCalendar();
+  renderArchive();
+  syncActiveCard();
+}
 
 /* Düzenleme işlemleri */
 window.startRepair = function (key) {
@@ -705,12 +942,15 @@ window.exportCSV = function () {
   const blob = new Blob(["\uFEFF" + [headers.join(";"), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = `Guncel_Kaporta_Takip_${new Date().toLocaleDateString("tr-TR")}.csv`;
+  a.download = `Orsa_Oto_Kaporta_Takip_${new Date().toLocaleDateString("tr-TR")}.csv`;
   a.click();
 };
 
 window.addEventListener("DOMContentLoaded", () => {
-  $("currentDateText").textContent = "Atölye Durum Raporu • " + new Date().toLocaleDateString("tr-TR", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+  updateClock();
+  setInterval(updateClock, 1000);
+  if ($("attTargetDate")) $("attTargetDate").value = todayIso();
+
   $("searchInput").addEventListener("input", renderAll);
   $("archiveSearchInput").addEventListener("input", renderArchive);
   $("statusFilter").addEventListener("change", renderAll);
@@ -720,6 +960,13 @@ window.addEventListener("DOMContentLoaded", () => {
   $("vehicleForm").addEventListener("submit", window.saveVehicle);
   $("descForm").addEventListener("submit", window.saveDesc);
   $("loginForm").addEventListener("submit", window.doLogin);
+  if ($("staffAddForm")) $("staffAddForm").addEventListener("submit", window.addStaffMember);
+  if ($("attTargetDate")) $("attTargetDate").addEventListener("change", e => {
+    selectedCalendarDate = e.target.value || todayIso();
+    calendarYM = selectedCalendarDate.slice(0, 7);
+    renderStaffAndCalendar();
+  });
+
   document.addEventListener("keydown", e => {
     if (e.key !== "Escape") return;
     window.closeModal(); window.closeDescModal(); window.closeLogin();
@@ -734,11 +981,12 @@ window.addEventListener("DOMContentLoaded", () => {
     <div class="brand-area">
       <div class="brand-logo">🔧</div>
       <div>
-        <h1>Kaporta &amp; Hasar Atölyesi</h1>
+        <h1>ORSA OTO KAPORTA ATÖLYESİ TAKİP</h1>
         <p id="currentDateText">Atölye Durum Raporu</p>
       </div>
     </div>
     <div class="header-actions">
+      <span class="clock-pill" id="liveClockText">🕒 --:--:--</span>
       <button type="button" class="btn-success" onclick="window.exportCSV()">Excel (CSV) İndir</button>
       <button type="button" class="btn-light" onclick="window.print()">Yazdır / PDF Al</button>
       <button type="button" class="btn-light viewer-only" onclick="window.openLogin()">🔒 Yönetici Girişi</button>
@@ -748,7 +996,9 @@ window.addEventListener("DOMContentLoaded", () => {
 
   <div class="workspace-bar">
     <div class="tab-group">
-      <button type="button" id="tabCurrentBtn" class="tab-btn active" onclick="window.switchTab('current')">📋 Aktif Panel <span class="tab-count" id="activeTabCount">0</span></button>
+      <button type="button" id="tabDashboardBtn" class="tab-btn active" onclick="window.switchTab('dashboard')">🏠 Ana Dashboard</button>
+      <button type="button" id="tabCurrentBtn" class="tab-btn" onclick="window.switchTab('current')">📋 Kaporta Güncel Durum <span class="tab-count" id="activeTabCount">0</span></button>
+      <button type="button" id="tabStaffBtn" class="tab-btn" onclick="window.switchTab('staff')">🗓️ Personel &amp; Takvim <span class="tab-count" id="staffTabCount">0</span></button>
       <button type="button" id="tabArchiveBtn" class="tab-btn" onclick="window.switchTab('archive')">🗂️ Geçmiş Aylar <span class="tab-count" id="archiveTabCount">0</span></button>
     </div>
     <div class="workspace-right">
@@ -760,45 +1010,76 @@ window.addEventListener("DOMContentLoaded", () => {
     </div>
   </div>
 
-  <section id="currentTabSection">
-    <div class="stage-grid">
-      <div class="stage-tile tile-approval" data-filter="GRP_ONAY" onclick="window.selectGroupFilter('GRP_ONAY')">
-        <div class="stage-top">
-          <span class="stage-name">Onay Bekleyen</span>
-          <span class="stage-count-box" id="statApproval">0</span>
+  <!-- ANA DASHBOARD -->
+  <section id="dashboardTabSection">
+    <div class="dashboard-stack">
+      <div class="repair-summary-box" onclick="window.openRepairListFromDashboard()">
+        <div>
+          <div class="repair-summary-title">Atölyede Onarım Gören Araçlar</div>
+          <div class="repair-summary-sub">Şu an "Onarım Devam Ediyor" aşamasındaki araçlar • Listeyi açmak için tıkla</div>
         </div>
-        <div class="stage-sub" id="statApprovalSub">Modül: 0 • Eksper: 0</div>
+        <span class="repair-summary-badge" id="dashRepairCount">0</span>
       </div>
-      <div class="stage-tile tile-parts" data-filter="PARÇALARI SİPARİŞ EDİLDİ" onclick="window.selectGroupFilter('PARÇALARI SİPARİŞ EDİLDİ')">
-        <div class="stage-top">
-          <span class="stage-name">Parça Siparişinde</span>
-          <span class="stage-count-box" id="statParts">0</span>
+
+      <div class="module-card viewer-only" style="--m-accent:#0f172a" onclick="window.openLogin()">
+        <div class="module-left">
+          <div class="module-icon">🔒</div>
+          <div>
+            <div class="module-name">Yönetici Girişi</div>
+            <div class="module-desc">Araç ekleme, düzenleme, silme ve personel yoklama işlemleri</div>
+          </div>
         </div>
-        <div class="stage-sub">Parçaları sipariş edilen araçlar</div>
+        <span class="module-arrow">Giriş Yap ➔</span>
       </div>
-      <div class="stage-tile tile-repair" data-filter="GRP_ONARIM" onclick="window.selectGroupFilter('GRP_ONARIM')">
-        <div class="stage-top">
-          <span class="stage-name">Onarım / Randevu / Kontrol</span>
-          <span class="stage-count-box" id="statRepairGroup">0</span>
+
+      <div class="module-card admin-only" style="--m-accent:#059669" onclick="window.doLogout()">
+        <div class="module-left">
+          <div class="module-icon">🔓</div>
+          <div>
+            <div class="module-name">Yönetici Oturumu Aktif</div>
+            <div class="module-desc">Tüm düzenleme ve yoklama yetkileri açık • Çıkış yapmak için tıkla</div>
+          </div>
         </div>
-        <div class="stage-sub" id="statRepairSub">Randevu: 0 • Onarımda: 0 • Kontrol: 0</div>
+        <span class="module-arrow">Çıkış Yap ➔</span>
       </div>
-      <div class="stage-tile tile-late" data-filter="LATE" onclick="window.selectGroupFilter('LATE')">
-        <div class="stage-top">
-          <span class="stage-name">Teslimi Geciken</span>
-          <span class="stage-count-box" id="statLate">0</span>
+
+      <div class="module-card" style="--m-accent:#2563eb" onclick="window.switchTab('current')">
+        <div class="module-left">
+          <div class="module-icon">🚗</div>
+          <div>
+            <div class="module-name">Kaporta Güncel Durum Listesi</div>
+            <div class="module-desc">Hasar dosyaları, onay/parça/onarım süreçleri ve WhatsApp bildirimleri</div>
+          </div>
         </div>
-        <div class="stage-sub">Tahmini teslim tarihi geçenler</div>
+        <span class="module-arrow">Aç ➔</span>
       </div>
-      <div class="stage-tile tile-delivered" data-filter="TESLİM EDİLDİ" onclick="window.selectGroupFilter('TESLİM EDİLDİ')">
-        <div class="stage-top">
-          <span class="stage-name">Teslim Edilen</span>
-          <span class="stage-count-box" id="statDelivered">0</span>
+
+      <div class="module-card" style="--m-accent:#7c3aed" onclick="window.switchTab('staff')">
+        <div class="module-left">
+          <div class="module-icon">📅</div>
+          <div>
+            <div class="module-name">Personel İşe Giriş Listesi &amp; Aylık Takvim</div>
+            <div class="module-desc">İşe Geldi, Zamanında Geldi (08:30), Gelmedi kayıtları ve gün bazlı takvim</div>
+          </div>
         </div>
-        <div class="stage-sub" id="statDeliveredSub">Teslimatı tamamlananlar</div>
+        <span class="module-arrow">Aç ➔</span>
+      </div>
+
+      <div class="module-card" style="--m-accent:#475569" onclick="window.switchTab('archive')">
+        <div class="module-left">
+          <div class="module-icon">🗂️</div>
+          <div>
+            <div class="module-name">Geçmiş Aylar Arşivi</div>
+            <div class="module-desc">Önceki aylarda teslim edilen araç kayıtları ve arama</div>
+          </div>
+        </div>
+        <span class="module-arrow">Aç ➔</span>
       </div>
     </div>
+  </section>
 
+  <!-- KAPORTA GÜNCEL DURUM -->
+  <section id="currentTabSection" style="display:none">
     <div class="toolbar">
       <input type="text" id="searchInput" placeholder="Plaka, müşteri, telefon, kasko veya açıklama ara...">
       <select id="statusFilter">
@@ -854,6 +1135,39 @@ window.addEventListener("DOMContentLoaded", () => {
     </div>
   </section>
 
+  <!-- PERSONEL & AYLIK TAKVİM -->
+  <section id="staffTabSection" style="display:none">
+    <div class="staff-layout">
+      <div class="panel-box">
+        <h3>
+          <span>👷 Personel Listesi &amp; Hızlı Giriş</span>
+          <input type="date" id="attTargetDate" title="İşlem yapılacak tarih">
+        </h3>
+
+        <form id="staffAddForm" class="staff-add-form admin-only">
+          <input type="text" id="s_adsoyad" placeholder="İsim Soyisim" required>
+          <input type="text" id="s_gorev" placeholder="Görev Yeri (Kaportacı, Boyacı, Çırak...)" required>
+          <button type="submit" class="btn-primary">＋ Ekle</button>
+        </form>
+
+        <div id="staffListContainer"></div>
+      </div>
+
+      <div class="panel-box">
+        <div class="cal-header">
+          <h3>📅 Aylık Giriş Takvimi</h3>
+          <select id="calMonthSelect" onchange="window.changeCalendarMonth(this.value)"></select>
+        </div>
+        <div class="cal-grid" id="calendarGrid"></div>
+        <div class="day-detail-box">
+          <div class="day-detail-title" id="selectedDayTitle">Gün Detayı</div>
+          <div id="selectedDayDetail"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GEÇMİŞ AYLAR -->
   <section id="archiveTabSection" style="display:none">
     <div class="toolbar">
       <input type="text" id="archiveSearchInput" placeholder="Geçmiş aylarda plaka, müşteri, kasko, teslim tarihi veya açıklama ara...">
