@@ -61,6 +61,7 @@ button:disabled{opacity:.48;cursor:not-allowed;transform:none}
 body.admin .admin-only{display:inline-flex!important}
 body.admin td.admin-only,body.admin th.admin-only{display:table-cell!important}
 body.admin div.admin-only{display:flex!important}
+body.admin form.admin-only{display:grid!important}
 .viewer-only{display:inline-flex}
 body.admin .viewer-only{display:none!important}
 
@@ -231,25 +232,8 @@ body{background:#fff;padding:0}
 }
 </style>
 
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-import { getDatabase, ref, set, update, onValue, push, remove } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
-import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyAXYhU-jKeTfn7rPLNPsaR_9a4uucyDglk",
-  authDomain: "kaporta-takip-78e5b.firebaseapp.com",
-  databaseURL: "https://kaporta-takip-78e5b-default-rtdb.firebaseio.com",
-  projectId: "kaporta-takip-78e5b",
-  storageBucket: "kaporta-takip-78e5b.firebasestorage.app",
-  messagingSenderId: "395154933101",
-  appId: "1:395154933101:web:f0ced7654eb3668c794664",
-  measurementId: "G-TYPWN0J6J8"
-};
-const app = initializeApp(firebaseConfig);
-const db = getDatabase(app);
-const auth = getAuth(app);
-
+<!-- 1. ANINDA ÇALIŞAN ARAYÜZ & SEKME / MODAL KONTROLÜ -->
+<script>
 const LATE_DAYS = 15;
 const STATUS_LIST = ["MODÜL ONAY BEKLİYOR","EKSPER ONAYI BEKLİYOR","PERT DURUMU BEKLİYOR","PARÇALARI SİPARİŞ EDİLDİ","ONARIM RANDEVUSU VERİLDİ","ONARIM DEVAM EDİYOR","SON KONTROLDE","TESLİM EDİLDİ"];
 const NEXT_STEP_MAP = {
@@ -277,12 +261,6 @@ const FILTER_LABELS = {
 let vehicles = [], archivedVehicles = [], staffList = [], attendanceMap = {}, lastResetMonth = null;
 let vehiclesLoaded = false, metaLoaded = false, isAdmin = false;
 let activeTab = "dashboard", editingDescKey = null, editingDeliveryKey = null, rolloverBusy = false, renderScheduled = false;
-let selectedCalendarDate = todayIso(), calendarYM = curYM();
-
-const vehiclesRef = ref(db, "vehicles");
-const metaRef = ref(db, "meta/lastResetMonth");
-const staffRef = ref(db, "staff");
-const attendanceRef = ref(db, "attendance");
 
 const $ = id => document.getElementById(id);
 const pad = n => String(n).padStart(2, "0");
@@ -300,7 +278,511 @@ const normPlate = p => (p || "").toUpperCase().replace(/\s+/g, "");
 function ymFromDelivery(t) { const p = (t || "").split("."); return p.length === 3 && p[2].length === 4 ? `${p[2]}-${p[1].padStart(2, "0")}` : curYM(); }
 function ymLabel(ym) { if (!ym || !ym.includes("-")) return "Diğer Dönem"; const [y, m] = ym.split("-"); return `${MONTHS_TR[+m - 1] || m} ${y}`; }
 
-const safe = p => Promise.resolve(p).catch(e => { console.error(e); alert("Kayıt yapılamadı: " + (e && e.message ? e.message : e) + "\nYönetici girişi yaptığınızdan emin olun."); });
+let selectedCalendarDate = todayIso(), calendarYM = curYM();
+
+function updateClock() {
+  const now = new Date();
+  const dateStr = now.toLocaleDateString("tr-TR", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+  const timeStr = now.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  if ($("currentDateText")) $("currentDateText").textContent = "Atölye Durum Raporu • " + dateStr;
+  if ($("liveClockText")) $("liveClockText").textContent = `🕒 ${timeStr} • ${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${now.getFullYear()}`;
+}
+
+window.switchTab = function (tab) {
+  activeTab = tab;
+  editingDeliveryKey = null;
+  if ($("tabDashboardBtn")) $("tabDashboardBtn").classList.toggle("active", tab === "dashboard");
+  if ($("tabCurrentBtn")) $("tabCurrentBtn").classList.toggle("active", tab === "current");
+  if ($("tabStaffBtn")) $("tabStaffBtn").classList.toggle("active", tab === "staff");
+  if ($("tabArchiveBtn")) $("tabArchiveBtn").classList.toggle("active", tab === "archive");
+
+  if ($("dashboardTabSection")) $("dashboardTabSection").style.display = tab === "dashboard" ? "block" : "none";
+  if ($("currentTabSection")) $("currentTabSection").style.display = tab === "current" ? "block" : "none";
+  if ($("staffTabSection")) $("staffTabSection").style.display = tab === "staff" ? "block" : "none";
+  if ($("archiveTabSection")) $("archiveTabSection").style.display = tab === "archive" ? "block" : "none";
+  if (typeof renderAll === "function") renderAll();
+};
+
+window.openRepairListFromDashboard = function () {
+  if ($("statusFilter")) $("statusFilter").value = "ONARIM DEVAM EDİYOR";
+  window.switchTab("current");
+};
+
+window.openLogin = function () {
+  if ($("loginForm")) $("loginForm").reset();
+  if ($("loginModal")) $("loginModal").style.display = "flex";
+  if ($("l_email")) $("l_email").focus();
+};
+
+window.closeLogin = function () {
+  if ($("loginModal")) $("loginModal").style.display = "none";
+  if ($("loginForm")) $("loginForm").reset();
+};
+
+window.openModal = function () {
+  if ($("vehicleForm")) $("vehicleForm").reset();
+  if ($("dupPlateAlert")) { $("dupPlateAlert").classList.remove("visible"); $("dupPlateAlert").textContent = ""; }
+  if ($("vehicleModal")) $("vehicleModal").style.display = "flex";
+  if ($("f_plaka")) $("f_plaka").focus();
+};
+
+window.closeModal = function () {
+  if ($("vehicleModal")) $("vehicleModal").style.display = "none";
+  if ($("vehicleForm")) $("vehicleForm").reset();
+  if ($("dupPlateAlert")) { $("dupPlateAlert").classList.remove("visible"); $("dupPlateAlert").textContent = ""; }
+};
+
+window.closeDescModal = function () {
+  editingDescKey = null;
+  if ($("descModal")) $("descModal").style.display = "none";
+  if ($("descForm")) $("descForm").reset();
+};
+
+/* Takvim & Personel Görünümü */
+function renderStaffAndCalendar() {
+  const targetDate = $("attTargetDate")?.value || todayIso();
+  const dayAtt = attendanceMap[targetDate] || {};
+  const listEl = $("staffListContainer");
+  if (!listEl) return;
+
+  if (!staffList.length) {
+    listEl.innerHTML = `<div class="empty-state">Henüz personel eklenmemiş. Yönetici girişi yaparak personel ekleyebilirsiniz.</div>`;
+  } else {
+    listEl.innerHTML = staffList.map(s => {
+      const rec = dayAtt[s.id];
+      let statusLabel = "Seçili gün için kayıt girilmedi";
+      if (rec) {
+        statusLabel = rec.status === "geldi"
+          ? `✅ İşe Geldi — Saat: ${esc(rec.time || "08:30")} (${fmt(targetDate)})`
+          : `❌ İşe Gelmedi (${fmt(targetDate)})`;
+      }
+      return `
+        <div class="staff-row">
+          <div class="staff-meta">
+            <div><strong>${esc(s.adSoyad)}</strong><span class="staff-role-tag">${esc(s.gorev)}</span></div>
+            <div class="staff-today-status">${statusLabel}</div>
+          </div>
+          <div class="att-btns admin-only">
+            <button type="button" class="btn-att-now" onclick="window.markAttendance('${s.id}','now')">🕒 İşe Geldi</button>
+            <button type="button" class="btn-att-ontime" onclick="window.markAttendance('${s.id}','ontime')">⏱ Zamanında Geldi (08:30)</button>
+            <button type="button" class="btn-att-absent" onclick="window.markAttendance('${s.id}','absent')">✖ Gelmedi</button>
+            <button type="button" class="btn-danger" onclick="window.deleteStaffMember('${s.id}')">Sil</button>
+          </div>
+        </div>`;
+    }).join("");
+  }
+
+  const monthSel = $("calMonthSelect");
+  const monthsSet = new Set([curYM(), calendarYM, ...Object.keys(attendanceMap).map(d => d.slice(0, 7))]);
+  const sortedMonths = [...monthsSet].filter(Boolean).sort((a, b) => b.localeCompare(a));
+  if (monthSel) {
+    monthSel.innerHTML = sortedMonths.map(m => `<option value="${m}" ${m === calendarYM ? "selected" : ""}>${esc(ymLabel(m))}</option>`).join("");
+  }
+
+  const [yStr, mStr] = calendarYM.split("-");
+  const year = +yStr, monthIdx = +mStr - 1;
+  const firstDay = new Date(year, monthIdx, 1);
+  const lastDay = new Date(year, monthIdx + 1, 0);
+  const startOffset = (firstDay.getDay() + 6) % 7;
+
+  const dows = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"];
+  let calHtml = dows.map(d => `<div class="cal-dow">${d}</div>`).join("");
+  for (let i = 0; i < startOffset; i++) calHtml += `<div class="cal-day empty"></div>`;
+
+  for (let day = 1; day <= lastDay.getDate(); day++) {
+    const iso = `${year}-${pad(monthIdx + 1)}-${pad(day)}`;
+    const recMap = attendanceMap[iso] || {};
+    const arrivedCount = Object.values(recMap).filter(x => x && x.status === "geldi").length;
+    const absentCount = Object.values(recMap).filter(x => x && x.status === "gelmedi").length;
+    const isSel = iso === selectedCalendarDate ? "selected" : "";
+    calHtml += `
+      <div class="cal-day ${isSel}" onclick="window.selectCalendarDay('${iso}')">
+        <span class="cal-day-num">${day}</span>
+        <div class="cal-day-dots">
+          ${arrivedCount ? `<div class="dot-ok">● ${arrivedCount} geldi</div>` : ""}
+          ${absentCount ? `<div class="dot-no">● ${absentCount} gelmedi</div>` : ""}
+        </div>
+      </div>`;
+  }
+  if ($("calendarGrid")) $("calendarGrid").innerHTML = calHtml;
+  renderSelectedDayDetail();
+}
+
+window.changeCalendarMonth = function (ym) {
+  calendarYM = ym;
+  selectedCalendarDate = `${ym}-01`;
+  renderStaffAndCalendar();
+};
+
+window.selectCalendarDay = function (iso) {
+  selectedCalendarDate = iso;
+  if ($("attTargetDate")) $("attTargetDate").value = iso;
+  renderStaffAndCalendar();
+};
+
+function renderSelectedDayDetail() {
+  const detailBox = $("selectedDayDetail");
+  if (!detailBox) return;
+  const recMap = attendanceMap[selectedCalendarDate] || {};
+  if ($("selectedDayTitle")) $("selectedDayTitle").textContent = `📅 ${fmt(selectedCalendarDate)} — Personel Giriş Durumu`;
+
+  if (!staffList.length) {
+    detailBox.innerHTML = `<div class="empty-state">Kayıtlı personel bulunmuyor.</div>`;
+    return;
+  }
+
+  detailBox.innerHTML = staffList.map(s => {
+    const r = recMap[s.id];
+    let badgeHtml = `<span class="badge-none">Kayıt Yok</span>`;
+    if (r && r.status === "geldi") {
+      badgeHtml = `<span class="badge-time">Giriş Saati: ${esc(r.time || "08:30")}</span>`;
+    } else if (r && r.status === "gelmedi") {
+      badgeHtml = `<span class="badge-absent">İşe Gelmedi</span>`;
+    }
+    return `
+      <div class="detail-item">
+        <div><strong>${esc(s.adSoyad)}</strong> <span class="staff-role-tag">${esc(s.gorev)}</span></div>
+        <div>${badgeHtml}</div>
+      </div>`;
+  }).join("");
+}
+
+/* Araç Tablosu & Yardımcılar */
+function serviceDaysCount(v) {
+  const start = parseIso(v.dosyaTarih);
+  if (!start) return -1;
+  const delivered = v.surec === "TESLİM EDİLDİ";
+  const end = delivered && v.teslimTarih ? parseIso(trToIso(v.teslimTarih)) : new Date(new Date().setHours(0, 0, 0, 0));
+  return Math.max(0, dayDiff(start, end || new Date()));
+}
+function daysCell(v) {
+  const n = serviceDaysCount(v);
+  if (n < 0) return `<span class="days">-</span>`;
+  const delivered = v.surec === "TESLİM EDİLDİ";
+  return `<span class="days ${!delivered && n >= LATE_DAYS ? "late" : ""}">${n} gün</span>`;
+}
+function repairStartCell(v) {
+  if (v.onarimTarih) return fmt(v.onarimTarih);
+  if (v.surec === "TESLİM EDİLDİ") return "-";
+  return `<button type="button" class="btn-start-repair admin-only" onclick="window.startRepair('${v.firebaseKey}')">🔧 Onarıma Başla</button>`;
+}
+function isLate(v) {
+  if (v.surec === "TESLİM EDİLDİ") return false;
+  const eta = parseIso(v.tahminiTeslim);
+  return !!eta && dayDiff(eta, new Date(new Date().setHours(0, 0, 0, 0))) > 0;
+}
+function etaCell(v) {
+  if (v.surec === "TESLİM EDİLDİ") return "-";
+  let html = isAdmin
+    ? `<input type="date" class="date-input" value="${esc(v.tahminiTeslim || "")}" onchange="window.setEta('${v.firebaseKey}', this.value)">`
+    : fmt(v.tahminiTeslim);
+  if (isLate(v)) {
+    const n = dayDiff(parseIso(v.tahminiTeslim), new Date(new Date().setHours(0, 0, 0, 0)));
+    html += `<span class="overdue">⚠ ${n} gün gecikti</span>`;
+  }
+  return html;
+}
+function sortVehicles(list, sortBy) {
+  const arr = [...list];
+  if (sortBy === "dosya_desc") return arr.sort((a, b) => (b.dosyaTarih || "").localeCompare(a.dosyaTarih || ""));
+  if (sortBy === "dosya_asc") return arr.sort((a, b) => (a.dosyaTarih || "9999-99-99").localeCompare(b.dosyaTarih || "9999-99-99"));
+  if (sortBy === "serviste_desc") return arr.sort((a, b) => serviceDaysCount(b) - serviceDaysCount(a));
+  if (sortBy === "serviste_asc") {
+    return arr.sort((a, b) => {
+      const da = serviceDaysCount(a) < 0 ? 1e9 : serviceDaysCount(a);
+      const dbDays = serviceDaysCount(b) < 0 ? 1e9 : serviceDaysCount(b);
+      return da - dbDays;
+    });
+  }
+  if (sortBy === "tahmini_asc") return arr.sort((a, b) => (a.tahminiTeslim || "9999-99-99").localeCompare(b.tahminiTeslim || "9999-99-99"));
+  if (sortBy === "tahmini_desc") return arr.sort((a, b) => (b.tahminiTeslim || "").localeCompare(a.tahminiTeslim || ""));
+  if (sortBy === "surec_asc") {
+    return arr.sort((a, b) => {
+      const ia = STATUS_LIST.indexOf(a.surec), ib = STATUS_LIST.indexOf(b.surec);
+      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+    });
+  }
+  return arr;
+}
+window.startEditDeliveryDate = (key, col) => { editingDeliveryKey = `${col}:${key}`; renderAll(); };
+window.cancelEditDeliveryDate = () => { editingDeliveryKey = null; renderAll(); };
+function deliveryCell(v, col) {
+  if (v.surec !== "TESLİM EDİLDİ" && col !== "archived_vehicles") return "";
+  if (!isAdmin) return `<span class="delivery-text">📅 ${esc(v.teslimTarih) || "-"}</span>`;
+  if (editingDeliveryKey === `${col}:${v.firebaseKey}`) {
+    return `<input type="date" class="date-input" value="${trToIso(v.teslimTarih) || todayIso()}" onchange="window.saveDeliveryDate('${v.firebaseKey}', this.value, '${col}')"><button type="button" class="mini-x" onclick="window.cancelEditDeliveryDate()">✖</button>`;
+  }
+  return `<button type="button" class="delivery-badge-btn" onclick="window.startEditDeliveryDate('${v.firebaseKey}', '${col}')">📅 ${esc(v.teslimTarih) || "Tarih Seç"} ✏️</button>`;
+}
+function syncActiveCard() {
+  const val = $("statusFilter")?.value || "ALL";
+  const pill = $("activeFilterPill");
+  if (!pill) return;
+  if (activeTab === "current" && val !== "ALL") {
+    $("activeFilterText").textContent = "Filtre: " + (FILTER_LABELS[val] || val);
+    pill.classList.add("visible");
+  } else {
+    pill.classList.remove("visible");
+  }
+}
+window.resetFilters = function () {
+  $("searchInput").value = "";
+  $("statusFilter").value = "ALL";
+  $("insuranceFilter").value = "";
+  $("sortFilter").value = "default";
+  renderAll();
+};
+window.resetArchiveFilter = function () {
+  $("archiveSearchInput").value = "";
+  renderArchive();
+};
+function updateInsuranceDropdown() {
+  const sel = $("insuranceFilter");
+  if (!sel) return;
+  const cur = sel.value;
+  const list = [...new Set(vehicles.map(v => v.kasko).filter(Boolean))].sort((a, b) => a.localeCompare(b, "tr"));
+  sel.innerHTML = `<option value="">Tüm Sigorta / Kasko Şirketleri</option>` + list.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+  sel.value = cur;
+}
+function updateStats() {
+  const inRepairCount = vehicles.filter(v => v.surec === "ONARIM DEVAM EDİYOR").length;
+  if ($("dashRepairCount")) $("dashRepairCount").textContent = inRepairCount;
+  if ($("activeTabCount")) $("activeTabCount").textContent = vehicles.filter(v => v.surec !== "TESLİM EDİLDİ").length;
+  if ($("staffTabCount")) $("staffTabCount").textContent = staffList.length;
+  if ($("archiveTabCount")) $("archiveTabCount").textContent = archivedVehicles.length;
+}
+function matchesStatus(v, f) {
+  const s = v.surec;
+  if (f === "ALL") return s !== "TESLİM EDİLDİ";
+  if (f === "ALL_INC") return true;
+  if (f === "GRP_ONAY") return APPROVAL.includes(s);
+  if (f === "GRP_ONARIM") return REPAIR.includes(s);
+  if (f === "LATE") return isLate(v);
+  return s === f;
+}
+function buildWhatsAppMessage(v) {
+  const name = v.musteri || "Değerli Müşterimiz";
+  const plate = v.plaka || "aracınız";
+  const etaText = v.tahminiTeslim ? ` Tahmini teslim tarihiniz ${fmt(v.tahminiTeslim)} olarak öngörülmektedir.` : "";
+  switch (v.surec) {
+    case "PARÇALARI SİPARİŞ EDİLDİ":
+      return `Sayın ${name}, ${plate} plakalı aracınızın gerekli parçaları sipariş edilmiştir. Parçalar ulaştığında onarım süreciyle ilgili sizi bilgilendireceğiz.`;
+    case "ONARIM RANDEVUSU VERİLDİ":
+      return `Sayın ${name}, ${plate} plakalı aracınız için onarım randevusu oluşturulmuştur.${etaText} Detaylı bilgi için bizimle iletişime geçebilirsiniz.`;
+    case "ONARIM DEVAM EDİYOR":
+      return `Sayın ${name}, ${plate} plakalı aracınızın onarım işlemleri atölyemizde devam etmektedir.${etaText}`;
+    case "SON KONTROLDE":
+      return `Sayın ${name}, ${plate} plakalı aracınızın onarımı büyük ölçüde tamamlanmış olup son kalite kontrol aşamasındadır. Kısa süre içinde net bilgi vereceğiz.`;
+    case "TESLİM EDİLDİ":
+      return `Sayın ${name}, ${plate} plakalı aracınızın onarımı tamamlanmıştır. Teslim alabilirsiniz.`;
+    case "MODÜL ONAY BEKLİYOR":
+    case "EKSPER ONAYI BEKLİYOR":
+    case "PERT DURUMU BEKLİYOR":
+      return `Sayın ${name}, ${plate} plakalı aracınız için sigorta/eksper onay süreci takip edilmektedir. Gelişme oldukça sizi bilgilendireceğiz.`;
+    default:
+      return `Sayın ${name}, ${plate} plakalı aracınızın güncel durumu (${v.surec || "takip aşamasında"}) hakkında bilgi vermek isteriz.`;
+  }
+}
+window.sendWhatsApp = function (key) {
+  const v = vehicles.find(x => x.firebaseKey === key);
+  if (!v || !v.telefon) return;
+  let d = v.telefon.replace(/\D/g, "");
+  if (d.startsWith("00")) d = d.slice(2);
+  else if (d.startsWith("0")) d = "90" + d.slice(1);
+  else if (d.length === 10) d = "90" + d;
+  window.open(`https://wa.me/${d}?text=${encodeURIComponent(buildWhatsAppMessage(v))}`, "_blank");
+};
+function findDuplicatePlates(plateInput) {
+  const target = normPlate(plateInput);
+  if (target.length < 4) return [];
+  return vehicles.filter(v => normPlate(v.plaka) === target);
+}
+window.checkDuplicatePlateUI = function () {
+  const alertEl = $("dupPlateAlert");
+  if (!alertEl) return;
+  const matches = findDuplicatePlates($("f_plaka").value);
+  if (!matches.length) {
+    alertEl.classList.remove("visible");
+    alertEl.textContent = "";
+    return;
+  }
+  const summary = matches.map(m => `${m.plaka} (${m.musteri || "Müşteri belirtilmemiş"} — ${m.surec})`).join(" • ");
+  alertEl.textContent = `⚠ Bu plaka aktif listede zaten kayıtlı: ${summary}`;
+  alertEl.classList.add("visible");
+};
+function notesCell(v, col) {
+  return `<div class="desc-row">
+    <div class="desc-text">${esc(v.aciklama) || "-"}</div>
+    <button type="button" class="btn-icon-edit admin-only" title="Açıklamayı Düzenle" aria-label="Açıklamayı Düzenle" onclick="window.openDescModal('${v.firebaseKey}','${col}')">✏️</button>
+  </div>`;
+}
+function nextStepButtonHtml(v) {
+  const step = NEXT_STEP_MAP[v.surec];
+  if (!step) return "";
+  return `<button type="button"
+    class="btn-next-step ${step.deliver ? "is-deliver" : ""} admin-only"
+    title="Sonraki aşamaya geçir: ${esc(step.next)}"
+    aria-label="Sonraki aşamaya geçir"
+    onclick="window.changeStatus('${v.firebaseKey}','${step.next}')">➜</button>`;
+}
+function renderCurrentTable() {
+  const tbody = $("vehicleTableBody");
+  if (!tbody) return;
+  const search = $("searchInput").value.trim().toLowerCase();
+  const sf = $("statusFilter").value, ins = $("insuranceFilter").value, sortBy = $("sortFilter").value;
+  const filtered = vehicles.filter(v => {
+    if (!matchesStatus(v, sf)) return false;
+    if (ins && v.kasko !== ins) return false;
+    return `${v.plaka} ${v.musteri} ${v.telefon || ""} ${v.kasko} ${v.aciklama} ${v.teslimTarih || ""}`.toLowerCase().includes(search);
+  });
+  const rows = sortVehicles(filtered, sortBy);
+  tbody.innerHTML = rows.length ? rows.map((v, i) => `
+    <tr>
+      <td><strong>${i + 1}</strong></td>
+      <td><span class="plate"><span class="plate-text">${esc(v.plaka)}</span></span></td>
+      <td><strong>${esc(v.musteri)}</strong>
+        <div class="phone-line">${v.telefon ? `<span>📞 ${esc(v.telefon)}</span>` : ""}
+        <button type="button" class="btn-wa admin-only" title="Mevcut sürece uygun WhatsApp mesajı gönder" onclick="window.sendWhatsApp('${v.firebaseKey}')" ${v.telefon ? "" : "style=\"display:none!important\""}>WhatsApp</button>
+        <button type="button" class="btn-small admin-only" style="margin-top:0;padding:4px 7px;font-size:13px;min-width:27px;justify-content:center" title="Telefon ekle / düzenle" aria-label="Telefon ekle / düzenle" onclick="window.editPhone('${v.firebaseKey}')">📞+</button></div></td>
+      <td>${esc(v.kasko) || "-"}</td>
+      <td>${fmt(v.dosyaTarih)}</td>
+      <td>${daysCell(v)}</td>
+      <td>${repairStartCell(v)}</td>
+      <td>${etaCell(v)}</td>
+      <td><div class="status-cell">
+        ${isAdmin
+          ? `<select class="status-select ${STATUS_CLASS[v.surec] || "st-devam"}" onchange="window.changeStatus('${v.firebaseKey}', this.value)">${STATUS_LIST.map(s => `<option value="${s}" ${v.surec === s ? "selected" : ""}>${s}</option>`).join("")}</select>`
+          : `<span class="status-badge ${STATUS_CLASS[v.surec] || "st-devam"}">${esc(v.surec)}</span>`}
+        ${nextStepButtonHtml(v)}
+        ${deliveryCell(v, "vehicles")}</div></td>
+      <td class="notes-cell">${notesCell(v, "vehicles")}</td>
+      <td class="admin-only"><button type="button" class="btn-danger" onclick="window.deleteVehicle('${v.firebaseKey}','vehicles')">Sil</button></td>
+    </tr>`).join("") : `<tr><td colspan="11"><div class="empty-state">Kayıt bulunamadı.</div></td></tr>`;
+}
+function renderArchive() {
+  const box = $("archiveGroupsContainer");
+  if (!box) return;
+  if (!archivedVehicles.length) {
+    box.innerHTML = `<div class="empty-state">Henüz geçmiş aylara taşınmış teslim edilmiş araç yok.</div>`;
+    return;
+  }
+  const q = ($("archiveSearchInput")?.value || "").trim().toLowerCase();
+  const filtered = q
+    ? archivedVehicles.filter(v => `${v.plaka} ${v.musteri} ${v.kasko} ${v.aciklama} ${v.teslimTarih || ""}`.toLowerCase().includes(q))
+    : archivedVehicles;
+  if (!filtered.length) {
+    box.innerHTML = `<div class="empty-state">Geçmiş aylarda "${esc(q)}" aramasına uygun kayıt bulunamadı.</div>`;
+    return;
+  }
+  const g = {};
+  filtered.forEach(v => { const ym = v.archiveMonth || ymFromDelivery(v.teslimTarih); (g[ym] = g[ym] || []).push(v); });
+  box.innerHTML = Object.keys(g).sort((a, b) => b.localeCompare(a)).map(ym => `
+    <div class="month-group">
+      <div class="month-header"><span class="month-title">🗓️ ${esc(ymLabel(ym))}</span><span class="month-pill">${g[ym].length} Teslim Edilen Araç</span></div>
+      <div class="table-wrapper"><table>
+        <thead><tr><th>Sıra</th><th>Araç Plakası</th><th>Müşteri</th><th>Kasko / Sigorta / Tür</th><th>Dosya Açılış</th><th>Serviste</th><th>Teslim Tarihi</th><th>Açıklama</th><th class="admin-only">İşlem</th></tr></thead>
+        <tbody>${g[ym].map((v, i) => `
+          <tr>
+            <td><strong>${i + 1}</strong></td>
+            <td><span class="plate"><span class="plate-text">${esc(v.plaka)}</span></span></td>
+            <td><strong>${esc(v.musteri)}</strong></td>
+            <td>${esc(v.kasko) || "-"}</td>
+            <td>${fmt(v.dosyaTarih)}</td>
+            <td>${daysCell(v)}</td>
+            <td><div class="status-cell">${deliveryCell(v, "archived_vehicles")}</div></td>
+            <td class="notes-cell">${notesCell(v, "archived_vehicles")}</td>
+            <td class="admin-only"><button type="button" class="btn-danger" onclick="window.deleteVehicle('${v.firebaseKey}','archived_vehicles')">Sil</button></td>
+          </tr>`).join("")}</tbody>
+      </table></div>
+    </div>`).join("");
+}
+function renderAll() {
+  updateStats();
+  updateInsuranceDropdown();
+  renderCurrentTable();
+  renderStaffAndCalendar();
+  renderArchive();
+  syncActiveCard();
+}
+window.openDescModal = function (key, col) {
+  const item = (col === "archived_vehicles" ? archivedVehicles : vehicles).find(v => v.firebaseKey === key);
+  if (!item) return;
+  editingDescKey = { key, col };
+  $("descModalTitle").textContent = `${item.plaka} — Açıklamayı Düzenle`;
+  $("f_aciklama_duzenle").value = item.aciklama || "";
+  $("descModal").style.display = "flex";
+  $("f_aciklama_duzenle").focus();
+};
+window.exportCSV = function () {
+  const headers = ["Dönem","Sıra No","ARAÇ PLAKASI","MÜŞTERİ ADI / UNVAN","TELEFON","KASKO UNVAN","DOSYA AÇILMA TARİHİ","ONARIM BAŞLAMA TARİHİ","TAHMİNİ TESLİM","ONARIM SÜRECİ","TESLİM TARİHİ","AÇIKLAMA"];
+  const mk = (p, v) => [p, 0, v.plaka, v.musteri, v.telefon, v.kasko, fmt(v.dosyaTarih), fmt(v.onarimTarih), fmt(v.tahminiTeslim), v.surec, v.teslimTarih || "-", v.aciklama];
+  const all = [
+    ...vehicles.map(v => mk(`Aktif (${ymLabel(curYM())})`, v)),
+    ...archivedVehicles.map(v => mk(`Geçmiş Ay (${ymLabel(v.archiveMonth || ymFromDelivery(v.teslimTarih))})`, v))
+  ].map((r, i) => { r[1] = i + 1; return r; });
+  const q = x => { let s = (x == null ? "" : x).toString(); if (/^[=+\-@]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; };
+  const rows = all.map(r => r.map(q).join(";"));
+  const blob = new Blob(["\uFEFF" + [headers.join(";"), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `Orsa_Oto_Kaporta_Takip_${new Date().toLocaleDateString("tr-TR")}.csv`;
+  a.click();
+};
+
+window.addEventListener("DOMContentLoaded", () => {
+  updateClock();
+  setInterval(updateClock, 1000);
+  if ($("attTargetDate")) $("attTargetDate").value = todayIso();
+
+  $("searchInput")?.addEventListener("input", renderAll);
+  $("archiveSearchInput")?.addEventListener("input", renderArchive);
+  $("statusFilter")?.addEventListener("change", renderAll);
+  $("insuranceFilter")?.addEventListener("change", renderAll);
+  $("sortFilter")?.addEventListener("change", renderAll);
+  $("f_plaka")?.addEventListener("input", window.checkDuplicatePlateUI);
+  $("attTargetDate")?.addEventListener("change", e => {
+    selectedCalendarDate = e.target.value || todayIso();
+    calendarYM = selectedCalendarDate.slice(0, 7);
+    renderStaffAndCalendar();
+  });
+
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape") return;
+    window.closeModal(); window.closeDescModal(); window.closeLogin();
+  });
+  renderAll();
+});
+</script>
+
+<!-- 2. FIREBASE VERİTABANI & YÖNETİCİ İŞLEMLERİ -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import { getDatabase, ref, set, update, onValue, push, remove } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAXYhU-jKeTfn7rPLNPsaR_9a4uucyDglk",
+  authDomain: "kaporta-takip-78e5b.firebaseapp.com",
+  databaseURL: "https://kaporta-takip-78e5b-default-rtdb.firebaseio.com",
+  projectId: "kaporta-takip-78e5b",
+  storageBucket: "kaporta-takip-78e5b.firebasestorage.app",
+  messagingSenderId: "395154933101",
+  appId: "1:395154933101:web:f0ced7654eb3668c794664",
+  measurementId: "G-TYPWN0J6J8"
+};
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+const auth = getAuth(app);
+
+const vehiclesRef = ref(db, "vehicles");
+const metaRef = ref(db, "meta/lastResetMonth");
+const staffRef = ref(db, "staff");
+const attendanceRef = ref(db, "attendance");
+
+const safe = p => Promise.resolve(p).catch(e => {
+  console.error(e);
+  alert("Kayıt yapılamadı: " + (e && e.message ? e.message : e) + "\nYönetici girişi yaptığınızdan emin olun.");
+});
 
 function clean(v) {
   return {
@@ -322,15 +804,6 @@ function softRender() {
   });
 }
 
-function updateClock() {
-  const now = new Date();
-  const dateStr = now.toLocaleDateString("tr-TR", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
-  const timeStr = now.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-  if ($("currentDateText")) $("currentDateText").textContent = "Atölye Durum Raporu • " + dateStr;
-  if ($("liveClockText")) $("liveClockText").textContent = `🕒 ${timeStr} • ${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${now.getFullYear()}`;
-}
-
-/* Giriş / çıkış */
 onAuthStateChanged(auth, user => {
   isAdmin = !!user;
   document.body.classList.toggle("admin", isAdmin);
@@ -338,15 +811,7 @@ onAuthStateChanged(auth, user => {
   renderAll();
   runRollover(false);
 });
-window.openLogin = () => {
-  $("loginForm").reset();
-  $("loginModal").style.display = "flex";
-  $("l_email").focus();
-};
-window.closeLogin = () => {
-  $("loginModal").style.display = "none";
-  $("loginForm").reset();
-};
+
 window.doLogin = async function (e) {
   e.preventDefault();
   try {
@@ -359,7 +824,6 @@ window.doLogin = async function (e) {
 };
 window.doLogout = () => signOut(auth);
 
-/* Ay geçişi */
 async function runRollover(force = false) {
   if (!isAdmin || rolloverBusy || !vehiclesLoaded || !metaLoaded) return;
   const cur = curYM();
@@ -372,7 +836,7 @@ async function runRollover(force = false) {
   });
   rolloverBusy = true;
   try { await update(ref(db), updates); }
-  catch (e) { console.error(e); alert("Arşivleme hatası: " + e.message); }
+  catch (e) { console.error(e); }
   finally { rolloverBusy = false; }
 }
 
@@ -404,27 +868,6 @@ onValue(attendanceRef, snap => {
   softRender();
 });
 
-window.switchTab = function (tab) {
-  activeTab = tab;
-  editingDeliveryKey = null;
-  $("tabDashboardBtn").classList.toggle("active", tab === "dashboard");
-  $("tabCurrentBtn").classList.toggle("active", tab === "current");
-  $("tabStaffBtn").classList.toggle("active", tab === "staff");
-  $("tabArchiveBtn").classList.toggle("active", tab === "archive");
-
-  $("dashboardTabSection").style.display = tab === "dashboard" ? "block" : "none";
-  $("currentTabSection").style.display = tab === "current" ? "block" : "none";
-  $("staffTabSection").style.display = tab === "staff" ? "block" : "none";
-  $("archiveTabSection").style.display = tab === "archive" ? "block" : "none";
-  renderAll();
-};
-
-window.openRepairListFromDashboard = function () {
-  $("statusFilter").value = "ONARIM DEVAM EDİYOR";
-  window.switchTab("current");
-};
-
-/* Personel Ekleme, Silme & Hızlı İşe Giriş */
 window.addStaffMember = function (e) {
   e.preventDefault();
   if (!isAdmin) { alert("Personel eklemek için yönetici girişi yapın."); return; }
@@ -460,178 +903,7 @@ window.markAttendance = function (staffId, mode) {
   safe(set(ref(db, `attendance/${targetDate}/${staffId}`), payload));
 };
 
-function renderStaffAndCalendar() {
-  const targetDate = $("attTargetDate")?.value || todayIso();
-  const dayAtt = attendanceMap[targetDate] || {};
-
-  const listEl = $("staffListContainer");
-  if (!staffList.length) {
-    listEl.innerHTML = `<div class="empty-state">Henüz personel eklenmemiş.</div>`;
-  } else {
-    listEl.innerHTML = staffList.map(s => {
-      const rec = dayAtt[s.id];
-      let statusLabel = "Bugün / Seçili gün için kayıt girilmedi";
-      if (rec) {
-        statusLabel = rec.status === "geldi"
-          ? `✅ İşe Geldi — Saat: ${esc(rec.time || "08:30")} (${fmt(targetDate)})`
-          : `❌ İşe Gelmedi (${fmt(targetDate)})`;
-      }
-      return `
-        <div class="staff-row">
-          <div class="staff-meta">
-            <div><strong>${esc(s.adSoyad)}</strong><span class="staff-role-tag">${esc(s.gorev)}</span></div>
-            <div class="staff-today-status">${statusLabel}</div>
-          </div>
-          <div class="att-btns admin-only">
-            <button type="button" class="btn-att-now" onclick="window.markAttendance('${s.id}','now')">🕒 İşe Geldi</button>
-            <button type="button" class="btn-att-ontime" onclick="window.markAttendance('${s.id}','ontime')">⏱ Zamanında Geldi (08:30)</button>
-            <button type="button" class="btn-att-absent" onclick="window.markAttendance('${s.id}','absent')">✖ Gelmedi</button>
-            <button type="button" class="btn-danger" onclick="window.deleteStaffMember('${s.id}')">Sil</button>
-          </div>
-        </div>`;
-    }).join("");
-  }
-
-  /* Aylık Takvim */
-  const monthSel = $("calMonthSelect");
-  const monthsSet = new Set([curYM(), calendarYM, ...Object.keys(attendanceMap).map(d => d.slice(0, 7))]);
-  const sortedMonths = [...monthsSet].filter(Boolean).sort((a, b) => b.localeCompare(a));
-  if (monthSel) {
-    monthSel.innerHTML = sortedMonths.map(m => `<option value="${m}" ${m === calendarYM ? "selected" : ""}>${esc(ymLabel(m))}</option>`).join("");
-  }
-
-  const [yStr, mStr] = calendarYM.split("-");
-  const year = +yStr, monthIdx = +mStr - 1;
-  const firstDay = new Date(year, monthIdx, 1);
-  const lastDay = new Date(year, monthIdx + 1, 0);
-  const startOffset = (firstDay.getDay() + 6) % 7; // Pazartesi = 0
-
-  const dows = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"];
-  let calHtml = dows.map(d => `<div class="cal-dow">${d}</div>`).join("");
-  for (let i = 0; i < startOffset; i++) {
-    calHtml += `<div class="cal-day empty"></div>`;
-  }
-
-  for (let day = 1; day <= lastDay.getDate(); day++) {
-    const iso = `${year}-${pad(monthIdx + 1)}-${pad(day)}`;
-    const recMap = attendanceMap[iso] || {};
-    const arrivedCount = Object.values(recMap).filter(x => x && x.status === "geldi").length;
-    const absentCount = Object.values(recMap).filter(x => x && x.status === "gelmedi").length;
-    const isSel = iso === selectedCalendarDate ? "selected" : "";
-    calHtml += `
-      <div class="cal-day ${isSel}" onclick="window.selectCalendarDay('${iso}')">
-        <span class="cal-day-num">${day}</span>
-        <div class="cal-day-dots">
-          ${arrivedCount ? `<div class="dot-ok">● ${arrivedCount} geldi</div>` : ""}
-          ${absentCount ? `<div class="dot-no">● ${absentCount} gelmedi</div>` : ""}
-        </div>
-      </div>`;
-  }
-  $("calendarGrid").innerHTML = calHtml;
-  renderSelectedDayDetail();
-}
-
-window.changeCalendarMonth = function (ym) {
-  calendarYM = ym;
-  selectedCalendarDate = `${ym}-01`;
-  renderStaffAndCalendar();
-};
-
-window.selectCalendarDay = function (iso) {
-  selectedCalendarDate = iso;
-  if ($("attTargetDate")) $("attTargetDate").value = iso;
-  renderStaffAndCalendar();
-};
-
-function renderSelectedDayDetail() {
-  const detailBox = $("selectedDayDetail");
-  const recMap = attendanceMap[selectedCalendarDate] || {};
-  $("selectedDayTitle").textContent = `📅 ${fmt(selectedCalendarDate)} — Personel Giriş Durumu`;
-
-  if (!staffList.length) {
-    detailBox.innerHTML = `<div class="empty-state">Kayıtlı personel bulunmuyor.</div>`;
-    return;
-  }
-
-  detailBox.innerHTML = staffList.map(s => {
-    const r = recMap[s.id];
-    let badgeHtml = `<span class="badge-none">Kayıt Yok</span>`;
-    if (r && r.status === "geldi") {
-      badgeHtml = `<span class="badge-time">Giriş Saati: ${esc(r.time || "08:30")}</span>`;
-    } else if (r && r.status === "gelmedi") {
-      badgeHtml = `<span class="badge-absent">İşe Gelmedi</span>`;
-    }
-    return `
-      <div class="detail-item">
-        <div><strong>${esc(s.adSoyad)}</strong> <span class="staff-role-tag">${esc(s.gorev)}</span></div>
-        <div>${badgeHtml}</div>
-      </div>`;
-  }).join("");
-}
-
-/* Gün sayacı, gecikme, sıralama */
-function serviceDaysCount(v) {
-  const start = parseIso(v.dosyaTarih);
-  if (!start) return -1;
-  const delivered = v.surec === "TESLİM EDİLDİ";
-  const end = delivered && v.teslimTarih ? parseIso(trToIso(v.teslimTarih)) : new Date(new Date().setHours(0, 0, 0, 0));
-  return Math.max(0, dayDiff(start, end || new Date()));
-}
-function daysCell(v) {
-  const n = serviceDaysCount(v);
-  if (n < 0) return `<span class="days">-</span>`;
-  const delivered = v.surec === "TESLİM EDİLDİ";
-  return `<span class="days ${!delivered && n >= LATE_DAYS ? "late" : ""}">${n} gün</span>`;
-}
-function repairStartCell(v) {
-  if (v.onarimTarih) return fmt(v.onarimTarih);
-  if (v.surec === "TESLİM EDİLDİ") return "-";
-  return `<button type="button" class="btn-start-repair admin-only" onclick="window.startRepair('${v.firebaseKey}')">🔧 Onarıma Başla</button>`;
-}
-function isLate(v) {
-  if (v.surec === "TESLİM EDİLDİ") return false;
-  const eta = parseIso(v.tahminiTeslim);
-  return !!eta && dayDiff(eta, new Date(new Date().setHours(0, 0, 0, 0))) > 0;
-}
-function etaCell(v) {
-  if (v.surec === "TESLİM EDİLDİ") return "-";
-  let html = isAdmin
-    ? `<input type="date" class="date-input" value="${esc(v.tahminiTeslim || "")}" onchange="window.setEta('${v.firebaseKey}', this.value)">`
-    : fmt(v.tahminiTeslim);
-  if (isLate(v)) {
-    const n = dayDiff(parseIso(v.tahminiTeslim), new Date(new Date().setHours(0, 0, 0, 0)));
-    html += `<span class="overdue">⚠ ${n} gün gecikti</span>`;
-  }
-  return html;
-}
 window.setEta = (key, iso) => safe(update(ref(db, `vehicles/${key}`), { tahminiTeslim: iso || "" }));
-
-function sortVehicles(list, sortBy) {
-  const arr = [...list];
-  if (sortBy === "dosya_desc") return arr.sort((a, b) => (b.dosyaTarih || "").localeCompare(a.dosyaTarih || ""));
-  if (sortBy === "dosya_asc") return arr.sort((a, b) => (a.dosyaTarih || "9999-99-99").localeCompare(b.dosyaTarih || "9999-99-99"));
-  if (sortBy === "serviste_desc") return arr.sort((a, b) => serviceDaysCount(b) - serviceDaysCount(a));
-  if (sortBy === "serviste_asc") {
-    return arr.sort((a, b) => {
-      const da = serviceDaysCount(a) < 0 ? 1e9 : serviceDaysCount(a);
-      const dbDays = serviceDaysCount(b) < 0 ? 1e9 : serviceDaysCount(b);
-      return da - dbDays;
-    });
-  }
-  if (sortBy === "tahmini_asc") return arr.sort((a, b) => (a.tahminiTeslim || "9999-99-99").localeCompare(b.tahminiTeslim || "9999-99-99"));
-  if (sortBy === "tahmini_desc") return arr.sort((a, b) => (b.tahminiTeslim || "").localeCompare(a.tahminiTeslim || ""));
-  if (sortBy === "surec_asc") {
-    return arr.sort((a, b) => {
-      const ia = STATUS_LIST.indexOf(a.surec), ib = STATUS_LIST.indexOf(b.surec);
-      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
-    });
-  }
-  return arr;
-}
-
-/* Teslim tarihi düzenleme */
-window.startEditDeliveryDate = (key, col) => { editingDeliveryKey = `${col}:${key}`; renderAll(); };
-window.cancelEditDeliveryDate = () => { editingDeliveryKey = null; renderAll(); };
 window.saveDeliveryDate = function (key, iso, col) {
   editingDeliveryKey = null;
   if (iso) {
@@ -641,218 +913,12 @@ window.saveDeliveryDate = function (key, iso, col) {
   }
   renderAll();
 };
-function deliveryCell(v, col) {
-  if (v.surec !== "TESLİM EDİLDİ" && col !== "archived_vehicles") return "";
-  if (!isAdmin) return `<span class="delivery-text">📅 ${esc(v.teslimTarih) || "-"}</span>`;
-  if (editingDeliveryKey === `${col}:${v.firebaseKey}`) {
-    return `<input type="date" class="date-input" value="${trToIso(v.teslimTarih) || todayIso()}" onchange="window.saveDeliveryDate('${v.firebaseKey}', this.value, '${col}')"><button type="button" class="mini-x" onclick="window.cancelEditDeliveryDate()">✖</button>`;
-  }
-  return `<button type="button" class="delivery-badge-btn" onclick="window.startEditDeliveryDate('${v.firebaseKey}', '${col}')">📅 ${esc(v.teslimTarih) || "Tarih Seç"} ✏️</button>`;
-}
-
-/* Filtre, istatistik */
-function syncActiveCard() {
-  const val = $("statusFilter").value;
-  const pill = $("activeFilterPill");
-  if (activeTab === "current" && val !== "ALL") {
-    $("activeFilterText").textContent = "Filtre: " + (FILTER_LABELS[val] || val);
-    pill.classList.add("visible");
-  } else {
-    pill.classList.remove("visible");
-  }
-}
-window.resetFilters = function () {
-  $("searchInput").value = "";
-  $("statusFilter").value = "ALL";
-  $("insuranceFilter").value = "";
-  $("sortFilter").value = "default";
-  renderAll();
-};
-window.resetArchiveFilter = function () {
-  $("archiveSearchInput").value = "";
-  renderArchive();
-};
-
-function updateInsuranceDropdown() {
-  const sel = $("insuranceFilter"), cur = sel.value;
-  const list = [...new Set(vehicles.map(v => v.kasko).filter(Boolean))].sort((a, b) => a.localeCompare(b, "tr"));
-  sel.innerHTML = `<option value="">Tüm Sigorta / Kasko Şirketleri</option>` + list.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
-  sel.value = cur;
-}
-function updateStats() {
-  const inRepairCount = vehicles.filter(v => v.surec === "ONARIM DEVAM EDİYOR").length;
-  if ($("dashRepairCount")) $("dashRepairCount").textContent = inRepairCount;
-  $("activeTabCount").textContent = vehicles.filter(v => v.surec !== "TESLİM EDİLDİ").length;
-  $("staffTabCount").textContent = staffList.length;
-  $("archiveTabCount").textContent = archivedVehicles.length;
-}
-function matchesStatus(v, f) {
-  const s = v.surec;
-  if (f === "ALL") return s !== "TESLİM EDİLDİ";
-  if (f === "ALL_INC") return true;
-  if (f === "GRP_ONAY") return APPROVAL.includes(s);
-  if (f === "GRP_ONARIM") return REPAIR.includes(s);
-  if (f === "LATE") return isLate(v);
-  return s === f;
-}
-
-/* WhatsApp mesaj şablonları */
-function buildWhatsAppMessage(v) {
-  const name = v.musteri || "Değerli Müşterimiz";
-  const plate = v.plaka || "aracınız";
-  const etaText = v.tahminiTeslim ? ` Tahmini teslim tarihiniz ${fmt(v.tahminiTeslim)} olarak öngörülmektedir.` : "";
-  switch (v.surec) {
-    case "PARÇALARI SİPARİŞ EDİLDİ":
-      return `Sayın ${name}, ${plate} plakalı aracınızın gerekli parçaları sipariş edilmiştir. Parçalar ulaştığında onarım süreciyle ilgili sizi bilgilendireceğiz.`;
-    case "ONARIM RANDEVUSU VERİLDİ":
-      return `Sayın ${name}, ${plate} plakalı aracınız için onarım randevusu oluşturulmuştur.${etaText} Detaylı bilgi için bizimle iletişime geçebilirsiniz.`;
-    case "ONARIM DEVAM EDİYOR":
-      return `Sayın ${name}, ${plate} plakalı aracınızın onarım işlemleri atölyemizde devam etmektedir.${etaText}`;
-    case "SON KONTROLDE":
-      return `Sayın ${name}, ${plate} plakalı aracınızın onarımı büyük ölçüde tamamlanmış olup son kalite kontrol aşamasındadır. Kısa süre içinde net bilgi vereceğiz.`;
-    case "TESLİM EDİLDİ":
-      return `Sayın ${name}, ${plate} plakalı aracınızın onarımı tamamlanmıştır. Teslim alabilirsiniz.`;
-    case "MODÜL ONAY BEKLİYOR":
-    case "EKSPER ONAYI BEKLİYOR":
-    case "PERT DURUMU BEKLİYOR":
-      return `Sayın ${name}, ${plate} plakalı aracınız için sigorta/eksper onay süreci takip edilmektedir. Gelişme oldukça sizi bilgilendireceğiz.`;
-    default:
-      return `Sayın ${name}, ${plate} plakalı aracınızın güncel durumu (${v.surec || "takip aşamasında"}) hakkında bilgi vermek isteriz.`;
-  }
-}
-window.sendWhatsApp = function (key) {
-  const v = vehicles.find(x => x.firebaseKey === key);
-  if (!v || !v.telefon) return;
-  let d = v.telefon.replace(/\D/g, "");
-  if (d.startsWith("00")) d = d.slice(2);
-  else if (d.startsWith("0")) d = "90" + d.slice(1);
-  else if (d.length === 10) d = "90" + d;
-  window.open(`https://wa.me/${d}?text=${encodeURIComponent(buildWhatsAppMessage(v))}`, "_blank");
-};
 window.editPhone = function (key) {
   const v = vehicles.find(x => x.firebaseKey === key);
   if (!v) return;
   const p = prompt("Müşteri telefonu (boş bırakırsanız silinir):", v.telefon || "");
   if (p !== null) safe(update(ref(db, `vehicles/${key}`), { telefon: p.trim() }));
 };
-
-/* Mükerrer plaka kontrolü */
-function findDuplicatePlates(plateInput) {
-  const target = normPlate(plateInput);
-  if (target.length < 4) return [];
-  return vehicles.filter(v => normPlate(v.plaka) === target);
-}
-window.checkDuplicatePlateUI = function () {
-  const alertEl = $("dupPlateAlert");
-  const matches = findDuplicatePlates($("f_plaka").value);
-  if (!matches.length) {
-    alertEl.classList.remove("visible");
-    alertEl.textContent = "";
-    return;
-  }
-  const summary = matches.map(m => `${m.plaka} (${m.musteri || "Müşteri belirtilmemiş"} — ${m.surec})`).join(" • ");
-  alertEl.textContent = `⚠ Bu plaka aktif listede zaten kayıtlı: ${summary}`;
-  alertEl.classList.add("visible");
-};
-
-/* Tablolar */
-function notesCell(v, col) {
-  return `<div class="desc-row">
-    <div class="desc-text">${esc(v.aciklama) || "-"}</div>
-    <button type="button" class="btn-icon-edit admin-only" title="Açıklamayı Düzenle" aria-label="Açıklamayı Düzenle" onclick="window.openDescModal('${v.firebaseKey}','${col}')">✏️</button>
-  </div>`;
-}
-
-function nextStepButtonHtml(v) {
-  const step = NEXT_STEP_MAP[v.surec];
-  if (!step) return "";
-  return `<button type="button"
-    class="btn-next-step ${step.deliver ? "is-deliver" : ""} admin-only"
-    title="Sonraki aşamaya geçir: ${esc(step.next)}"
-    aria-label="Sonraki aşamaya geçir"
-    onclick="window.changeStatus('${v.firebaseKey}','${step.next}')">➜</button>`;
-}
-
-function renderCurrentTable() {
-  const search = $("searchInput").value.trim().toLowerCase();
-  const sf = $("statusFilter").value, ins = $("insuranceFilter").value, sortBy = $("sortFilter").value;
-  const filtered = vehicles.filter(v => {
-    if (!matchesStatus(v, sf)) return false;
-    if (ins && v.kasko !== ins) return false;
-    return `${v.plaka} ${v.musteri} ${v.telefon || ""} ${v.kasko} ${v.aciklama} ${v.teslimTarih || ""}`.toLowerCase().includes(search);
-  });
-  const rows = sortVehicles(filtered, sortBy);
-  $("vehicleTableBody").innerHTML = rows.length ? rows.map((v, i) => `
-    <tr>
-      <td><strong>${i + 1}</strong></td>
-      <td><span class="plate"><span class="plate-text">${esc(v.plaka)}</span></span></td>
-      <td><strong>${esc(v.musteri)}</strong>
-        <div class="phone-line">${v.telefon ? `<span>📞 ${esc(v.telefon)}</span>` : ""}
-        <button type="button" class="btn-wa admin-only" title="Mevcut sürece uygun WhatsApp mesajı gönder" onclick="window.sendWhatsApp('${v.firebaseKey}')" ${v.telefon ? "" : "style=\"display:none!important\""}>WhatsApp</button>
-        <button type="button" class="btn-small admin-only" style="margin-top:0;padding:4px 7px;font-size:13px;min-width:27px;justify-content:center" title="Telefon ekle / düzenle" aria-label="Telefon ekle / düzenle" onclick="window.editPhone('${v.firebaseKey}')">📞+</button></div></td>
-      <td>${esc(v.kasko) || "-"}</td>
-      <td>${fmt(v.dosyaTarih)}</td>
-      <td>${daysCell(v)}</td>
-      <td>${repairStartCell(v)}</td>
-      <td>${etaCell(v)}</td>
-      <td><div class="status-cell">
-        ${isAdmin
-          ? `<select class="status-select ${STATUS_CLASS[v.surec] || "st-devam"}" onchange="window.changeStatus('${v.firebaseKey}', this.value)">${STATUS_LIST.map(s => `<option value="${s}" ${v.surec === s ? "selected" : ""}>${s}</option>`).join("")}</select>`
-          : `<span class="status-badge ${STATUS_CLASS[v.surec] || "st-devam"}">${esc(v.surec)}</span>`}
-        ${nextStepButtonHtml(v)}
-        ${deliveryCell(v, "vehicles")}</div></td>
-      <td class="notes-cell">${notesCell(v, "vehicles")}</td>
-      <td class="admin-only"><button type="button" class="btn-danger" onclick="window.deleteVehicle('${v.firebaseKey}','vehicles')">Sil</button></td>
-    </tr>`).join("") : `<tr><td colspan="11"><div class="empty-state">Filtre kriterlerine uygun kayıt bulunamadı.</div></td></tr>`;
-}
-
-function renderArchive() {
-  const box = $("archiveGroupsContainer");
-  if (!archivedVehicles.length) {
-    box.innerHTML = `<div class="empty-state">Henüz geçmiş aylara taşınmış teslim edilmiş araç yok.</div>`;
-    return;
-  }
-  const q = ($("archiveSearchInput")?.value || "").trim().toLowerCase();
-  const filtered = q
-    ? archivedVehicles.filter(v => `${v.plaka} ${v.musteri} ${v.kasko} ${v.aciklama} ${v.teslimTarih || ""}`.toLowerCase().includes(q))
-    : archivedVehicles;
-  if (!filtered.length) {
-    box.innerHTML = `<div class="empty-state">Geçmiş aylarda "${esc(q)}" aramasına uygun kayıt bulunamadı.</div>`;
-    return;
-  }
-  const g = {};
-  filtered.forEach(v => { const ym = v.archiveMonth || ymFromDelivery(v.teslimTarih); (g[ym] = g[ym] || []).push(v); });
-  box.innerHTML = Object.keys(g).sort((a, b) => b.localeCompare(a)).map(ym => `
-    <div class="month-group">
-      <div class="month-header"><span class="month-title">🗓️ ${esc(ymLabel(ym))}</span><span class="month-pill">${g[ym].length} Teslim Edilen Araç</span></div>
-      <div class="table-wrapper"><table>
-        <thead><tr><th>Sıra</th><th>Araç Plakası</th><th>Müşteri</th><th>Kasko / Sigorta / Tür</th><th>Dosya Açılış</th><th>Serviste</th><th>Teslim Tarihi</th><th>Açıklama</th><th class="admin-only">İşlem</th></tr></thead>
-        <tbody>${g[ym].map((v, i) => `
-          <tr>
-            <td><strong>${i + 1}</strong></td>
-            <td><span class="plate"><span class="plate-text">${esc(v.plaka)}</span></span></td>
-            <td><strong>${esc(v.musteri)}</strong></td>
-            <td>${esc(v.kasko) || "-"}</td>
-            <td>${fmt(v.dosyaTarih)}</td>
-            <td>${daysCell(v)}</td>
-            <td><div class="status-cell">${deliveryCell(v, "archived_vehicles")}</div></td>
-            <td class="notes-cell">${notesCell(v, "archived_vehicles")}</td>
-            <td class="admin-only"><button type="button" class="btn-danger" onclick="window.deleteVehicle('${v.firebaseKey}','archived_vehicles')">Sil</button></td>
-          </tr>`).join("")}</tbody>
-      </table></div>
-    </div>`).join("");
-}
-
-function renderAll() {
-  updateStats();
-  updateInsuranceDropdown();
-  renderCurrentTable();
-  renderStaffAndCalendar();
-  renderArchive();
-  syncActiveCard();
-}
-
-/* Düzenleme işlemleri */
 window.startRepair = function (key) {
   const item = vehicles.find(v => v.firebaseKey === key);
   if (!item) return;
@@ -870,16 +936,6 @@ window.changeStatus = function (key, status) {
   updates.teslimTarih = status === "TESLİM EDİLDİ" ? todayTr() : "";
   safe(update(ref(db, `vehicles/${key}`), updates));
 };
-window.openDescModal = function (key, col) {
-  const item = (col === "archived_vehicles" ? archivedVehicles : vehicles).find(v => v.firebaseKey === key);
-  if (!item) return;
-  editingDescKey = { key, col };
-  $("descModalTitle").textContent = `${item.plaka} — Açıklamayı Düzenle`;
-  $("f_aciklama_duzenle").value = item.aciklama || "";
-  $("descModal").style.display = "flex";
-  $("f_aciklama_duzenle").focus();
-};
-window.closeDescModal = function () { editingDescKey = null; $("descModal").style.display = "none"; $("descForm").reset(); };
 window.saveDesc = function (e) {
   e.preventDefault();
   if (!editingDescKey) return;
@@ -889,19 +945,6 @@ window.saveDesc = function (e) {
 };
 window.deleteVehicle = function (key, col) {
   if (confirm("Bu araç kaydını silmek istediğinize emin misiniz?")) safe(remove(ref(db, `${col}/${key}`)));
-};
-window.openModal = () => {
-  $("vehicleForm").reset();
-  $("dupPlateAlert").classList.remove("visible");
-  $("dupPlateAlert").textContent = "";
-  $("vehicleModal").style.display = "flex";
-  $("f_plaka").focus();
-};
-window.closeModal = () => {
-  $("vehicleModal").style.display = "none";
-  $("vehicleForm").reset();
-  $("dupPlateAlert").classList.remove("visible");
-  $("dupPlateAlert").textContent = "";
 };
 window.saveVehicle = function (e) {
   e.preventDefault();
@@ -930,49 +973,11 @@ window.saveVehicle = function (e) {
   window.closeModal();
 };
 
-window.exportCSV = function () {
-  const headers = ["Dönem","Sıra No","ARAÇ PLAKASI","MÜŞTERİ ADI / UNVAN","TELEFON","KASKO UNVAN","DOSYA AÇILMA TARİHİ","ONARIM BAŞLAMA TARİHİ","TAHMİNİ TESLİM","ONARIM SÜRECİ","TESLİM TARİHİ","AÇIKLAMA"];
-  const mk = (p, v) => [p, 0, v.plaka, v.musteri, v.telefon, v.kasko, fmt(v.dosyaTarih), fmt(v.onarimTarih), fmt(v.tahminiTeslim), v.surec, v.teslimTarih || "-", v.aciklama];
-  const all = [
-    ...vehicles.map(v => mk(`Aktif (${ymLabel(curYM())})`, v)),
-    ...archivedVehicles.map(v => mk(`Geçmiş Ay (${ymLabel(v.archiveMonth || ymFromDelivery(v.teslimTarih))})`, v))
-  ].map((r, i) => { r[1] = i + 1; return r; });
-  const q = x => { let s = (x == null ? "" : x).toString(); if (/^[=+\-@]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; };
-  const rows = all.map(r => r.map(q).join(";"));
-  const blob = new Blob(["\uFEFF" + [headers.join(";"), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = `Orsa_Oto_Kaporta_Takip_${new Date().toLocaleDateString("tr-TR")}.csv`;
-  a.click();
-};
-
-window.addEventListener("DOMContentLoaded", () => {
-  updateClock();
-  setInterval(updateClock, 1000);
-  if ($("attTargetDate")) $("attTargetDate").value = todayIso();
-
-  $("searchInput").addEventListener("input", renderAll);
-  $("archiveSearchInput").addEventListener("input", renderArchive);
-  $("statusFilter").addEventListener("change", renderAll);
-  $("insuranceFilter").addEventListener("change", renderAll);
-  $("sortFilter").addEventListener("change", renderAll);
-  $("f_plaka").addEventListener("input", window.checkDuplicatePlateUI);
-  $("vehicleForm").addEventListener("submit", window.saveVehicle);
-  $("descForm").addEventListener("submit", window.saveDesc);
-  $("loginForm").addEventListener("submit", window.doLogin);
-  if ($("staffAddForm")) $("staffAddForm").addEventListener("submit", window.addStaffMember);
-  if ($("attTargetDate")) $("attTargetDate").addEventListener("change", e => {
-    selectedCalendarDate = e.target.value || todayIso();
-    calendarYM = selectedCalendarDate.slice(0, 7);
-    renderStaffAndCalendar();
-  });
-
-  document.addEventListener("keydown", e => {
-    if (e.key !== "Escape") return;
-    window.closeModal(); window.closeDescModal(); window.closeLogin();
-  });
-  setInterval(() => { softRender(); runRollover(false); }, 60000);
-});
+$("vehicleForm")?.addEventListener("submit", window.saveVehicle);
+$("descForm")?.addEventListener("submit", window.saveDesc);
+$("loginForm")?.addEventListener("submit", window.doLogin);
+$("staffAddForm")?.addEventListener("submit", window.addStaffMember);
+setInterval(() => { softRender(); runRollover(false); }, 60000);
 </script>
 </head>
 <body>
