@@ -1,1286 +1,1629 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ORSA OTO KAPORTA ATÖLYESİ TAKİP</title>
-<style>
-:root{
-  --bg:#eef2f7;
-  --surface:#ffffff;
-  --border:#d8e1ec;
-  --text:#0f172a;
-  --muted:#64748b;
-  --navy:#16243d;
-  --navy2:#1e3356;
-  --blue:#2563eb;
-  --sh:0 4px 14px rgba(15,23,42,.06);
-  --sh2:0 12px 28px rgba(15,23,42,.10);
-}
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,-apple-system,Tahoma,sans-serif}
-body{background:var(--bg);color:var(--text);padding:18px;min-height:100vh}
-.container{max-width:1580px;margin:0 auto}
-
-.topbar{
-  background:linear-gradient(135deg,#111c33 0%,#1d3557 60%,#2563eb 100%);
-  color:#fff;padding:14px 22px;border-radius:16px 16px 0 0;
-  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
-}
-.brand-area{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.brand-logo{width:40px;height:40px;border-radius:11px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:1.2rem}
-.brand-area h1{font-size:1.22rem;font-weight:800;letter-spacing:-.2px}
-.brand-area p{color:#cbd5e1;font-size:.82rem;margin-top:3px;font-weight:600}
-.clock-pill{
-  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);
-  padding:8px 14px;border-radius:11px;font-size:.84rem;font-weight:800;
-  display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
-}
-.header-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-
-.workspace-bar{
-  background:#fff;border:1px solid var(--border);border-top:none;
-  border-radius:0 0 16px 16px;padding:10px 18px;
-  display:flex;justify-content:space-between;align-items:center;
-  flex-wrap:wrap;gap:12px;box-shadow:var(--sh);margin-bottom:18px;
-}
-.tab-group{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.tab-btn{background:#f1f5f9;color:#475569;border:1.5px solid transparent;padding:9px 15px;border-radius:10px;font-weight:800;font-size:.84rem}
-.tab-btn:hover{background:#e2e8f0;color:#0f172a}
-.tab-btn.active{background:#1d4ed8;color:#fff;box-shadow:0 4px 12px rgba(29,78,216,.24)}
-.tab-count{background:rgba(15,23,42,.1);padding:2px 8px;border-radius:999px;font-size:.73rem}
-.tab-btn.active .tab-count{background:rgba(255,255,255,.24);color:#fff}
-.workspace-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.active-filter-pill{display:none;align-items:center;gap:8px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;padding:6px 12px;border-radius:999px;font-size:.78rem;font-weight:800}
-.active-filter-pill.visible{display:inline-flex}
-.active-filter-pill button{background:#dbeafe;color:#1e3a8a;padding:2px 7px;border-radius:999px;font-size:.72rem}
-
-button{cursor:pointer;border:none;border-radius:10px;padding:9px 15px;font-weight:700;font-size:.84rem;transition:all .18s;display:inline-flex;align-items:center;gap:7px}
-button:active{transform:scale(.98)}
-button:disabled{opacity:.48;cursor:not-allowed;transform:none}
-.admin-only{display:none!important}
-body.admin .admin-only{display:inline-flex!important}
-body.admin td.admin-only,body.admin th.admin-only{display:table-cell!important}
-body.admin div.admin-only{display:flex!important}
-body.admin form.admin-only{display:grid!important}
-.viewer-only{display:inline-flex}
-body.admin .viewer-only{display:none!important}
-
-.btn-primary{background:linear-gradient(135deg,#3b82f6,#2563eb);color:#fff;box-shadow:0 4px 12px rgba(37,99,235,.28)}
-.btn-plus-tile{background:linear-gradient(135deg,#ea580c,#c2410c);color:#fff;font-weight:800;padding:9px 16px;border-radius:10px;box-shadow:0 4px 12px rgba(234,88,12,.28)}
-.btn-plus-tile:hover{filter:brightness(1.06)}
-.btn-success{background:linear-gradient(135deg,#10b981,#059669);color:#fff}
-.btn-light{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.24)}
-.btn-light:hover{background:rgba(255,255,255,.22)}
-.btn-reset{background:#f1f5f9;color:#334155;border:1px solid #cbd5e1}
-.btn-danger{background:linear-gradient(135deg,#f43f5e,#e11d48);color:#fff;padding:6px 11px;font-size:.78rem;border-radius:8px}
-.btn-cancel{background:#94a3b8;color:#fff}
-.btn-small{background:#e0e7ff;color:#1d4ed8;border:1px solid #c7d2fe;padding:5px 10px;font-size:.75rem;margin-top:6px}
-.btn-icon-edit{background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;padding:4px 7px;font-size:.78rem;border-radius:7px;line-height:1;flex-shrink:0}
-.btn-icon-edit:hover{background:#e0e7ff;color:#1d4ed8;border-color:#93c5fd}
-.btn-start-repair{background:linear-gradient(135deg,#0ea5e9,#0284c7);color:#fff;padding:5px 10px;font-size:.74rem;border-radius:8px;margin-top:0}
-.btn-wa{background:#dcfce7;color:#166534;border:1px solid #bbf7d0;padding:4px 9px;font-size:.74rem}
-.btn-next-step{
-  background:#eff6ff;color:#1d4ed8;border:1px solid #93c5fd;
-  padding:5px 10px;font-size:1rem;border-radius:8px;
-  font-weight:900;white-space:nowrap;justify-content:center;
-  min-width:34px;
-}
-.btn-next-step:hover{background:#dbeafe;border-color:#60a5fa}
-.btn-next-step.is-deliver{background:#dcfce7;color:#166534;border-color:#86efac}
-.btn-next-step.is-deliver:hover{background:#bbf7d0}
-
-/* Ana Dashboard Kompakt Alt Alta Modüller & Tek Özet Kart */
-.dashboard-stack{display:flex;flex-direction:column;gap:10px;max-width:780px;margin:0 auto 20px}
-.repair-summary-box{
-  background:var(--surface);border:1.5px solid var(--border);border-left:5px solid #2563eb;
-  border-radius:12px;padding:12px 16px;box-shadow:var(--sh);
-  display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;
-  transition:all .16s ease;
-}
-.repair-summary-box:hover{background:#f8fbff;box-shadow:var(--sh2)}
-.repair-summary-title{font-size:.9rem;font-weight:800;color:#0f172a}
-.repair-summary-sub{font-size:.75rem;color:var(--muted);font-weight:600;margin-top:2px}
-.repair-summary-badge{
-  background:#2563eb;color:#fff;font-size:1.05rem;font-weight:900;
-  min-width:40px;height:34px;padding:0 11px;border-radius:9px;
-  display:inline-flex;align-items:center;justify-content:center;
-}
-.module-card{
-  background:var(--surface);border:1.5px solid var(--border);border-left:5px solid var(--m-accent,#2563eb);
-  border-radius:12px;padding:11px 16px;box-shadow:var(--sh);
-  display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;
-  transition:all .16s ease;
-}
-.module-card:hover{transform:translateX(2px);box-shadow:var(--sh2);background:#f8fbff}
-.module-left{display:flex;align-items:center;gap:12px}
-.module-icon{
-  width:34px;height:34px;border-radius:9px;background:#eff6ff;color:var(--m-accent,#2563eb);
-  display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:800;flex-shrink:0;
-}
-.module-name{font-size:.9rem;font-weight:800;color:#0f172a}
-.module-desc{font-size:.75rem;color:var(--muted);font-weight:600}
-.module-arrow{font-size:.82rem;font-weight:800;color:var(--m-accent,#2563eb);white-space:nowrap}
-
-.dup-alert{display:none;margin-top:6px;padding:8px 11px;border-radius:9px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;font-size:.78rem;font-weight:700;line-height:1.35}
-.dup-alert.visible{display:block}
-.desc-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
-.desc-text{font-size:.85rem;line-height:1.35;word-break:break-word;flex:1}
-.notes-cell{min-width:210px;max-width:320px}
-
-.toolbar{background:rgba(255,255,255,.95);padding:13px 16px;border-radius:14px;border:1px solid var(--border);display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px;box-shadow:var(--sh)}
-.toolbar input,.toolbar select{padding:9px 13px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:.86rem;font-weight:600;outline:none;background:#fff}
-.toolbar input{flex:1;min-width:220px;font-weight:500}
-.month-group{background:var(--surface);border-radius:16px;border:1px solid var(--border);box-shadow:var(--sh2);margin-bottom:22px;overflow:hidden}
-.month-header{background:#f1f5f9;padding:14px 20px;border-bottom:1.5px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-.month-title{font-weight:800}
-.month-pill{background:#dbeafe;color:#1d4ed8;font-weight:800;font-size:.78rem;padding:5px 12px;border-radius:999px}
-.empty-state{background:var(--surface);border-radius:16px;border:1px solid var(--border);padding:32px 24px;text-align:center;color:var(--muted);font-weight:600}
-.table-wrapper{background:var(--surface);border-radius:16px;border:1px solid var(--border);overflow-x:auto;box-shadow:var(--sh2)}
-.month-group .table-wrapper{border:none;border-radius:0;box-shadow:none}
-table{width:100%;border-collapse:collapse;text-align:left;font-size:.88rem}
-thead{background:#f1f5f9;border-bottom:2px solid var(--border)}
-th{padding:13px 14px;font-weight:800;color:#1e293b;white-space:nowrap;font-size:.74rem;text-transform:uppercase}
-td{padding:12px 14px;border-bottom:1px solid rgba(148,163,184,.24);vertical-align:middle}
-tbody tr:last-child td{border-bottom:none}
-tbody tr{transition:background-color .16s ease,box-shadow .16s ease}
-tbody tr:hover{background:#f3f7ff;box-shadow:inset 3px 0 0 #3b82f6}
-.plate{display:inline-flex;align-items:center;border:1.5px solid #0f172a;border-radius:6px;overflow:hidden;font-weight:900;font-size:.84rem;background:#fff;white-space:nowrap}
-.plate::before{content:"TR";background:#2563eb;color:#fff;font-size:.58rem;font-weight:800;padding:5px 4px;margin-right:7px}
-.plate-text{padding-right:9px}
-.status-cell{display:flex;align-items:center;gap:6px;flex-wrap:nowrap}
-.status-select,.status-badge{padding:6px 11px;border-radius:999px;font-weight:800;font-size:.74rem;border:1.5px solid transparent;outline:none;white-space:nowrap}
-.status-select{cursor:pointer}
-.delivery-badge-btn{background:#e2e8f0;color:#0f172a;font-size:.73rem;font-weight:800;padding:5px 9px;border-radius:8px;border:1px solid #cbd5e1;white-space:nowrap}
-.delivery-text{font-size:.76rem;font-weight:800;color:#334155;white-space:nowrap}
-.date-input{padding:4px 8px;border:1.5px solid #2563eb;border-radius:8px;font-size:.76rem;font-weight:700;outline:none}
-.mini-x{background:#e2e8f0;color:#334155;padding:4px 8px;font-size:.75rem;border-radius:8px}
-.days{display:inline-block;padding:4px 10px;border-radius:999px;font-weight:800;font-size:.78rem;background:#f1f5f9;color:#334155;white-space:nowrap}
-.days.late{background:#fee2e2;color:#b91c1c}
-.overdue{display:block;margin-top:4px;font-size:.72rem;font-weight:800;color:#b91c1c}
-.phone-line{margin-top:4px;font-size:.78rem;color:var(--muted);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.st-modul{background:#ffedd5;color:#9a3412;border-color:#fed7aa}
-.st-eksper{background:#fef3c7;color:#92400e;border-color:#fde68a}
-.st-pert{background:#ffe4e6;color:#9f1239;border-color:#fecdd3}
-.st-parca{background:#fce7f3;color:#9d174d;border-color:#fbcfe8}
-.st-randevu{background:#e0e7ff;color:#3730a3;border-color:#c7d2fe}
-.st-devam{background:#dbeafe;color:#1e40af;border-color:#bfdbfe}
-.st-kontrol{background:#dcfce7;color:#166534;border-color:#bbf7d0}
-.st-teslim{background:#f1f5f9;color:#334155;border-color:#cbd5e1}
-
-/* Personel & Takvim Stilleri */
-.staff-layout{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;margin-bottom:22px}
-.panel-box{background:var(--surface);border:1.5px solid var(--border);border-radius:16px;padding:18px;box-shadow:var(--sh)}
-.panel-box h3{font-size:1rem;font-weight:800;margin-bottom:12px;color:#0f172a;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
-.staff-add-form{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;margin-bottom:14px}
-.staff-add-form input,.staff-add-form select{padding:9px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:.86rem;outline:none;background:#fff}
-.staff-row{
-  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
-  padding:10px 12px;border:1px solid #e2e8f0;border-radius:11px;margin-bottom:8px;background:#f8fafc;
-}
-.staff-meta strong{font-size:.9rem;color:#0f172a}
-.staff-role-tag{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;font-size:.72rem;font-weight:800;background:#e0e7ff;color:#1d4ed8}
-.staff-today-status{font-size:.75rem;font-weight:700;color:#475569;margin-top:3px}
-.att-btns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.btn-att-now{background:#0284c7;color:#fff;padding:6px 10px;font-size:.76rem;border-radius:8px}
-.btn-att-ontime{background:#059669;color:#fff;padding:6px 10px;font-size:.76rem;border-radius:8px}
-.btn-att-absent{background:#e11d48;color:#fff;padding:6px 10px;font-size:.76rem;border-radius:8px}
-
-.cal-header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
-.cal-header select,.cal-header input{padding:7px 11px;border:1.5px solid #cbd5e1;border-radius:9px;font-size:.84rem;font-weight:700;background:#fff}
-.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:14px}
-.cal-dow{text-align:center;font-size:.72rem;font-weight:800;color:var(--muted);padding:4px 0}
-.cal-day{
-  min-height:54px;border:1.5px solid #e2e8f0;border-radius:10px;padding:6px;
-  background:#fff;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;
-  transition:all .14s ease;
-}
-.cal-day:hover{border-color:#2563eb;background:#f8fbff}
-.cal-day.empty{background:transparent;border-color:transparent;cursor:default}
-.cal-day.selected{border-color:#1d4ed8;background:#eff6ff;box-shadow:0 0 0 2px rgba(37,99,235,.2)}
-.cal-day-num{font-size:.8rem;font-weight:800;color:#0f172a}
-.cal-day-dots{font-size:.68rem;font-weight:800;line-height:1.2}
-.dot-ok{color:#047857}
-.dot-no{color:#be123c}
-
-.day-detail-box{border-top:1.5px solid var(--border);padding-top:12px}
-.day-detail-title{font-size:.9rem;font-weight:800;margin-bottom:10px;color:#1e3a8a}
-.detail-item{
-  display:flex;justify-content:space-between;align-items:center;gap:10px;
-  padding:8px 12px;border-radius:9px;background:#f8fafc;border:1px solid #e2e8f0;margin-bottom:7px;font-size:.84rem;
-}
-.badge-time{background:#dcfce7;color:#166534;padding:3px 9px;border-radius:999px;font-weight:800;font-size:.75rem}
-.badge-absent{background:#ffe4e6;color:#9f1239;padding:3px 9px;border-radius:999px;font-weight:800;font-size:.75rem}
-.badge-none{background:#f1f5f9;color:#64748b;padding:3px 9px;border-radius:999px;font-weight:700;font-size:.75rem}
-
-.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(15,23,42,.6);justify-content:center;align-items:center;padding:16px;z-index:100}
-.modal{background:#fff;width:100%;max-width:620px;border-radius:18px;padding:26px;max-height:92vh;overflow:auto}
-.modal h2{margin-bottom:18px;font-size:1.25rem;font-weight:800}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.form-group{display:flex;flex-direction:column;gap:6px}
-.form-group.full{grid-column:1/-1}
-.form-group label{font-size:.8rem;font-weight:700;color:#334155}
-.form-group input,.form-group select,.form-group textarea{padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:.9rem;outline:none}
-.modal-footer{margin-top:22px;display:flex;justify-content:flex-end;gap:10px}
-@media(max-width:900px){.staff-layout{grid-template-columns:1fr}}
-@media(max-width:600px){.form-grid,.staff-add-form{grid-template-columns:1fr}}
-@media print{
-.header-actions,.workspace-bar,.toolbar,.btn-small,.btn-icon-edit,.btn-wa,.btn-start-repair,.btn-next-step,.date-input,.mini-x,
-.admin-only,body.admin .admin-only,body.admin td.admin-only,body.admin th.admin-only,body.admin div.admin-only{display:none!important}
-body{background:#fff;padding:0}
-.topbar{border-radius:12px;margin-bottom:14px}
-.table-wrapper,.month-group{box-shadow:none;border:1px solid #cbd5e1}
-}
-</style>
-
-<!-- 1. ANINDA ÇALIŞAN ARAYÜZ & SEKME / MODAL KONTROLÜ -->
-<script>
-const LATE_DAYS = 15;
-const STATUS_LIST = ["MODÜL ONAY BEKLİYOR","EKSPER ONAYI BEKLİYOR","PERT DURUMU BEKLİYOR","PARÇALARI SİPARİŞ EDİLDİ","ONARIM RANDEVUSU VERİLDİ","ONARIM DEVAM EDİYOR","SON KONTROLDE","TESLİM EDİLDİ"];
-const NEXT_STEP_MAP = {
-  "MODÜL ONAY BEKLİYOR": { label: "➔ Eksper Onayı", next: "EKSPER ONAYI BEKLİYOR" },
-  "EKSPER ONAYI BEKLİYOR": { label: "➔ Parça Sipariş", next: "PARÇALARI SİPARİŞ EDİLDİ" },
-  "PERT DURUMU BEKLİYOR": { label: "➔ Parça Sipariş", next: "PARÇALARI SİPARİŞ EDİLDİ" },
-  "PARÇALARI SİPARİŞ EDİLDİ": { label: "➔ Onarıma Al", next: "ONARIM DEVAM EDİYOR" },
-  "ONARIM RANDEVUSU VERİLDİ": { label: "➔ Onarıma Al", next: "ONARIM DEVAM EDİYOR" },
-  "ONARIM DEVAM EDİYOR": { label: "➔ Son Kontrol", next: "SON KONTROLDE" },
-  "SON KONTROLDE": { label: "✓ Teslim Et", next: "TESLİM EDİLDİ", deliver: true }
-};
-const APPROVAL = ["MODÜL ONAY BEKLİYOR","EKSPER ONAYI BEKLİYOR"];
-const REPAIR = ["ONARIM RANDEVUSU VERİLDİ","ONARIM DEVAM EDİYOR","SON KONTROLDE"];
-const MONTHS_TR = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
-const STATUS_CLASS = {"MODÜL ONAY BEKLİYOR":"st-modul","EKSPER ONAYI BEKLİYOR":"st-eksper","PERT DURUMU BEKLİYOR":"st-pert","PARÇALARI SİPARİŞ EDİLDİ":"st-parca","ONARIM RANDEVUSU VERİLDİ":"st-randevu","ONARIM DEVAM EDİYOR":"st-devam","SON KONTROLDE":"st-kontrol","TESLİM EDİLDİ":"st-teslim"};
-const FILTER_LABELS = {
-  "GRP_ONAY": "Onay Bekleyenler",
-  "PARÇALARI SİPARİŞ EDİLDİ": "Parça Siparişinde",
-  "GRP_ONARIM": "Onarım / Randevu / Kontrol",
-  "LATE": "Teslimi Gecikenler",
-  "TESLİM EDİLDİ": "Teslim Edilenler",
-  "ALL_INC": "Tüm Kayıtlar"
-};
-
-let vehicles = [], archivedVehicles = [], staffList = [], attendanceMap = {}, lastResetMonth = null;
-let vehiclesLoaded = false, metaLoaded = false, isAdmin = false;
-let activeTab = "dashboard", editingDescKey = null, editingDeliveryKey = null, rolloverBusy = false, renderScheduled = false;
-
-const $ = id => document.getElementById(id);
-const pad = n => String(n).padStart(2, "0");
-const curYM = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}`; };
-const todayTr = () => { const d = new Date(); return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}`; };
-const todayIso = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
-const nowHHMM = () => { const d = new Date(); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
-const parseIso = i => { const p = (i || "").split("-"); return p.length === 3 ? new Date(+p[0], +p[1] - 1, +p[2]) : null; };
-const dayDiff = (a, b) => Math.round((b - a) / 864e5);
-const esc = t => t ? t.toString().replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;") : "";
-const fmt = d => { if (!d) return "-"; const p = d.split("-"); return p.length === 3 ? `${p[2]}.${p[1]}.${p[0]}` : d; };
-const trToIso = t => { const p = (t || "").split("."); return p.length === 3 && p[2].length === 4 ? `${p[2]}-${p[1].padStart(2, "0")}-${p[0].padStart(2, "0")}` : ""; };
-const isoToTr = i => { const p = (i || "").split("-"); return p.length === 3 ? `${p[2]}.${p[1]}.${p[0]}` : i; };
-const normPlate = p => (p || "").toUpperCase().replace(/\s+/g, "");
-function ymFromDelivery(t) { const p = (t || "").split("."); return p.length === 3 && p[2].length === 4 ? `${p[2]}-${p[1].padStart(2, "0")}` : curYM(); }
-function ymLabel(ym) { if (!ym || !ym.includes("-")) return "Diğer Dönem"; const [y, m] = ym.split("-"); return `${MONTHS_TR[+m - 1] || m} ${y}`; }
-
-let selectedCalendarDate = todayIso(), calendarYM = curYM();
-
-function updateClock() {
-  const now = new Date();
-  const dateStr = now.toLocaleDateString("tr-TR", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
-  const timeStr = now.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-  if ($("currentDateText")) $("currentDateText").textContent = "Atölye Durum Raporu • " + dateStr;
-  if ($("liveClockText")) $("liveClockText").textContent = `🕒 ${timeStr} • ${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${now.getFullYear()}`;
-}
-
-window.switchTab = function (tab) {
-  activeTab = tab;
-  editingDeliveryKey = null;
-  if ($("tabDashboardBtn")) $("tabDashboardBtn").classList.toggle("active", tab === "dashboard");
-  if ($("tabCurrentBtn")) $("tabCurrentBtn").classList.toggle("active", tab === "current");
-  if ($("tabStaffBtn")) $("tabStaffBtn").classList.toggle("active", tab === "staff");
-  if ($("tabArchiveBtn")) $("tabArchiveBtn").classList.toggle("active", tab === "archive");
-
-  if ($("dashboardTabSection")) $("dashboardTabSection").style.display = tab === "dashboard" ? "block" : "none";
-  if ($("currentTabSection")) $("currentTabSection").style.display = tab === "current" ? "block" : "none";
-  if ($("staffTabSection")) $("staffTabSection").style.display = tab === "staff" ? "block" : "none";
-  if ($("archiveTabSection")) $("archiveTabSection").style.display = tab === "archive" ? "block" : "none";
-  if (typeof renderAll === "function") renderAll();
-};
-
-window.openRepairListFromDashboard = function () {
-  if ($("statusFilter")) $("statusFilter").value = "ONARIM DEVAM EDİYOR";
-  window.switchTab("current");
-};
-
-window.openLogin = function () {
-  if ($("loginForm")) $("loginForm").reset();
-  if ($("loginModal")) $("loginModal").style.display = "flex";
-  if ($("l_email")) $("l_email").focus();
-};
-
-window.closeLogin = function () {
-  if ($("loginModal")) $("loginModal").style.display = "none";
-  if ($("loginForm")) $("loginForm").reset();
-};
-
-window.openModal = function () {
-  if ($("vehicleForm")) $("vehicleForm").reset();
-  if ($("dupPlateAlert")) { $("dupPlateAlert").classList.remove("visible"); $("dupPlateAlert").textContent = ""; }
-  if ($("vehicleModal")) $("vehicleModal").style.display = "flex";
-  if ($("f_plaka")) $("f_plaka").focus();
-};
-
-window.closeModal = function () {
-  if ($("vehicleModal")) $("vehicleModal").style.display = "none";
-  if ($("vehicleForm")) $("vehicleForm").reset();
-  if ($("dupPlateAlert")) { $("dupPlateAlert").classList.remove("visible"); $("dupPlateAlert").textContent = ""; }
-};
-
-window.closeDescModal = function () {
-  editingDescKey = null;
-  if ($("descModal")) $("descModal").style.display = "none";
-  if ($("descForm")) $("descForm").reset();
-};
-
-/* Takvim & Personel Görünümü */
-function renderStaffAndCalendar() {
-  const targetDate = $("attTargetDate")?.value || todayIso();
-  const dayAtt = attendanceMap[targetDate] || {};
-  const listEl = $("staffListContainer");
-  if (!listEl) return;
-
-  if (!staffList.length) {
-    listEl.innerHTML = `<div class="empty-state">Henüz personel eklenmemiş. Yönetici girişi yaparak personel ekleyebilirsiniz.</div>`;
-  } else {
-    listEl.innerHTML = staffList.map(s => {
-      const rec = dayAtt[s.id];
-      let statusLabel = "Seçili gün için kayıt girilmedi";
-      if (rec) {
-        statusLabel = rec.status === "geldi"
-          ? `✅ İşe Geldi — Saat: ${esc(rec.time || "08:30")} (${fmt(targetDate)})`
-          : `❌ İşe Gelmedi (${fmt(targetDate)})`;
-      }
-      return `
-        <div class="staff-row">
-          <div class="staff-meta">
-            <div><strong>${esc(s.adSoyad)}</strong><span class="staff-role-tag">${esc(s.gorev)}</span></div>
-            <div class="staff-today-status">${statusLabel}</div>
-          </div>
-          <div class="att-btns admin-only">
-            <button type="button" class="btn-att-now" onclick="window.markAttendance('${s.id}','now')">🕒 İşe Geldi</button>
-            <button type="button" class="btn-att-ontime" onclick="window.markAttendance('${s.id}','ontime')">⏱ Zamanında Geldi (08:30)</button>
-            <button type="button" class="btn-att-absent" onclick="window.markAttendance('${s.id}','absent')">✖ Gelmedi</button>
-            <button type="button" class="btn-danger" onclick="window.deleteStaffMember('${s.id}')">Sil</button>
-          </div>
-        </div>`;
-    }).join("");
-  }
-
-  const monthSel = $("calMonthSelect");
-  const monthsSet = new Set([curYM(), calendarYM, ...Object.keys(attendanceMap).map(d => d.slice(0, 7))]);
-  const sortedMonths = [...monthsSet].filter(Boolean).sort((a, b) => b.localeCompare(a));
-  if (monthSel) {
-    monthSel.innerHTML = sortedMonths.map(m => `<option value="${m}" ${m === calendarYM ? "selected" : ""}>${esc(ymLabel(m))}</option>`).join("");
-  }
-
-  const [yStr, mStr] = calendarYM.split("-");
-  const year = +yStr, monthIdx = +mStr - 1;
-  const firstDay = new Date(year, monthIdx, 1);
-  const lastDay = new Date(year, monthIdx + 1, 0);
-  const startOffset = (firstDay.getDay() + 6) % 7;
-
-  const dows = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"];
-  let calHtml = dows.map(d => `<div class="cal-dow">${d}</div>`).join("");
-  for (let i = 0; i < startOffset; i++) calHtml += `<div class="cal-day empty"></div>`;
-
-  for (let day = 1; day <= lastDay.getDate(); day++) {
-    const iso = `${year}-${pad(monthIdx + 1)}-${pad(day)}`;
-    const recMap = attendanceMap[iso] || {};
-    const arrivedCount = Object.values(recMap).filter(x => x && x.status === "geldi").length;
-    const absentCount = Object.values(recMap).filter(x => x && x.status === "gelmedi").length;
-    const isSel = iso === selectedCalendarDate ? "selected" : "";
-    calHtml += `
-      <div class="cal-day ${isSel}" onclick="window.selectCalendarDay('${iso}')">
-        <span class="cal-day-num">${day}</span>
-        <div class="cal-day-dots">
-          ${arrivedCount ? `<div class="dot-ok">● ${arrivedCount} geldi</div>` : ""}
-          ${absentCount ? `<div class="dot-no">● ${absentCount} gelmedi</div>` : ""}
-        </div>
-      </div>`;
-  }
-  if ($("calendarGrid")) $("calendarGrid").innerHTML = calHtml;
-  renderSelectedDayDetail();
-}
-
-window.changeCalendarMonth = function (ym) {
-  calendarYM = ym;
-  selectedCalendarDate = `${ym}-01`;
-  renderStaffAndCalendar();
-};
-
-window.selectCalendarDay = function (iso) {
-  selectedCalendarDate = iso;
-  if ($("attTargetDate")) $("attTargetDate").value = iso;
-  renderStaffAndCalendar();
-};
-
-function renderSelectedDayDetail() {
-  const detailBox = $("selectedDayDetail");
-  if (!detailBox) return;
-  const recMap = attendanceMap[selectedCalendarDate] || {};
-  if ($("selectedDayTitle")) $("selectedDayTitle").textContent = `📅 ${fmt(selectedCalendarDate)} — Personel Giriş Durumu`;
-
-  if (!staffList.length) {
-    detailBox.innerHTML = `<div class="empty-state">Kayıtlı personel bulunmuyor.</div>`;
-    return;
-  }
-
-  detailBox.innerHTML = staffList.map(s => {
-    const r = recMap[s.id];
-    let badgeHtml = `<span class="badge-none">Kayıt Yok</span>`;
-    if (r && r.status === "geldi") {
-      badgeHtml = `<span class="badge-time">Giriş Saati: ${esc(r.time || "08:30")}</span>`;
-    } else if (r && r.status === "gelmedi") {
-      badgeHtml = `<span class="badge-absent">İşe Gelmedi</span>`;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ORSA OTO KAPORTA</title>
+  <style>
+    :root{
+      --bg:#eef2f7;
+      --surface:#ffffff;
+      --border:#d8e1ec;
+      --text:#0f172a;
+      --muted:#64748b;
+      --navy:#16243d;
+      --navy2:#1e3356;
+      --blue:#2563eb;
+      --sh:0 4px 14px rgba(15,23,42,.06);
+      --sh2:0 12px 28px rgba(15,23,42,.10);
     }
-    return `
-      <div class="detail-item">
-        <div><strong>${esc(s.adSoyad)}</strong> <span class="staff-role-tag">${esc(s.gorev)}</span></div>
-        <div>${badgeHtml}</div>
+    *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,-apple-system,Tahoma,sans-serif}
+    body{background:var(--bg);color:var(--text);padding:18px;min-height:100vh}
+    .container{max-width:1580px;margin:0 auto}
+
+    /* Üst Header */
+    .topbar{
+      background:linear-gradient(135deg,#111c33 0%,#1d3557 60%,#2563eb 100%);
+      color:#fff;padding:15px 22px;border-radius:16px 16px 0 0;
+      display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
+    }
+    .brand-area{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+    .brand-logo{
+      background:none;
+      border:none;
+      width:auto;
+      height:auto;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:2.15rem;
+      line-height:1;
+      filter:drop-shadow(0 3px 8px rgba(0,0,0,.28));
+    }
+    .brand-area h1{font-size:1.35rem;font-weight:900;letter-spacing:.2px}
+    .clock-pill{
+      background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);
+      padding:8px 14px;border-radius:11px;font-size:.84rem;font-weight:800;
+      display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
+    }
+    .header-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+    .workspace-bar{
+      background:#fff;border:1px solid var(--border);border-top:none;
+      border-radius:0 0 16px 16px;padding:10px 18px;
+      display:flex;justify-content:space-between;align-items:center;
+      flex-wrap:wrap;gap:12px;box-shadow:var(--sh);margin-bottom:18px;
+    }
+    .tab-group{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+    .tab-btn{background:#f1f5f9;color:#475569;border:1.5px solid transparent;padding:9px 15px;border-radius:10px;font-weight:800;font-size:.84rem}
+    .tab-btn:hover{background:#e2e8f0;color:#0f172a}
+    .tab-btn.active{background:#1d4ed8;color:#fff;box-shadow:0 4px 12px rgba(29,78,216,.24)}
+    .tab-count{background:rgba(15,23,42,.1);padding:2px 8px;border-radius:999px;font-size:.73rem}
+    .tab-btn.active .tab-count{background:rgba(255,255,255,.24);color:#fff}
+    .workspace-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .active-filter-pill{display:none;align-items:center;gap:8px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;padding:6px 12px;border-radius:999px;font-size:.78rem;font-weight:800}
+    .active-filter-pill.visible{display:inline-flex}
+    .active-filter-pill button{background:#dbeafe;color:#1e3a8a;padding:2px 7px;border-radius:999px;font-size:.72rem}
+
+    button{cursor:pointer;border:none;border-radius:10px;padding:9px 15px;font-weight:700;font-size:.84rem;transition:all .18s;display:inline-flex;align-items:center;gap:7px}
+    button:active{transform:scale(.98)}
+    button:disabled{opacity:.48;cursor:not-allowed;transform:none}
+
+    .admin-only{display:none!important}
+    body.admin .admin-only{display:inline-flex!important}
+    body.admin td.admin-only,body.admin th.admin-only{display:table-cell!important}
+    body.admin div.admin-only{display:flex!important}
+    body.admin form.admin-only{display:grid!important}
+    .viewer-only{display:inline-flex}
+    body.admin .viewer-only{display:none!important}
+
+    .btn-primary{background:linear-gradient(135deg,#3b82f6,#2563eb);color:#fff;box-shadow:0 4px 12px rgba(37,99,235,.28)}
+    .btn-plus-tile{background:linear-gradient(135deg,#ea580c,#c2410c);color:#fff;font-weight:800;padding:9px 16px;border-radius:10px;box-shadow:0 4px 12px rgba(234,88,12,.28)}
+    .btn-plus-tile:hover{filter:brightness(1.06)}
+    .btn-success{background:linear-gradient(135deg,#10b981,#059669);color:#fff}
+    .btn-light{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.24)}
+    .btn-light:hover{background:rgba(255,255,255,.22)}
+    .btn-reset{background:#f1f5f9;color:#334155;border:1px solid #cbd5e1}
+    .btn-danger{background:linear-gradient(135deg,#f43f5e,#e11d48);color:#fff;padding:6px 11px;font-size:.78rem;border-radius:8px}
+    .btn-cancel{background:#94a3b8;color:#fff}
+    .btn-small{background:#e0e7ff;color:#1d4ed8;border:1px solid #c7d2fe;padding:5px 10px;font-size:.75rem;margin-top:6px}
+    .btn-icon-edit{background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;padding:5px 8px;font-size:.82rem;border-radius:8px;line-height:1;flex-shrink:0}
+    .btn-icon-edit:hover{background:#e0e7ff;color:#1d4ed8;border-color:#93c5fd}
+    .btn-start-repair{background:linear-gradient(135deg,#0ea5e9,#0284c7);color:#fff;padding:5px 10px;font-size:.74rem;border-radius:8px;margin-top:0}
+    .btn-wa{background:#dcfce7;color:#166534;border:1px solid #bbf7d0;padding:4px 9px;font-size:.74rem}
+    .btn-next-step{
+      background:#eff6ff;color:#1d4ed8;border:1px solid #93c5fd;
+      padding:5px 10px;font-size:1rem;border-radius:8px;
+      font-weight:900;white-space:nowrap;justify-content:center;
+      min-width:34px;
+    }
+    .btn-next-step:hover{background:#dbeafe;border-color:#60a5fa}
+    .btn-next-step.is-deliver{background:#dcfce7;color:#166534;border-color:#86efac}
+    .btn-next-step.is-deliver:hover{background:#bbf7d0}
+
+    /* Ana Dashboard */
+    .dashboard-stack{display:flex;flex-direction:column;gap:10px;max-width:780px;margin:0 auto 20px}
+    .repair-summary-box{
+      background:var(--surface);border:1.5px solid var(--border);border-left:5px solid #2563eb;
+      border-radius:12px;padding:12px 16px;box-shadow:var(--sh);
+      display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;
+      transition:all .16s ease;
+    }
+    .repair-summary-box:hover{background:#f8fbff;box-shadow:var(--sh2)}
+    .repair-summary-title{font-size:.9rem;font-weight:800;color:#0f172a}
+    .repair-summary-sub{font-size:.75rem;color:var(--muted);font-weight:600;margin-top:2px}
+    .repair-summary-badge{
+      background:#2563eb;color:#fff;font-size:1.05rem;font-weight:900;
+      min-width:40px;height:34px;padding:0 11px;border-radius:9px;
+      display:inline-flex;align-items:center;justify-content:center;
+    }
+    .module-card{
+      background:var(--surface);border:1.5px solid var(--border);border-left:5px solid var(--m-accent,#2563eb);
+      border-radius:12px;padding:11px 16px;box-shadow:var(--sh);
+      display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;
+      transition:all .16s ease;
+    }
+    .module-card:hover{transform:translateX(2px);box-shadow:var(--sh2);background:#f8fbff}
+    .module-left{display:flex;align-items:center;gap:12px}
+    .module-icon{
+      width:34px;height:34px;border-radius:9px;background:#eff6ff;color:var(--m-accent,#2563eb);
+      display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:800;flex-shrink:0;
+    }
+    .module-name{font-size:.9rem;font-weight:800;color:#0f172a}
+    .module-desc{font-size:.75rem;color:var(--muted);font-weight:600}
+    .module-arrow{font-size:.82rem;font-weight:800;color:var(--m-accent,#2563eb);white-space:nowrap}
+
+    .dup-alert{display:none;margin-top:6px;padding:8px 11px;border-radius:9px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;font-size:.78rem;font-weight:700;line-height:1.35}
+    .dup-alert.visible{display:block}
+    .desc-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+    .desc-text{font-size:.85rem;line-height:1.35;word-break:break-word;flex:1}
+    .notes-cell{min-width:210px;max-width:320px}
+
+    .toolbar{background:rgba(255,255,255,.95);padding:13px 16px;border-radius:14px;border:1px solid var(--border);display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px;box-shadow:var(--sh)}
+    .toolbar input,.toolbar select{padding:9px 13px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:.86rem;font-weight:600;outline:none;background:#fff}
+    .toolbar input{flex:1;min-width:220px;font-weight:500}
+
+    .month-group{background:var(--surface);border-radius:16px;border:1px solid var(--border);box-shadow:var(--sh2);margin-bottom:22px;overflow:hidden}
+    .month-header{background:#f1f5f9;padding:14px 20px;border-bottom:1.5px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+    .month-title{font-weight:800}
+    .month-pill{background:#dbeafe;color:#1d4ed8;font-weight:800;font-size:.78rem;padding:5px 12px;border-radius:999px}
+    .empty-state{background:var(--surface);border-radius:16px;border:1px solid var(--border);padding:26px 20px;text-align:center;color:var(--muted);font-weight:600}
+
+    .table-wrapper{background:var(--surface);border-radius:16px;border:1px solid var(--border);overflow-x:auto;box-shadow:var(--sh2)}
+    .month-group .table-wrapper{border:none;border-radius:0;box-shadow:none}
+    table{width:100%;border-collapse:collapse;text-align:left;font-size:.88rem}
+    thead{background:#f1f5f9;border-bottom:2px solid var(--border)}
+    th{padding:13px 14px;font-weight:800;color:#1e293b;white-space:nowrap;font-size:.74rem;text-transform:uppercase}
+    td{padding:12px 14px;border-bottom:1px solid rgba(148,163,184,.24);vertical-align:middle}
+    tbody tr:last-child td{border-bottom:none}
+    tbody tr{transition:background-color .16s ease,box-shadow .16s ease}
+    tbody tr:hover{background:#f3f7ff;box-shadow:inset 3px 0 0 #3b82f6}
+
+    .plate{display:inline-flex;align-items:center;border:1.5px solid #0f172a;border-radius:6px;overflow:hidden;font-weight:900;font-size:.84rem;background:#fff;white-space:nowrap}
+    .plate::before{content:"TR";background:#2563eb;color:#fff;font-size:.58rem;font-weight:800;padding:5px 4px;margin-right:7px}
+    .plate-text{padding-right:9px}
+
+    .status-cell{display:flex;align-items:center;gap:6px;flex-wrap:nowrap}
+    .status-select,.status-badge{padding:6px 11px;border-radius:999px;font-weight:800;font-size:.74rem;border:1.5px solid transparent;outline:none;white-space:nowrap}
+    .status-select{cursor:pointer}
+    .delivery-badge-btn{background:#e2e8f0;color:#0f172a;font-size:.73rem;font-weight:800;padding:5px 9px;border-radius:8px;border:1px solid #cbd5e1;white-space:nowrap}
+    .delivery-text{font-size:.76rem;font-weight:800;color:#334155;white-space:nowrap}
+    .date-input{padding:4px 8px;border:1.5px solid #2563eb;border-radius:8px;font-size:.76rem;font-weight:700;outline:none}
+    .mini-x{background:#e2e8f0;color:#334155;padding:4px 8px;font-size:.75rem;border-radius:8px}
+    .days{display:inline-block;padding:4px 10px;border-radius:999px;font-weight:800;font-size:.78rem;background:#f1f5f9;color:#334155;white-space:nowrap}
+    .days.late{background:#fee2e2;color:#b91c1c}
+    .overdue{display:block;margin-top:4px;font-size:.72rem;font-weight:800;color:#b91c1c}
+    .phone-line{margin-top:4px;font-size:.78rem;color:var(--muted);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+
+    .st-modul{background:#ffedd5;color:#9a3412;border-color:#fed7aa}
+    .st-eksper{background:#fef3c7;color:#92400e;border-color:#fde68a}
+    .st-pert{background:#ffe4e6;color:#9f1239;border-color:#fecdd3}
+    .st-parca{background:#fce7f3;color:#9d174d;border-color:#fbcfe8}
+    .st-randevu{background:#e0e7ff;color:#3730a3;border-color:#c7d2fe}
+    .st-devam{background:#dbeafe;color:#1e40af;border-color:#bfdbfe}
+    .st-kontrol{background:#dcfce7;color:#166534;border-color:#bbf7d0}
+    .st-teslim{background:#f1f5f9;color:#334155;border-color:#cbd5e1}
+
+    /* Modern Personel Listesi & Kompakt Aylık Takvim */
+    .staff-layout{
+      display:grid;
+      grid-template-columns:minmax(0,1.65fr) 360px;
+      gap:18px;
+      align-items:start;
+      margin-bottom:22px;
+    }
+    .panel-box{
+      background:var(--surface);
+      border:1.5px solid var(--border);
+      border-radius:16px;
+      padding:18px;
+      box-shadow:var(--sh);
+    }
+    .panel-box h3{
+      font-size:1.02rem;
+      font-weight:800;
+      margin-bottom:14px;
+      color:#0f172a;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:8px;
+    }
+    .date-picker-badge{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      background:#f1f5f9;
+      border:1px solid #cbd5e1;
+      padding:4px 10px;
+      border-radius:10px;
+      font-size:.78rem;
+      font-weight:700;
+      color:#334155;
+    }
+    .date-picker-badge input{
+      border:none;
+      background:transparent;
+      font-weight:800;
+      color:#0f172a;
+      font-size:.82rem;
+      outline:none;
+    }
+    .staff-add-form{
+      display:grid;
+      grid-template-columns:1fr 1fr auto;
+      gap:10px;
+      margin-bottom:16px;
+      padding:12px;
+      background:#f8fafc;
+      border:1px solid #e2e8f0;
+      border-radius:12px;
+    }
+    .staff-add-form input{
+      padding:9px 12px;
+      border:1.5px solid #cbd5e1;
+      border-radius:10px;
+      font-size:.86rem;
+      outline:none;
+      background:#fff;
+      font-weight:600;
+    }
+
+    /* Alt Alta Büyük Modern Personel Kartları */
+    .staff-cards-stack{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .staff-card{
+      background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);
+      border:1.5px solid #dbe4f0;
+      border-left:5px solid #2563eb;
+      border-radius:14px;
+      padding:15px 18px;
+      box-shadow:0 3px 10px rgba(15,23,42,.04);
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      transition:all .16s ease;
+    }
+    .staff-card:hover{
+      border-color:#93c5fd;
+      box-shadow:0 8px 20px rgba(37,99,235,.09);
+    }
+    .staff-card-main{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      flex-wrap:wrap;
+    }
+    .staff-identity{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width:220px;
+    }
+    .staff-avatar{
+      width:42px;
+      height:42px;
+      border-radius:12px;
+      background:linear-gradient(135deg,#1d4ed8,#3b82f6);
+      color:#fff;
+      font-weight:900;
+      font-size:1rem;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-shrink:0;
+      box-shadow:0 4px 10px rgba(37,99,235,.22);
+    }
+    .staff-full-title{
+      font-size:1.05rem;
+      font-weight:900;
+      color:#0f172a;
+      letter-spacing:.2px;
+      line-height:1.25;
+    }
+    .staff-role-inline{
+      color:#1d4ed8;
+      font-weight:800;
+    }
+
+    /* Yatay 7 Günlük Tarih ve Durum Şeridi */
+    .week-strip{
+      display:flex;
+      align-items:stretch;
+      gap:6px;
+      flex-wrap:wrap;
+    }
+    .week-day-box{
+      min-width:62px;
+      padding:6px 7px;
+      border-radius:10px;
+      border:1.5px solid #e2e8f0;
+      background:#ffffff;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:flex-start;
+      gap:4px;
+      text-align:center;
+      transition:all .14s ease;
+    }
+    .week-day-box.is-target{
+      border-color:#2563eb;
+      background:#eff6ff;
+      box-shadow:0 0 0 2px rgba(37,99,235,.14);
+    }
+    .week-day-date{
+      font-size:.71rem;
+      font-weight:800;
+      color:#475569;
+      white-space:nowrap;
+    }
+    .week-day-mark{
+      font-size:1.05rem;
+      font-weight:900;
+      line-height:1;
+    }
+    .mark-ok{color:#059669}
+    .mark-no{color:#e11d48}
+    .mark-empty{color:#cbd5e1;font-size:.85rem}
+    .week-day-time-pill{
+      background:#dcfce7;
+      color:#166534;
+      border:1px solid #86efac;
+      border-radius:6px;
+      padding:1px 6px;
+      font-size:.68rem;
+      font-weight:900;
+      line-height:1.35;
+      white-space:nowrap;
+    }
+
+    /* Yönetici Aksiyon Satırı (Sil Yok, Kalem Düzenle Var) */
+    .staff-admin-bar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:8px;
+      flex-wrap:wrap;
+      padding-top:10px;
+      border-top:1px dashed #cbd5e1;
+    }
+    .att-btns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+    .btn-att-now{background:#0284c7;color:#fff;padding:6px 11px;font-size:.76rem;border-radius:8px}
+    .btn-att-ontime{background:#059669;color:#fff;padding:6px 11px;font-size:.76rem;border-radius:8px}
+    .btn-att-absent{background:#e11d48;color:#fff;padding:6px 11px;font-size:.76rem;border-radius:8px}
+    .btn-staff-edit{
+      background:#f1f5f9;
+      color:#1e293b;
+      border:1px solid #cbd5e1;
+      padding:6px 10px;
+      font-size:.85rem;
+      border-radius:8px;
+      line-height:1;
+    }
+    .btn-staff-edit:hover{
+      background:#e0e7ff;
+      color:#1d4ed8;
+      border-color:#93c5fd;
+    }
+
+    /* Küçültülmüş Kompakt Aylık Takvim */
+    .cal-panel{padding:14px 15px}
+    .cal-header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:8px;
+      margin-bottom:10px;
+      flex-wrap:wrap;
+    }
+    .cal-header h3{margin-bottom:0;font-size:.94rem}
+    .cal-header select{
+      padding:5px 9px;
+      border:1.5px solid #cbd5e1;
+      border-radius:8px;
+      font-size:.78rem;
+      font-weight:700;
+      background:#fff;
+    }
+    .cal-grid{
+      display:grid;
+      grid-template-columns:repeat(7,1fr);
+      gap:4px;
+      margin-bottom:12px;
+    }
+    .cal-dow{
+      text-align:center;
+      font-size:.66rem;
+      font-weight:800;
+      color:var(--muted);
+      padding:2px 0;
+    }
+    .cal-day{
+      height:34px;
+      border:1.5px solid #e2e8f0;
+      border-radius:8px;
+      background:#fff;
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      transition:all .14s ease;
+    }
+    .cal-day:hover{border-color:#2563eb;background:#f8fbff}
+    .cal-day.empty{background:transparent;border-color:transparent;cursor:default}
+    .cal-day.selected{
+      border-color:#1d4ed8;
+      background:#1d4ed8;
+      box-shadow:0 2px 8px rgba(29,78,216,.28);
+    }
+    .cal-day.selected .cal-day-num{color:#fff}
+    .cal-day-num{font-size:.78rem;font-weight:800;color:#0f172a}
+
+    .day-detail-box{border-top:1.5px solid var(--border);padding-top:11px}
+    .day-detail-title{font-size:.84rem;font-weight:800;margin-bottom:8px;color:#1e3a8a}
+    .detail-stack{display:flex;flex-direction:column;gap:6px}
+    .detail-item{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:8px;
+      padding:7px 10px;
+      border-radius:9px;
+      background:#f8fafc;
+      border:1px solid #e2e8f0;
+      font-size:.8rem;
+    }
+    .detail-item strong{font-size:.81rem;color:#0f172a}
+    .badge-time{background:#dcfce7;color:#166534;padding:3px 8px;border-radius:999px;font-weight:800;font-size:.72rem;white-space:nowrap}
+    .badge-absent{background:#ffe4e6;color:#9f1239;padding:3px 8px;border-radius:999px;font-weight:800;font-size:.72rem;white-space:nowrap}
+    .badge-none{background:#f1f5f9;color:#64748b;padding:3px 8px;border-radius:999px;font-weight:700;font-size:.72rem;white-space:nowrap}
+
+    .modal-backdrop{display:none;position:fixed;inset:0;background:rgba(15,23,42,.6);justify-content:center;align-items:center;padding:16px;z-index:100}
+    .modal{background:#fff;width:100%;max-width:620px;border-radius:18px;padding:26px;max-height:92vh;overflow:auto}
+    .modal h2{margin-bottom:18px;font-size:1.25rem;font-weight:800}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .form-group{display:flex;flex-direction:column;gap:6px}
+    .form-group.full{grid-column:1/-1}
+    .form-group label{font-size:.8rem;font-weight:700;color:#334155}
+    .form-group input,.form-group select,.form-group textarea{padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:.9rem;outline:none}
+    .modal-footer{margin-top:22px;display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+
+    @media(max-width:1024px){.staff-layout{grid-template-columns:1fr}}
+    @media(max-width:600px){.form-grid,.staff-add-form{grid-template-columns:1fr}}
+    @media print{
+      .header-actions,.workspace-bar,.toolbar,.btn-small,.btn-icon-edit,.btn-wa,.btn-start-repair,.btn-next-step,.date-input,.mini-x,
+      .admin-only,body.admin .admin-only,body.admin td.admin-only,body.admin th.admin-only,body.admin div.admin-only{display:none!important}
+      body{background:#fff;padding:0}
+      .topbar{border-radius:12px;margin-bottom:14px}
+      .table-wrapper,.month-group{box-shadow:none;border:1px solid #cbd5e1}
+    }
+  </style>
+
+  <!-- 1. ANINDA ÇALIŞAN ARAYÜZ & SEKME / MODAL KONTROLÜ -->
+  <script>
+    const LATE_DAYS = 15;
+    const STATUS_LIST = ["MODÜL ONAY BEKLİYOR","EKSPER ONAYI BEKLİYOR","PERT DURUMU BEKLİYOR","PARÇALARI SİPARİŞ EDİLDİ","ONARIM RANDEVUSU VERİLDİ","ONARIM DEVAM EDİYOR","SON KONTROLDE","TESLİM EDİLDİ"];
+    const NEXT_STEP_MAP = {
+      "MODÜL ONAY BEKLİYOR": { label: "➔ Eksper Onayı", next: "EKSPER ONAYI BEKLİYOR" },
+      "EKSPER ONAYI BEKLİYOR": { label: "➔ Parça Sipariş", next: "PARÇALARI SİPARİŞ EDİLDİ" },
+      "PERT DURUMU BEKLİYOR": { label: "➔ Parça Sipariş", next: "PARÇALARI SİPARİŞ EDİLDİ" },
+      "PARÇALARI SİPARİŞ EDİLDİ": { label: "➔ Onarıma Al", next: "ONARIM DEVAM EDİYOR" },
+      "ONARIM RANDEVUSU VERİLDİ": { label: "➔ Onarıma Al", next: "ONARIM DEVAM EDİYOR" },
+      "ONARIM DEVAM EDİYOR": { label: "➔ Son Kontrol", next: "SON KONTROLDE" },
+      "SON KONTROLDE": { label: "✓ Teslim Et", next: "TESLİM EDİLDİ", deliver: true }
+    };
+    const APPROVAL = ["MODÜL ONAY BEKLİYOR","EKSPER ONAYI BEKLİYOR"];
+    const REPAIR = ["ONARIM RANDEVUSU VERİLDİ","ONARIM DEVAM EDİYOR","SON KONTROLDE"];
+    const MONTHS_TR = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+    const STATUS_CLASS = {"MODÜL ONAY BEKLİYOR":"st-modul","EKSPER ONAYI BEKLİYOR":"st-eksper","PERT DURUMU BEKLİYOR":"st-pert","PARÇALARI SİPARİŞ EDİLDİ":"st-parca","ONARIM RANDEVUSU VERİLDİ":"st-randevu","ONARIM DEVAM EDİYOR":"st-devam","SON KONTROLDE":"st-kontrol","TESLİM EDİLDİ":"st-teslim"};
+    const FILTER_LABELS = {
+      "GRP_ONAY": "Onay Bekleyenler",
+      "PARÇALARI SİPARİŞ EDİLDİ": "Parça Siparişinde",
+      "GRP_ONARIM": "Onarım / Randevu / Kontrol",
+      "LATE": "Teslimi Gecikenler",
+      "TESLİM EDİLDİ": "Teslim Edilenler",
+      "ALL_INC": "Tüm Kayıtlar"
+    };
+
+    let vehicles = [], archivedVehicles = [], staffList = [], attendanceMap = {}, lastResetMonth = null;
+    let vehiclesLoaded = false, metaLoaded = false, isAdmin = false;
+    let activeTab = "dashboard", editingDescKey = null, editingDeliveryKey = null, editingStaffId = null, rolloverBusy = false, renderScheduled = false;
+
+    const $ = id => document.getElementById(id);
+    const pad = n => String(n).padStart(2, "0");
+    const curYM = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}`; };
+    const todayTr = () => { const d = new Date(); return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}`; };
+    const todayIso = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+    const nowHHMM = () => { const d = new Date(); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+    const parseIso = i => { const p = (i || "").split("-"); return p.length === 3 ? new Date(+p[0], +p[1] - 1, +p[2]) : null; };
+    const dayDiff = (a, b) => Math.round((b - a) / 864e5);
+    const esc = t => t ? t.toString().replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;") : "";
+    const fmt = d => { if (!d) return "-"; const p = d.split("-"); return p.length === 3 ? `${p[2]}.${p[1]}.${p[0]}` : d; };
+    const fmtShort = d => { if (!d) return "-"; const p = d.split("-"); return p.length === 3 ? `${p[2]}.${p[1]}` : d; };
+    const trToIso = t => { const p = (t || "").split("."); return p.length === 3 && p[2].length === 4 ? `${p[2]}-${p[1].padStart(2, "0")}-${p[0].padStart(2, "0")}` : ""; };
+    const isoToTr = i => { const p = (i || "").split("-"); return p.length === 3 ? `${p[2]}.${p[1]}.${p[0]}` : i; };
+    const normPlate = p => (p || "").toUpperCase().replace(/\s+/g, "");
+
+    function ymFromDelivery(t) { const p = (t || "").split("."); return p.length === 3 && p[2].length === 4 ? `${p[2]}-${p[1].padStart(2, "0")}` : curYM(); }
+    function ymLabel(ym) { if (!ym || !ym.includes("-")) return "Diğer Dönem"; const [y, m] = ym.split("-"); return `${MONTHS_TR[+m - 1] || m} ${y}`; }
+
+    function getSevenDaysEnding(baseIso) {
+      const base = parseIso(baseIso) || new Date();
+      const days = [];
+      for (let offset = -6; offset <= 0; offset++) {
+        const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + offset);
+        days.push(`${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`);
+      }
+      return days;
+    }
+
+    function getInitials(name) {
+      const parts = (name || "").trim().split(/\s+/).filter(Boolean);
+      if (!parts.length) return "P";
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    let selectedCalendarDate = todayIso(), calendarYM = curYM();
+
+    function updateClock() {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      if ($("liveClockText")) $("liveClockText").textContent = `🕒 ${timeStr} • ${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${now.getFullYear()}`;
+    }
+
+    window.switchTab = function (tab) {
+      activeTab = tab;
+      editingDeliveryKey = null;
+      if ($("tabDashboardBtn")) $("tabDashboardBtn").classList.toggle("active", tab === "dashboard");
+      if ($("tabCurrentBtn")) $("tabCurrentBtn").classList.toggle("active", tab === "current");
+      if ($("tabStaffBtn")) $("tabStaffBtn").classList.toggle("active", tab === "staff");
+      if ($("tabArchiveBtn")) $("tabArchiveBtn").classList.toggle("active", tab === "archive");
+
+      if ($("dashboardTabSection")) $("dashboardTabSection").style.display = tab === "dashboard" ? "block" : "none";
+      if ($("currentTabSection")) $("currentTabSection").style.display = tab === "current" ? "block" : "none";
+      if ($("staffTabSection")) $("staffTabSection").style.display = tab === "staff" ? "block" : "none";
+      if ($("archiveTabSection")) $("archiveTabSection").style.display = tab === "archive" ? "block" : "none";
+      if (typeof renderAll === "function") renderAll();
+    };
+
+    window.openRepairListFromDashboard = function () {
+      if ($("statusFilter")) $("statusFilter").value = "ONARIM DEVAM EDİYOR";
+      window.switchTab("current");
+    };
+
+    window.openLogin = function () {
+      if ($("loginForm")) $("loginForm").reset();
+      if ($("loginModal")) $("loginModal").style.display = "flex";
+      if ($("l_email")) $("l_email").focus();
+    };
+    window.closeLogin = function () {
+      if ($("loginModal")) $("loginModal").style.display = "none";
+      if ($("loginForm")) $("loginForm").reset();
+    };
+    window.openModal = function () {
+      if ($("vehicleForm")) $("vehicleForm").reset();
+      if ($("dupPlateAlert")) { $("dupPlateAlert").classList.remove("visible"); $("dupPlateAlert").textContent = ""; }
+      if ($("vehicleModal")) $("vehicleModal").style.display = "flex";
+      if ($("f_plaka")) $("f_plaka").focus();
+    };
+    window.closeModal = function () {
+      if ($("vehicleModal")) $("vehicleModal").style.display = "none";
+      if ($("vehicleForm")) $("vehicleForm").reset();
+      if ($("dupPlateAlert")) { $("dupPlateAlert").classList.remove("visible"); $("dupPlateAlert").textContent = ""; }
+    };
+    window.closeDescModal = function () {
+      editingDescKey = null;
+      if ($("descModal")) $("descModal").style.display = "none";
+      if ($("descForm")) $("descForm").reset();
+    };
+    window.openStaffEditModal = function (staffId) {
+      const s = staffList.find(x => x.id === staffId);
+      if (!s) return;
+      editingStaffId = staffId;
+      $("es_adsoyad").value = s.adSoyad || "";
+      $("es_gorev").value = s.gorev || "";
+      $("staffEditModal").style.display = "flex";
+      $("es_adsoyad").focus();
+    };
+    window.closeStaffEditModal = function () {
+      editingStaffId = null;
+      if ($("staffEditModal")) $("staffEditModal").style.display = "none";
+      if ($("staffEditForm")) $("staffEditForm").reset();
+    };
+
+    /* Modern Personel Listesi & Kompakt Takvim Görünümü */
+    function renderStaffAndCalendar() {
+      const targetDate = $("attTargetDate")?.value || todayIso();
+      const sevenDays = getSevenDaysEnding(targetDate);
+      const listEl = $("staffListContainer");
+      if (!listEl) return;
+
+      if (!staffList.length) {
+        listEl.innerHTML = `<div class="empty-state">Henüz personel eklenmemiş. Yönetici girişi yaparak personel ekleyebilirsiniz.</div>`;
+      } else {
+        listEl.innerHTML = `<div class="staff-cards-stack">` + staffList.map(s => {
+          const upperName = esc((s.adSoyad || "").toUpperCase());
+          const upperRole = esc((s.gorev || "").toUpperCase());
+
+          const sevenDaysHtml = sevenDays.map(dIso => {
+            const rec = (attendanceMap[dIso] || {})[s.id];
+            const isTarget = dIso === targetDate ? "is-target" : "";
+            let statusHtml = `<span class="week-day-mark mark-empty">•</span>`;
+            if (rec && rec.status === "geldi") {
+              statusHtml = `
+                <span class="week-day-mark mark-ok">✓</span>
+                <span class="week-day-time-pill">${esc(rec.time || "08:30")}</span>
+              `;
+            } else if (rec && rec.status === "gelmedi") {
+              statusHtml = `<span class="week-day-mark mark-no">✕</span>`;
+            }
+            return `
+              <div class="week-day-box ${isTarget}" title="${fmt(dIso)}">
+                <span class="week-day-date">${fmtShort(dIso)}</span>
+                ${statusHtml}
+              </div>
+            `;
+          }).join("");
+
+          return `
+            <div class="staff-card">
+              <div class="staff-card-main">
+                <div class="staff-identity">
+                  <div class="staff-avatar">${esc(getInitials(s.adSoyad))}</div>
+                  <div class="staff-full-title">${upperName} <span class="staff-role-inline">-${upperRole}-</span></div>
+                </div>
+                <div class="week-strip">
+                  ${sevenDaysHtml}
+                </div>
+              </div>
+              <div class="staff-admin-bar admin-only">
+                <div class="att-btns">
+                  <button type="button" class="btn-att-now" onclick="window.markAttendance('${s.id}','now')">🕒 İşe Geldi</button>
+                  <button type="button" class="btn-att-ontime" onclick="window.markAttendance('${s.id}','ontime')">⏱ Zamanında Geldi (08:30)</button>
+                  <button type="button" class="btn-att-absent" onclick="window.markAttendance('${s.id}','absent')">✖ Gelmedi</button>
+                </div>
+                <button type="button" class="btn-staff-edit" title="Personeli Düzenle" aria-label="Personeli Düzenle" onclick="window.openStaffEditModal('${s.id}')">✏️</button>
+              </div>
+            </div>
+          `;
+        }).join("") + `</div>`;
+      }
+
+      const monthSel = $("calMonthSelect");
+      const monthsSet = new Set([curYM(), calendarYM, ...Object.keys(attendanceMap).map(d => d.slice(0, 7))]);
+      const sortedMonths = [...monthsSet].filter(Boolean).sort((a, b) => b.localeCompare(a));
+      if (monthSel) {
+        monthSel.innerHTML = sortedMonths.map(m => `<option value="${m}" ${m === calendarYM ? "selected" : ""}>${esc(ymLabel(m))}</option>`).join("");
+      }
+
+      const [yStr, mStr] = calendarYM.split("-");
+      const year = +yStr, monthIdx = +mStr - 1;
+      const firstDay = new Date(year, monthIdx, 1);
+      const lastDay = new Date(year, monthIdx + 1, 0);
+      const startOffset = (firstDay.getDay() + 6) % 7;
+      const dows = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"];
+
+      let calHtml = dows.map(d => `<div class="cal-dow">${d}</div>`).join("");
+      for (let i = 0; i < startOffset; i++) calHtml += `<div class="cal-day empty"></div>`;
+
+      for (let day = 1; day <= lastDay.getDate(); day++) {
+        const iso = `${year}-${pad(monthIdx + 1)}-${pad(day)}`;
+        const isSel = iso === selectedCalendarDate ? "selected" : "";
+        calHtml += `
+          <div class="cal-day ${isSel}" onclick="window.selectCalendarDay('${iso}')">
+            <span class="cal-day-num">${day}</span>
+          </div>
+        `;
+      }
+      if ($("calendarGrid")) $("calendarGrid").innerHTML = calHtml;
+      renderSelectedDayDetail();
+    }
+
+    window.changeCalendarMonth = function (ym) {
+      calendarYM = ym;
+      selectedCalendarDate = `${ym}-01`;
+      if ($("attTargetDate")) $("attTargetDate").value = selectedCalendarDate;
+      renderStaffAndCalendar();
+    };
+
+    window.selectCalendarDay = function (iso) {
+      selectedCalendarDate = iso;
+      if ($("attTargetDate")) $("attTargetDate").value = iso;
+      renderStaffAndCalendar();
+    };
+
+    function renderSelectedDayDetail() {
+      const detailBox = $("selectedDayDetail");
+      if (!detailBox) return;
+      const recMap = attendanceMap[selectedCalendarDate] || {};
+      if ($("selectedDayTitle")) $("selectedDayTitle").textContent = `📅 ${fmt(selectedCalendarDate)} — Personel Giriş Durumu`;
+      if (!staffList.length) {
+        detailBox.innerHTML = `<div class="empty-state">Kayıtlı personel bulunmuyor.</div>`;
+        return;
+      }
+      detailBox.innerHTML = `<div class="detail-stack">` + staffList.map(s => {
+        const r = recMap[s.id];
+        let badgeHtml = `<span class="badge-none">Kayıt Yok</span>`;
+        if (r && r.status === "geldi") {
+          badgeHtml = `<span class="badge-time">✓ Geldi • ${esc(r.time || "08:30")}</span>`;
+        } else if (r && r.status === "gelmedi") {
+          badgeHtml = `<span class="badge-absent">✕ Gelmedi</span>`;
+        }
+        return `
+          <div class="detail-item">
+            <div><strong>${esc((s.adSoyad || "").toUpperCase())}</strong> <span style="color:#1d4ed8;font-weight:800;font-size:.73rem">-${esc((s.gorev || "").toUpperCase())}-</span></div>
+            <div>${badgeHtml}</div>
+          </div>
+        `;
+      }).join("") + `</div>`;
+    }
+
+    /* Araç Tablosu & Yardımcılar */
+    function serviceDaysCount(v) {
+      const start = parseIso(v.dosyaTarih);
+      if (!start) return -1;
+      const delivered = v.surec === "TESLİM EDİLDİ";
+      const end = delivered && v.teslimTarih ? parseIso(trToIso(v.teslimTarih)) : new Date(new Date().setHours(0, 0, 0, 0));
+      return Math.max(0, dayDiff(start, end || new Date()));
+    }
+    function daysCell(v) {
+      const n = serviceDaysCount(v);
+      if (n < 0) return `<span class="days">-</span>`;
+      const delivered = v.surec === "TESLİM EDİLDİ";
+      return `<span class="days ${!delivered && n >= LATE_DAYS ? "late" : ""}">${n} gün</span>`;
+    }
+    function repairStartCell(v) {
+      if (v.onarimTarih) return fmt(v.onarimTarih);
+      if (v.surec === "TESLİM EDİLDİ") return "-";
+      return `<button type="button" class="btn-start-repair admin-only" onclick="window.startRepair('${v.firebaseKey}')">🔧 Onarıma Başla</button>`;
+    }
+    function isLate(v) {
+      if (v.surec === "TESLİM EDİLDİ") return false;
+      const eta = parseIso(v.tahminiTeslim);
+      return !!eta && dayDiff(eta, new Date(new Date().setHours(0, 0, 0, 0))) > 0;
+    }
+    function etaCell(v) {
+      if (v.surec === "TESLİM EDİLDİ") return "-";
+      let html = isAdmin ? `<input type="date" class="date-input" value="${esc(v.tahminiTeslim || "")}" onchange="window.setEta('${v.firebaseKey}', this.value)">` : fmt(v.tahminiTeslim);
+      if (isLate(v)) {
+        const n = dayDiff(parseIso(v.tahminiTeslim), new Date(new Date().setHours(0, 0, 0, 0)));
+        html += `<span class="overdue">⚠ ${n} gün gecikti</span>`;
+      }
+      return html;
+    }
+    function sortVehicles(list, sortBy) {
+      const arr = [...list];
+      if (sortBy === "dosya_desc") return arr.sort((a, b) => (b.dosyaTarih || "").localeCompare(a.dosyaTarih || ""));
+      if (sortBy === "dosya_asc") return arr.sort((a, b) => (a.dosyaTarih || "9999-99-99").localeCompare(b.dosyaTarih || "9999-99-99"));
+      if (sortBy === "serviste_desc") return arr.sort((a, b) => serviceDaysCount(b) - serviceDaysCount(a));
+      if (sortBy === "serviste_asc") {
+        return arr.sort((a, b) => {
+          const da = serviceDaysCount(a) < 0 ? 1e9 : serviceDaysCount(a);
+          const dbDays = serviceDaysCount(b) < 0 ? 1e9 : serviceDaysCount(b);
+          return da - dbDays;
+        });
+      }
+      if (sortBy === "tahmini_asc") return arr.sort((a, b) => (a.tahminiTeslim || "9999-99-99").localeCompare(b.tahminiTeslim || "9999-99-99"));
+      if (sortBy === "tahmini_desc") return arr.sort((a, b) => (b.tahminiTeslim || "").localeCompare(a.tahminiTeslim || ""));
+      if (sortBy === "surec_asc") {
+        return arr.sort((a, b) => {
+          const ia = STATUS_LIST.indexOf(a.surec), ib = STATUS_LIST.indexOf(b.surec);
+          return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+        });
+      }
+      return arr;
+    }
+
+    window.startEditDeliveryDate = (key, col) => { editingDeliveryKey = `${col}:${key}`; renderAll(); };
+    window.cancelEditDeliveryDate = () => { editingDeliveryKey = null; renderAll(); };
+
+    function deliveryCell(v, col) {
+      if (v.surec !== "TESLİM EDİLDİ" && col !== "archived_vehicles") return "";
+      if (!isAdmin) return `<span class="delivery-text">📅 ${esc(v.teslimTarih) || "-"}</span>`;
+      if (editingDeliveryKey === `${col}:${v.firebaseKey}`) {
+        return `<input type="date" class="date-input" value="${trToIso(v.teslimTarih) || todayIso()}" onchange="window.saveDeliveryDate('${v.firebaseKey}', this.value, '${col}')"><button type="button" class="mini-x" onclick="window.cancelEditDeliveryDate()">✖</button>`;
+      }
+      return `<button type="button" class="delivery-badge-btn" onclick="window.startEditDeliveryDate('${v.firebaseKey}', '${col}')">📅 ${esc(v.teslimTarih) || "Tarih Seç"} ✏️</button>`;
+    }
+
+    function syncActiveCard() {
+      const val = $("statusFilter")?.value || "ALL";
+      const pill = $("activeFilterPill");
+      if (!pill) return;
+      if (activeTab === "current" && val !== "ALL") {
+        $("activeFilterText").textContent = "Filtre: " + (FILTER_LABELS[val] || val);
+        pill.classList.add("visible");
+      } else {
+        pill.classList.remove("visible");
+      }
+    }
+
+    window.resetFilters = function () {
+      $("searchInput").value = "";
+      $("statusFilter").value = "ALL";
+      $("insuranceFilter").value = "";
+      $("sortFilter").value = "default";
+      renderAll();
+    };
+    window.resetArchiveFilter = function () {
+      $("archiveSearchInput").value = "";
+      renderArchive();
+    };
+
+    function updateInsuranceDropdown() {
+      const sel = $("insuranceFilter");
+      if (!sel) return;
+      const cur = sel.value;
+      const list = [...new Set(vehicles.map(v => v.kasko).filter(Boolean))].sort((a, b) => a.localeCompare(b, "tr"));
+      sel.innerHTML = `<option value="">Tüm Sigorta / Kasko Şirketleri</option>` + list.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+      sel.value = cur;
+    }
+
+    function updateStats() {
+      const inRepairCount = vehicles.filter(v => v.surec === "ONARIM DEVAM EDİYOR").length;
+      if ($("dashRepairCount")) $("dashRepairCount").textContent = inRepairCount;
+      if ($("activeTabCount")) $("activeTabCount").textContent = vehicles.filter(v => v.surec !== "TESLİM EDİLDİ").length;
+      if ($("staffTabCount")) $("staffTabCount").textContent = staffList.length;
+      if ($("archiveTabCount")) $("archiveTabCount").textContent = archivedVehicles.length;
+    }
+
+    function matchesStatus(v, f) {
+      const s = v.surec;
+      if (f === "ALL") return s !== "TESLİM EDİLDİ";
+      if (f === "ALL_INC") return true;
+      if (f === "GRP_ONAY") return APPROVAL.includes(s);
+      if (f === "GRP_ONARIM") return REPAIR.includes(s);
+      if (f === "LATE") return isLate(v);
+      return s === f;
+    }
+
+    function buildWhatsAppMessage(v) {
+      const name = v.musteri || "Değerli Müşterimiz";
+      const plate = v.plaka || "aracınız";
+      const etaText = v.tahminiTeslim ? ` Tahmini teslim tarihiniz ${fmt(v.tahminiTeslim)} olarak öngörülmektedir.` : "";
+      switch (v.surec) {
+        case "PARÇALARI SİPARİŞ EDİLDİ": return `Sayın ${name}, ${plate} plakalı aracınızın gerekli parçaları sipariş edilmiştir. Parçalar ulaştığında onarım süreciyle ilgili sizi bilgilendireceğiz.`;
+        case "ONARIM RANDEVUSU VERİLDİ": return `Sayın ${name}, ${plate} plakalı aracınız için onarım randevusu oluşturulmuştur.${etaText} Detaylı bilgi için bizimle iletişime geçebilirsiniz.`;
+        case "ONARIM DEVAM EDİYOR": return `Sayın ${name}, ${plate} plakalı aracınızın onarım işlemleri atölyemizde devam etmektedir.${etaText}`;
+        case "SON KONTROLDE": return `Sayın ${name}, ${plate} plakalı aracınızın onarımı büyük ölçüde tamamlanmış olup son kalite kontrol aşamasındadır. Kısa süre içinde net bilgi vereceğiz.`;
+        case "TESLİM EDİLDİ": return `Sayın ${name}, ${plate} plakalı aracınızın onarımı tamamlanmıştır. Teslim alabilirsiniz.`;
+        case "MODÜL ONAY BEKLİYOR":
+        case "EKSPER ONAYI BEKLİYOR":
+        case "PERT DURUMU BEKLİYOR": return `Sayın ${name}, ${plate} plakalı aracınız için sigorta/eksper onay süreci takip edilmektedir. Gelişme oldukça sizi bilgilendireceğiz.`;
+        default: return `Sayın ${name}, ${plate} plakalı aracınızın güncel durumu (${v.surec || "takip aşamasında"}) hakkında bilgi vermek isteriz.`;
+      }
+    }
+
+    window.sendWhatsApp = function (key) {
+      const v = vehicles.find(x => x.firebaseKey === key);
+      if (!v || !v.telefon) return;
+      let d = v.telefon.replace(/\D/g, "");
+      if (d.startsWith("00")) d = d.slice(2);
+      else if (d.startsWith("0")) d = "90" + d.slice(1);
+      else if (d.length === 10) d = "90" + d;
+      window.open(`https://wa.me/${d}?text=${encodeURIComponent(buildWhatsAppMessage(v))}`, "_blank");
+    };
+
+    function findDuplicatePlates(plateInput) {
+      const target = normPlate(plateInput);
+      if (target.length < 4) return [];
+      return vehicles.filter(v => normPlate(v.plaka) === target);
+    }
+
+    window.checkDuplicatePlateUI = function () {
+      const alertEl = $("dupPlateAlert");
+      if (!alertEl) return;
+      const matches = findDuplicatePlates($("f_plaka").value);
+      if (!matches.length) {
+        alertEl.classList.remove("visible");
+        alertEl.textContent = "";
+        return;
+      }
+      const summary = matches.map(m => `${m.plaka} (${m.musteri || "Müşteri belirtilmemiş"} — ${m.surec})`).join(" • ");
+      alertEl.textContent = `⚠ Bu plaka aktif listede zaten kayıtlı: ${summary}`;
+      alertEl.classList.add("visible");
+    };
+
+    function notesCell(v, col) {
+      return `<div class="desc-row">
+        <div class="desc-text">${esc(v.aciklama) || "-"}</div>
+        <button type="button" class="btn-icon-edit admin-only" title="Açıklamayı Düzenle" aria-label="Açıklamayı Düzenle" onclick="window.openDescModal('${v.firebaseKey}','${col}')">✏️</button>
       </div>`;
-  }).join("");
-}
+    }
 
-/* Araç Tablosu & Yardımcılar */
-function serviceDaysCount(v) {
-  const start = parseIso(v.dosyaTarih);
-  if (!start) return -1;
-  const delivered = v.surec === "TESLİM EDİLDİ";
-  const end = delivered && v.teslimTarih ? parseIso(trToIso(v.teslimTarih)) : new Date(new Date().setHours(0, 0, 0, 0));
-  return Math.max(0, dayDiff(start, end || new Date()));
-}
-function daysCell(v) {
-  const n = serviceDaysCount(v);
-  if (n < 0) return `<span class="days">-</span>`;
-  const delivered = v.surec === "TESLİM EDİLDİ";
-  return `<span class="days ${!delivered && n >= LATE_DAYS ? "late" : ""}">${n} gün</span>`;
-}
-function repairStartCell(v) {
-  if (v.onarimTarih) return fmt(v.onarimTarih);
-  if (v.surec === "TESLİM EDİLDİ") return "-";
-  return `<button type="button" class="btn-start-repair admin-only" onclick="window.startRepair('${v.firebaseKey}')">🔧 Onarıma Başla</button>`;
-}
-function isLate(v) {
-  if (v.surec === "TESLİM EDİLDİ") return false;
-  const eta = parseIso(v.tahminiTeslim);
-  return !!eta && dayDiff(eta, new Date(new Date().setHours(0, 0, 0, 0))) > 0;
-}
-function etaCell(v) {
-  if (v.surec === "TESLİM EDİLDİ") return "-";
-  let html = isAdmin
-    ? `<input type="date" class="date-input" value="${esc(v.tahminiTeslim || "")}" onchange="window.setEta('${v.firebaseKey}', this.value)">`
-    : fmt(v.tahminiTeslim);
-  if (isLate(v)) {
-    const n = dayDiff(parseIso(v.tahminiTeslim), new Date(new Date().setHours(0, 0, 0, 0)));
-    html += `<span class="overdue">⚠ ${n} gün gecikti</span>`;
-  }
-  return html;
-}
-function sortVehicles(list, sortBy) {
-  const arr = [...list];
-  if (sortBy === "dosya_desc") return arr.sort((a, b) => (b.dosyaTarih || "").localeCompare(a.dosyaTarih || ""));
-  if (sortBy === "dosya_asc") return arr.sort((a, b) => (a.dosyaTarih || "9999-99-99").localeCompare(b.dosyaTarih || "9999-99-99"));
-  if (sortBy === "serviste_desc") return arr.sort((a, b) => serviceDaysCount(b) - serviceDaysCount(a));
-  if (sortBy === "serviste_asc") {
-    return arr.sort((a, b) => {
-      const da = serviceDaysCount(a) < 0 ? 1e9 : serviceDaysCount(a);
-      const dbDays = serviceDaysCount(b) < 0 ? 1e9 : serviceDaysCount(b);
-      return da - dbDays;
+    function nextStepButtonHtml(v) {
+      const step = NEXT_STEP_MAP[v.surec];
+      if (!step) return "";
+      return `<button type="button" class="btn-next-step ${step.deliver ? "is-deliver" : ""} admin-only" title="Sonraki aşamaya geçir: ${esc(step.next)}" aria-label="Sonraki aşamaya geçir" onclick="window.changeStatus('${v.firebaseKey}','${step.next}')">➜</button>`;
+    }
+
+    function renderCurrentTable() {
+      const tbody = $("vehicleTableBody");
+      if (!tbody) return;
+      const search = $("searchInput").value.trim().toLowerCase();
+      const sf = $("statusFilter").value, ins = $("insuranceFilter").value, sortBy = $("sortFilter").value;
+      const filtered = vehicles.filter(v => {
+        if (!matchesStatus(v, sf)) return false;
+        if (ins && v.kasko !== ins) return false;
+        return `${v.plaka} ${v.musteri} ${v.telefon || ""} ${v.kasko} ${v.aciklama} ${v.teslimTarih || ""}`.toLowerCase().includes(search);
+      });
+      const rows = sortVehicles(filtered, sortBy);
+      tbody.innerHTML = rows.length ? rows.map((v, i) => `
+        <tr>
+          <td><strong>${i + 1}</strong></td>
+          <td><span class="plate"><span class="plate-text">${esc(v.plaka)}</span></span></td>
+          <td><strong>${esc(v.musteri)}</strong>
+            <div class="phone-line">${v.telefon ? `<span>📞 ${esc(v.telefon)}</span>` : ""}
+              <button type="button" class="btn-wa admin-only" title="Mevcut sürece uygun WhatsApp mesajı gönder" onclick="window.sendWhatsApp('${v.firebaseKey}')" ${v.telefon ? "" : "style="display:none!important""}>WhatsApp</button>
+              <button type="button" class="btn-small admin-only" style="margin-top:0;padding:4px 7px;font-size:13px;min-width:27px;justify-content:center" title="Telefon ekle / düzenle" aria-label="Telefon ekle / düzenle" onclick="window.editPhone('${v.firebaseKey}')">📞+</button></div></td>
+          <td>${esc(v.kasko) || "-"}</td>
+          <td>${fmt(v.dosyaTarih)}</td>
+          <td>${daysCell(v)}</td>
+          <td>${repairStartCell(v)}</td>
+          <td>${etaCell(v)}</td>
+          <td><div class="status-cell">
+            ${isAdmin ? `<select class="status-select ${STATUS_CLASS[v.surec] || "st-devam"}" onchange="window.changeStatus('${v.firebaseKey}', this.value)">${STATUS_LIST.map(s => `<option value="${s}" ${v.surec === s ? "selected" : ""}>${s}</option>`).join("")}</select>` : `<span class="status-badge ${STATUS_CLASS[v.surec] || "st-devam"}">${esc(v.surec)}</span>`}
+            ${nextStepButtonHtml(v)}
+            ${deliveryCell(v, "vehicles")}</div></td>
+          <td class="notes-cell">${notesCell(v, "vehicles")}</td>
+          <td class="admin-only"><button type="button" class="btn-danger" onclick="window.deleteVehicle('${v.firebaseKey}','vehicles')">Sil</button></td>
+        </tr>`).join("") : `<tr><td colspan="11"><div class="empty-state">Kayıt bulunamadı.</div></td></tr>`;
+    }
+
+    function renderArchive() {
+      const box = $("archiveGroupsContainer");
+      if (!box) return;
+      if (!archivedVehicles.length) {
+        box.innerHTML = `<div class="empty-state">Henüz geçmiş aylara taşınmış teslim edilmiş araç yok.</div>`;
+        return;
+      }
+      const q = ($("archiveSearchInput")?.value || "").trim().toLowerCase();
+      const filtered = q ? archivedVehicles.filter(v => `${v.plaka} ${v.musteri} ${v.kasko} ${v.aciklama} ${v.teslimTarih || ""}`.toLowerCase().includes(q)) : archivedVehicles;
+      if (!filtered.length) {
+        box.innerHTML = `<div class="empty-state">Geçmiş aylarda "${esc(q)}" aramasına uygun kayıt bulunamadı.</div>`;
+        return;
+      }
+      const g = {};
+      filtered.forEach(v => { const ym = v.archiveMonth || ymFromDelivery(v.teslimTarih); (g[ym] = g[ym] || []).push(v); });
+      box.innerHTML = Object.keys(g).sort((a, b) => b.localeCompare(a)).map(ym => `
+        <div class="month-group">
+          <div class="month-header"><span class="month-title">🗓️ ${esc(ymLabel(ym))}</span><span class="month-pill">${g[ym].length} Teslim Edilen Araç</span></div>
+          <div class="table-wrapper"><table>
+            <thead><tr><th>Sıra</th><th>Araç Plakası</th><th>Müşteri</th><th>Kasko / Sigorta / Tür</th><th>Dosya Açılış</th><th>Serviste</th><th>Teslim Tarihi</th><th>Açıklama</th><th class="admin-only">İşlem</th></tr></thead>
+            <tbody>${g[ym].map((v, i) => `
+              <tr>
+                <td><strong>${i + 1}</strong></td>
+                <td><span class="plate"><span class="plate-text">${esc(v.plaka)}</span></span></td>
+                <td><strong>${esc(v.musteri)}</strong></td>
+                <td>${esc(v.kasko) || "-"}</td>
+                <td>${fmt(v.dosyaTarih)}</td>
+                <td>${daysCell(v)}</td>
+                <td><div class="status-cell">${deliveryCell(v, "archived_vehicles")}</div></td>
+                <td class="notes-cell">${notesCell(v, "archived_vehicles")}</td>
+                <td class="admin-only"><button type="button" class="btn-danger" onclick="window.deleteVehicle('${v.firebaseKey}','archived_vehicles')">Sil</button></td>
+              </tr>`).join("")}</tbody>
+          </table></div>
+        </div>`).join("");
+    }
+
+    function renderAll() {
+      updateStats();
+      updateInsuranceDropdown();
+      renderCurrentTable();
+      renderStaffAndCalendar();
+      renderArchive();
+      syncActiveCard();
+    }
+
+    window.openDescModal = function (key, col) {
+      const item = (col === "archived_vehicles" ? archivedVehicles : vehicles).find(v => v.firebaseKey === key);
+      if (!item) return;
+      editingDescKey = { key, col };
+      $("descModalTitle").textContent = `${item.plaka} — Açıklamayı Düzenle`;
+      $("f_aciklama_duzenle").value = item.aciklama || "";
+      $("descModal").style.display = "flex";
+      $("f_aciklama_duzenle").focus();
+    };
+
+    window.exportCSV = function () {
+      const headers = ["Dönem","Sıra No","ARAÇ PLAKASI","MÜŞTERİ ADI / UNVAN","TELEFON","KASKO UNVAN","DOSYA AÇILMA TARİHİ","ONARIM BAŞLAMA TARİHİ","TAHMİNİ TESLİM","ONARIM SÜRECİ","TESLİM TARİHİ","AÇIKLAMA"];
+      const mk = (p, v) => [p, 0, v.plaka, v.musteri, v.telefon, v.kasko, fmt(v.dosyaTarih), fmt(v.onarimTarih), fmt(v.tahminiTeslim), v.surec, v.teslimTarih || "-", v.aciklama];
+      const all = [
+        ...vehicles.map(v => mk(`Aktif (${ymLabel(curYM())})`, v)),
+        ...archivedVehicles.map(v => mk(`Geçmiş Ay (${ymLabel(v.archiveMonth || ymFromDelivery(v.teslimTarih))})`, v))
+      ].map((r, i) => { r[1] = i + 1; return r; });
+      const q = x => { let s = (x == null ? "" : x).toString(); if (/^[=+\-@]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; };
+      const rows = all.map(r => r.map(q).join(";"));
+      const blob = new Blob(["﻿" + [headers.join(";"), ...rows].join("
+")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `Orsa_Oto_Kaporta_Takip_${new Date().toLocaleDateString("tr-TR")}.csv`;
+      a.click();
+    };
+
+    window.addEventListener("DOMContentLoaded", () => {
+      updateClock();
+      setInterval(updateClock, 1000);
+      if ($("attTargetDate")) $("attTargetDate").value = todayIso();
+      $("searchInput")?.addEventListener("input", renderAll);
+      $("archiveSearchInput")?.addEventListener("input", renderArchive);
+      $("statusFilter")?.addEventListener("change", renderAll);
+      $("insuranceFilter")?.addEventListener("change", renderAll);
+      $("sortFilter")?.addEventListener("change", renderAll);
+      $("f_plaka")?.addEventListener("input", window.checkDuplicatePlateUI);
+      $("attTargetDate")?.addEventListener("change", e => {
+        selectedCalendarDate = e.target.value || todayIso();
+        calendarYM = selectedCalendarDate.slice(0, 7);
+        renderStaffAndCalendar();
+      });
+      document.addEventListener("keydown", e => {
+        if (e.key !== "Escape") return;
+        window.closeModal();
+        window.closeDescModal();
+        window.closeStaffEditModal();
+        window.closeLogin();
+      });
+      renderAll();
     });
-  }
-  if (sortBy === "tahmini_asc") return arr.sort((a, b) => (a.tahminiTeslim || "9999-99-99").localeCompare(b.tahminiTeslim || "9999-99-99"));
-  if (sortBy === "tahmini_desc") return arr.sort((a, b) => (b.tahminiTeslim || "").localeCompare(a.tahminiTeslim || ""));
-  if (sortBy === "surec_asc") {
-    return arr.sort((a, b) => {
-      const ia = STATUS_LIST.indexOf(a.surec), ib = STATUS_LIST.indexOf(b.surec);
-      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+  </script>
+
+  <!-- 2. FIREBASE VERİTABANI & YÖNETİCİ İŞLEMLERİ -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getDatabase, ref, set, update, onValue, push, remove } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAXYhU-jKeTfn7rPLNPsaR_9a4uucyDglk",
+      authDomain: "kaporta-takip-78e5b.firebaseapp.com",
+      databaseURL: "https://kaporta-takip-78e5b-default-rtdb.firebaseio.com",
+      projectId: "kaporta-takip-78e5b",
+      storageBucket: "kaporta-takip-78e5b.firebasestorage.app",
+      messagingSenderId: "395154933101",
+      appId: "1:395154933101:web:f0ced7654eb3668c794664",
+      measurementId: "G-TYPWN0J6J8"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const auth = getAuth(app);
+    const vehiclesRef = ref(db, "vehicles");
+    const metaRef = ref(db, "meta/lastResetMonth");
+    const staffRef = ref(db, "staff");
+    const attendanceRef = ref(db, "attendance");
+
+    const safe = p => Promise.resolve(p).catch(e => {
+      console.error(e);
+      alert("Kayıt yapılamadı: " + (e && e.message ? e.message : e) + "
+Yönetici girişi yaptığınızdan emin olun.");
     });
-  }
-  return arr;
-}
-window.startEditDeliveryDate = (key, col) => { editingDeliveryKey = `${col}:${key}`; renderAll(); };
-window.cancelEditDeliveryDate = () => { editingDeliveryKey = null; renderAll(); };
-function deliveryCell(v, col) {
-  if (v.surec !== "TESLİM EDİLDİ" && col !== "archived_vehicles") return "";
-  if (!isAdmin) return `<span class="delivery-text">📅 ${esc(v.teslimTarih) || "-"}</span>`;
-  if (editingDeliveryKey === `${col}:${v.firebaseKey}`) {
-    return `<input type="date" class="date-input" value="${trToIso(v.teslimTarih) || todayIso()}" onchange="window.saveDeliveryDate('${v.firebaseKey}', this.value, '${col}')"><button type="button" class="mini-x" onclick="window.cancelEditDeliveryDate()">✖</button>`;
-  }
-  return `<button type="button" class="delivery-badge-btn" onclick="window.startEditDeliveryDate('${v.firebaseKey}', '${col}')">📅 ${esc(v.teslimTarih) || "Tarih Seç"} ✏️</button>`;
-}
-function syncActiveCard() {
-  const val = $("statusFilter")?.value || "ALL";
-  const pill = $("activeFilterPill");
-  if (!pill) return;
-  if (activeTab === "current" && val !== "ALL") {
-    $("activeFilterText").textContent = "Filtre: " + (FILTER_LABELS[val] || val);
-    pill.classList.add("visible");
-  } else {
-    pill.classList.remove("visible");
-  }
-}
-window.resetFilters = function () {
-  $("searchInput").value = "";
-  $("statusFilter").value = "ALL";
-  $("insuranceFilter").value = "";
-  $("sortFilter").value = "default";
-  renderAll();
-};
-window.resetArchiveFilter = function () {
-  $("archiveSearchInput").value = "";
-  renderArchive();
-};
-function updateInsuranceDropdown() {
-  const sel = $("insuranceFilter");
-  if (!sel) return;
-  const cur = sel.value;
-  const list = [...new Set(vehicles.map(v => v.kasko).filter(Boolean))].sort((a, b) => a.localeCompare(b, "tr"));
-  sel.innerHTML = `<option value="">Tüm Sigorta / Kasko Şirketleri</option>` + list.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
-  sel.value = cur;
-}
-function updateStats() {
-  const inRepairCount = vehicles.filter(v => v.surec === "ONARIM DEVAM EDİYOR").length;
-  if ($("dashRepairCount")) $("dashRepairCount").textContent = inRepairCount;
-  if ($("activeTabCount")) $("activeTabCount").textContent = vehicles.filter(v => v.surec !== "TESLİM EDİLDİ").length;
-  if ($("staffTabCount")) $("staffTabCount").textContent = staffList.length;
-  if ($("archiveTabCount")) $("archiveTabCount").textContent = archivedVehicles.length;
-}
-function matchesStatus(v, f) {
-  const s = v.surec;
-  if (f === "ALL") return s !== "TESLİM EDİLDİ";
-  if (f === "ALL_INC") return true;
-  if (f === "GRP_ONAY") return APPROVAL.includes(s);
-  if (f === "GRP_ONARIM") return REPAIR.includes(s);
-  if (f === "LATE") return isLate(v);
-  return s === f;
-}
-function buildWhatsAppMessage(v) {
-  const name = v.musteri || "Değerli Müşterimiz";
-  const plate = v.plaka || "aracınız";
-  const etaText = v.tahminiTeslim ? ` Tahmini teslim tarihiniz ${fmt(v.tahminiTeslim)} olarak öngörülmektedir.` : "";
-  switch (v.surec) {
-    case "PARÇALARI SİPARİŞ EDİLDİ":
-      return `Sayın ${name}, ${plate} plakalı aracınızın gerekli parçaları sipariş edilmiştir. Parçalar ulaştığında onarım süreciyle ilgili sizi bilgilendireceğiz.`;
-    case "ONARIM RANDEVUSU VERİLDİ":
-      return `Sayın ${name}, ${plate} plakalı aracınız için onarım randevusu oluşturulmuştur.${etaText} Detaylı bilgi için bizimle iletişime geçebilirsiniz.`;
-    case "ONARIM DEVAM EDİYOR":
-      return `Sayın ${name}, ${plate} plakalı aracınızın onarım işlemleri atölyemizde devam etmektedir.${etaText}`;
-    case "SON KONTROLDE":
-      return `Sayın ${name}, ${plate} plakalı aracınızın onarımı büyük ölçüde tamamlanmış olup son kalite kontrol aşamasındadır. Kısa süre içinde net bilgi vereceğiz.`;
-    case "TESLİM EDİLDİ":
-      return `Sayın ${name}, ${plate} plakalı aracınızın onarımı tamamlanmıştır. Teslim alabilirsiniz.`;
-    case "MODÜL ONAY BEKLİYOR":
-    case "EKSPER ONAYI BEKLİYOR":
-    case "PERT DURUMU BEKLİYOR":
-      return `Sayın ${name}, ${plate} plakalı aracınız için sigorta/eksper onay süreci takip edilmektedir. Gelişme oldukça sizi bilgilendireceğiz.`;
-    default:
-      return `Sayın ${name}, ${plate} plakalı aracınızın güncel durumu (${v.surec || "takip aşamasında"}) hakkında bilgi vermek isteriz.`;
-  }
-}
-window.sendWhatsApp = function (key) {
-  const v = vehicles.find(x => x.firebaseKey === key);
-  if (!v || !v.telefon) return;
-  let d = v.telefon.replace(/\D/g, "");
-  if (d.startsWith("00")) d = d.slice(2);
-  else if (d.startsWith("0")) d = "90" + d.slice(1);
-  else if (d.length === 10) d = "90" + d;
-  window.open(`https://wa.me/${d}?text=${encodeURIComponent(buildWhatsAppMessage(v))}`, "_blank");
-};
-function findDuplicatePlates(plateInput) {
-  const target = normPlate(plateInput);
-  if (target.length < 4) return [];
-  return vehicles.filter(v => normPlate(v.plaka) === target);
-}
-window.checkDuplicatePlateUI = function () {
-  const alertEl = $("dupPlateAlert");
-  if (!alertEl) return;
-  const matches = findDuplicatePlates($("f_plaka").value);
-  if (!matches.length) {
-    alertEl.classList.remove("visible");
-    alertEl.textContent = "";
-    return;
-  }
-  const summary = matches.map(m => `${m.plaka} (${m.musteri || "Müşteri belirtilmemiş"} — ${m.surec})`).join(" • ");
-  alertEl.textContent = `⚠ Bu plaka aktif listede zaten kayıtlı: ${summary}`;
-  alertEl.classList.add("visible");
-};
-function notesCell(v, col) {
-  return `<div class="desc-row">
-    <div class="desc-text">${esc(v.aciklama) || "-"}</div>
-    <button type="button" class="btn-icon-edit admin-only" title="Açıklamayı Düzenle" aria-label="Açıklamayı Düzenle" onclick="window.openDescModal('${v.firebaseKey}','${col}')">✏️</button>
-  </div>`;
-}
-function nextStepButtonHtml(v) {
-  const step = NEXT_STEP_MAP[v.surec];
-  if (!step) return "";
-  return `<button type="button"
-    class="btn-next-step ${step.deliver ? "is-deliver" : ""} admin-only"
-    title="Sonraki aşamaya geçir: ${esc(step.next)}"
-    aria-label="Sonraki aşamaya geçir"
-    onclick="window.changeStatus('${v.firebaseKey}','${step.next}')">➜</button>`;
-}
-function renderCurrentTable() {
-  const tbody = $("vehicleTableBody");
-  if (!tbody) return;
-  const search = $("searchInput").value.trim().toLowerCase();
-  const sf = $("statusFilter").value, ins = $("insuranceFilter").value, sortBy = $("sortFilter").value;
-  const filtered = vehicles.filter(v => {
-    if (!matchesStatus(v, sf)) return false;
-    if (ins && v.kasko !== ins) return false;
-    return `${v.plaka} ${v.musteri} ${v.telefon || ""} ${v.kasko} ${v.aciklama} ${v.teslimTarih || ""}`.toLowerCase().includes(search);
-  });
-  const rows = sortVehicles(filtered, sortBy);
-  tbody.innerHTML = rows.length ? rows.map((v, i) => `
-    <tr>
-      <td><strong>${i + 1}</strong></td>
-      <td><span class="plate"><span class="plate-text">${esc(v.plaka)}</span></span></td>
-      <td><strong>${esc(v.musteri)}</strong>
-        <div class="phone-line">${v.telefon ? `<span>📞 ${esc(v.telefon)}</span>` : ""}
-        <button type="button" class="btn-wa admin-only" title="Mevcut sürece uygun WhatsApp mesajı gönder" onclick="window.sendWhatsApp('${v.firebaseKey}')" ${v.telefon ? "" : "style=\"display:none!important\""}>WhatsApp</button>
-        <button type="button" class="btn-small admin-only" style="margin-top:0;padding:4px 7px;font-size:13px;min-width:27px;justify-content:center" title="Telefon ekle / düzenle" aria-label="Telefon ekle / düzenle" onclick="window.editPhone('${v.firebaseKey}')">📞+</button></div></td>
-      <td>${esc(v.kasko) || "-"}</td>
-      <td>${fmt(v.dosyaTarih)}</td>
-      <td>${daysCell(v)}</td>
-      <td>${repairStartCell(v)}</td>
-      <td>${etaCell(v)}</td>
-      <td><div class="status-cell">
-        ${isAdmin
-          ? `<select class="status-select ${STATUS_CLASS[v.surec] || "st-devam"}" onchange="window.changeStatus('${v.firebaseKey}', this.value)">${STATUS_LIST.map(s => `<option value="${s}" ${v.surec === s ? "selected" : ""}>${s}</option>`).join("")}</select>`
-          : `<span class="status-badge ${STATUS_CLASS[v.surec] || "st-devam"}">${esc(v.surec)}</span>`}
-        ${nextStepButtonHtml(v)}
-        ${deliveryCell(v, "vehicles")}</div></td>
-      <td class="notes-cell">${notesCell(v, "vehicles")}</td>
-      <td class="admin-only"><button type="button" class="btn-danger" onclick="window.deleteVehicle('${v.firebaseKey}','vehicles')">Sil</button></td>
-    </tr>`).join("") : `<tr><td colspan="11"><div class="empty-state">Kayıt bulunamadı.</div></td></tr>`;
-}
-function renderArchive() {
-  const box = $("archiveGroupsContainer");
-  if (!box) return;
-  if (!archivedVehicles.length) {
-    box.innerHTML = `<div class="empty-state">Henüz geçmiş aylara taşınmış teslim edilmiş araç yok.</div>`;
-    return;
-  }
-  const q = ($("archiveSearchInput")?.value || "").trim().toLowerCase();
-  const filtered = q
-    ? archivedVehicles.filter(v => `${v.plaka} ${v.musteri} ${v.kasko} ${v.aciklama} ${v.teslimTarih || ""}`.toLowerCase().includes(q))
-    : archivedVehicles;
-  if (!filtered.length) {
-    box.innerHTML = `<div class="empty-state">Geçmiş aylarda "${esc(q)}" aramasına uygun kayıt bulunamadı.</div>`;
-    return;
-  }
-  const g = {};
-  filtered.forEach(v => { const ym = v.archiveMonth || ymFromDelivery(v.teslimTarih); (g[ym] = g[ym] || []).push(v); });
-  box.innerHTML = Object.keys(g).sort((a, b) => b.localeCompare(a)).map(ym => `
-    <div class="month-group">
-      <div class="month-header"><span class="month-title">🗓️ ${esc(ymLabel(ym))}</span><span class="month-pill">${g[ym].length} Teslim Edilen Araç</span></div>
-      <div class="table-wrapper"><table>
-        <thead><tr><th>Sıra</th><th>Araç Plakası</th><th>Müşteri</th><th>Kasko / Sigorta / Tür</th><th>Dosya Açılış</th><th>Serviste</th><th>Teslim Tarihi</th><th>Açıklama</th><th class="admin-only">İşlem</th></tr></thead>
-        <tbody>${g[ym].map((v, i) => `
-          <tr>
-            <td><strong>${i + 1}</strong></td>
-            <td><span class="plate"><span class="plate-text">${esc(v.plaka)}</span></span></td>
-            <td><strong>${esc(v.musteri)}</strong></td>
-            <td>${esc(v.kasko) || "-"}</td>
-            <td>${fmt(v.dosyaTarih)}</td>
-            <td>${daysCell(v)}</td>
-            <td><div class="status-cell">${deliveryCell(v, "archived_vehicles")}</div></td>
-            <td class="notes-cell">${notesCell(v, "archived_vehicles")}</td>
-            <td class="admin-only"><button type="button" class="btn-danger" onclick="window.deleteVehicle('${v.firebaseKey}','archived_vehicles')">Sil</button></td>
-          </tr>`).join("")}</tbody>
-      </table></div>
-    </div>`).join("");
-}
-function renderAll() {
-  updateStats();
-  updateInsuranceDropdown();
-  renderCurrentTable();
-  renderStaffAndCalendar();
-  renderArchive();
-  syncActiveCard();
-}
-window.openDescModal = function (key, col) {
-  const item = (col === "archived_vehicles" ? archivedVehicles : vehicles).find(v => v.firebaseKey === key);
-  if (!item) return;
-  editingDescKey = { key, col };
-  $("descModalTitle").textContent = `${item.plaka} — Açıklamayı Düzenle`;
-  $("f_aciklama_duzenle").value = item.aciklama || "";
-  $("descModal").style.display = "flex";
-  $("f_aciklama_duzenle").focus();
-};
-window.exportCSV = function () {
-  const headers = ["Dönem","Sıra No","ARAÇ PLAKASI","MÜŞTERİ ADI / UNVAN","TELEFON","KASKO UNVAN","DOSYA AÇILMA TARİHİ","ONARIM BAŞLAMA TARİHİ","TAHMİNİ TESLİM","ONARIM SÜRECİ","TESLİM TARİHİ","AÇIKLAMA"];
-  const mk = (p, v) => [p, 0, v.plaka, v.musteri, v.telefon, v.kasko, fmt(v.dosyaTarih), fmt(v.onarimTarih), fmt(v.tahminiTeslim), v.surec, v.teslimTarih || "-", v.aciklama];
-  const all = [
-    ...vehicles.map(v => mk(`Aktif (${ymLabel(curYM())})`, v)),
-    ...archivedVehicles.map(v => mk(`Geçmiş Ay (${ymLabel(v.archiveMonth || ymFromDelivery(v.teslimTarih))})`, v))
-  ].map((r, i) => { r[1] = i + 1; return r; });
-  const q = x => { let s = (x == null ? "" : x).toString(); if (/^[=+\-@]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; };
-  const rows = all.map(r => r.map(q).join(";"));
-  const blob = new Blob(["\uFEFF" + [headers.join(";"), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = `Orsa_Oto_Kaporta_Takip_${new Date().toLocaleDateString("tr-TR")}.csv`;
-  a.click();
-};
 
-window.addEventListener("DOMContentLoaded", () => {
-  updateClock();
-  setInterval(updateClock, 1000);
-  if ($("attTargetDate")) $("attTargetDate").value = todayIso();
+    function clean(v) {
+      return {
+        id: v.id ?? Date.now(),
+        plaka: v.plaka || "",
+        musteri: v.musteri || "",
+        telefon: v.telefon || "",
+        kasko: v.kasko || "",
+        dosyaTarih: v.dosyaTarih || "",
+        onarimTarih: v.onarimTarih || "",
+        tahminiTeslim: v.tahminiTeslim || "",
+        surec: v.surec || "",
+        teslimTarih: v.teslimTarih || "",
+        aciklama: v.aciklama || ""
+      };
+    }
 
-  $("searchInput")?.addEventListener("input", renderAll);
-  $("archiveSearchInput")?.addEventListener("input", renderArchive);
-  $("statusFilter")?.addEventListener("change", renderAll);
-  $("insuranceFilter")?.addEventListener("change", renderAll);
-  $("sortFilter")?.addEventListener("change", renderAll);
-  $("f_plaka")?.addEventListener("input", window.checkDuplicatePlateUI);
-  $("attTargetDate")?.addEventListener("change", e => {
-    selectedCalendarDate = e.target.value || todayIso();
-    calendarYM = selectedCalendarDate.slice(0, 7);
-    renderStaffAndCalendar();
-  });
+    function softRender() {
+      const a = document.activeElement;
+      if (a && a.classList && a.classList.contains("date-input")) return;
+      if (renderScheduled) return;
+      renderScheduled = true;
+      requestAnimationFrame(() => {
+        renderScheduled = false;
+        renderAll();
+      });
+    }
 
-  document.addEventListener("keydown", e => {
-    if (e.key !== "Escape") return;
-    window.closeModal(); window.closeDescModal(); window.closeLogin();
-  });
-  renderAll();
-});
-</script>
+    onAuthStateChanged(auth, user => {
+      isAdmin = !!user;
+      document.body.classList.toggle("admin", isAdmin);
+      editingDeliveryKey = null;
+      renderAll();
+      runRollover(false);
+    });
 
-<!-- 2. FIREBASE VERİTABANI & YÖNETİCİ İŞLEMLERİ -->
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-import { getDatabase, ref, set, update, onValue, push, remove } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
-import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    window.doLogin = async function (e) {
+      e.preventDefault();
+      try {
+        await setPersistence(auth, browserLocalPersistence);
+        await signInWithEmailAndPassword(auth, $("l_email").value.trim(), $("l_pass").value);
+        window.closeLogin();
+      } catch (err) {
+        alert("Giriş başarısız: e-posta veya şifre hatalı.");
+      }
+    };
+    window.doLogout = () => signOut(auth);
 
-const firebaseConfig = {
-  apiKey: "AIzaSyAXYhU-jKeTfn7rPLNPsaR_9a4uucyDglk",
-  authDomain: "kaporta-takip-78e5b.firebaseapp.com",
-  databaseURL: "https://kaporta-takip-78e5b-default-rtdb.firebaseio.com",
-  projectId: "kaporta-takip-78e5b",
-  storageBucket: "kaporta-takip-78e5b.firebasestorage.app",
-  messagingSenderId: "395154933101",
-  appId: "1:395154933101:web:f0ced7654eb3668c794664",
-  measurementId: "G-TYPWN0J6J8"
-};
-const app = initializeApp(firebaseConfig);
-const db = getDatabase(app);
-const auth = getAuth(app);
+    async function runRollover(force = false) {
+      if (!isAdmin || rolloverBusy || !vehiclesLoaded || !metaLoaded) return;
+      const cur = curYM();
+      if (!force && lastResetMonth === cur) return;
+      const updates = { "meta/lastResetMonth": cur };
+      vehicles.filter(v => v.surec === "TESLİM EDİLDİ").forEach(v => {
+        const tarih = v.teslimTarih || todayTr();
+        updates[`archived_vehicles/a_${v.firebaseKey}`] = { ...clean(v), teslimTarih: tarih, archiveMonth: ymFromDelivery(tarih) };
+        updates[`vehicles/${v.firebaseKey}`] = null;
+      });
+      rolloverBusy = true;
+      try { await update(ref(db), updates); } catch (e) { console.error(e); } finally { rolloverBusy = false; }
+    }
 
-const vehiclesRef = ref(db, "vehicles");
-const metaRef = ref(db, "meta/lastResetMonth");
-const staffRef = ref(db, "staff");
-const attendanceRef = ref(db, "attendance");
+    onValue(metaRef, snap => {
+      lastResetMonth = snap.val() || curYM();
+      if (!snap.exists() && isAdmin) safe(set(metaRef, curYM()));
+      metaLoaded = true;
+      runRollover(false);
+    });
+    onValue(vehiclesRef, snap => {
+      const d = snap.val();
+      vehicles = d ? Object.keys(d).map(k => ({ firebaseKey: k, ...d[k] })) : [];
+      vehiclesLoaded = true;
+      softRender();
+      runRollover(false);
+    });
+    onValue(ref(db, "archived_vehicles"), snap => {
+      const d = snap.val();
+      archivedVehicles = d ? Object.keys(d).map(k => ({ firebaseKey: k, ...d[k] })) : [];
+      softRender();
+    });
+    onValue(staffRef, snap => {
+      const d = snap.val();
+      staffList = d ? Object.keys(d).map(k => ({ id: k, ...d[k] })) : [];
+      softRender();
+    });
+    onValue(attendanceRef, snap => {
+      attendanceMap = snap.val() || {};
+      softRender();
+    });
 
-const safe = p => Promise.resolve(p).catch(e => {
-  console.error(e);
-  alert("Kayıt yapılamadı: " + (e && e.message ? e.message : e) + "\nYönetici girişi yaptığınızdan emin olun.");
-});
+    window.addStaffMember = function (e) {
+      e.preventDefault();
+      if (!isAdmin) { alert("Personel eklemek için yönetici girişi yapın."); return; }
+      const adSoyad = $("s_adsoyad").value.trim().toUpperCase();
+      const gorev = $("s_gorev").value.trim().toUpperCase();
+      if (!adSoyad || !gorev) return;
+      safe(set(push(staffRef), { adSoyad, gorev, createdAt: Date.now() }));
+      $("staffAddForm").reset();
+    };
 
-function clean(v) {
-  return {
-    id: v.id ?? Date.now(), plaka: v.plaka || "", musteri: v.musteri || "", telefon: v.telefon || "",
-    kasko: v.kasko || "", dosyaTarih: v.dosyaTarih || "", onarimTarih: v.onarimTarih || "",
-    tahminiTeslim: v.tahminiTeslim || "", surec: v.surec || "", teslimTarih: v.teslimTarih || "",
-    aciklama: v.aciklama || ""
-  };
-}
+    window.saveStaffEdit = function (e) {
+      e.preventDefault();
+      if (!isAdmin || !editingStaffId) return;
+      const adSoyad = $("es_adsoyad").value.trim().toUpperCase();
+      const gorev = $("es_gorev").value.trim().toUpperCase();
+      if (!adSoyad || !gorev) return;
+      safe(update(ref(db, `staff/${editingStaffId}`), { adSoyad, gorev }));
+      window.closeStaffEditModal();
+    };
 
-function softRender() {
-  const a = document.activeElement;
-  if (a && a.classList && a.classList.contains("date-input")) return;
-  if (renderScheduled) return;
-  renderScheduled = true;
-  requestAnimationFrame(() => {
-    renderScheduled = false;
-    renderAll();
-  });
-}
+    window.deleteStaffMemberFromEdit = function () {
+      if (!isAdmin || !editingStaffId) return;
+      if (confirm("Bu personeli listeden kalıcı olarak silmek istediğinize emin misiniz?")) {
+        safe(remove(ref(db, `staff/${editingStaffId}`)));
+        window.closeStaffEditModal();
+      }
+    };
 
-onAuthStateChanged(auth, user => {
-  isAdmin = !!user;
-  document.body.classList.toggle("admin", isAdmin);
-  editingDeliveryKey = null;
-  renderAll();
-  runRollover(false);
-});
+    window.markAttendance = function (staffId, mode) {
+      if (!isAdmin) { alert("Yoklama işlemek için yönetici girişi yapın."); return; }
+      const targetDate = $("attTargetDate")?.value || todayIso();
+      selectedCalendarDate = targetDate;
+      calendarYM = targetDate.slice(0, 7);
+      if ($("calMonthSelect")) $("calMonthSelect").value = calendarYM;
+      let payload;
+      if (mode === "now") {
+        payload = { status: "geldi", time: nowHHMM(), updatedAt: Date.now() };
+      } else if (mode === "ontime") {
+        payload = { status: "geldi", time: "08:30", updatedAt: Date.now() };
+      } else if (mode === "absent") {
+        payload = { status: "gelmedi", time: "", updatedAt: Date.now() };
+      }
+      safe(set(ref(db, `attendance/${targetDate}/${staffId}`), payload));
+    };
 
-window.doLogin = async function (e) {
-  e.preventDefault();
-  try {
-    await setPersistence(auth, browserLocalPersistence);
-    await signInWithEmailAndPassword(auth, $("l_email").value.trim(), $("l_pass").value);
-    window.closeLogin();
-  } catch (err) {
-    alert("Giriş başarısız: e-posta veya şifre hatalı.");
-  }
-};
-window.doLogout = () => signOut(auth);
+    window.setEta = (key, iso) => safe(update(ref(db, `vehicles/${key}`), { tahminiTeslim: iso || "" }));
+    window.saveDeliveryDate = function (key, iso, col) {
+      editingDeliveryKey = null;
+      if (iso) {
+        const tr = isoToTr(iso), data = { teslimTarih: tr };
+        if (col === "archived_vehicles") data.archiveMonth = ymFromDelivery(tr);
+        safe(update(ref(db, `${col}/${key}`), data));
+      }
+      renderAll();
+    };
+    window.editPhone = function (key) {
+      const v = vehicles.find(x => x.firebaseKey === key);
+      if (!v) return;
+      const p = prompt("Müşteri telefonu (boş bırakırsanız silinir):", v.telefon || "");
+      if (p !== null) safe(update(ref(db, `vehicles/${key}`), { telefon: p.trim() }));
+    };
+    window.startRepair = function (key) {
+      const item = vehicles.find(v => v.firebaseKey === key);
+      if (!item) return;
+      safe(update(ref(db, `vehicles/${key}`), { surec: "ONARIM DEVAM EDİYOR", onarimTarih: item.onarimTarih || todayIso(), teslimTarih: "" }));
+    };
+    window.changeStatus = function (key, status) {
+      const item = vehicles.find(v => v.firebaseKey === key);
+      if (!item || item.surec === status) return;
+      const updates = { surec: status };
+      if (status === "ONARIM DEVAM EDİYOR" && !item.onarimTarih) updates.onarimTarih = todayIso();
+      updates.teslimTarih = status === "TESLİM EDİLDİ" ? todayTr() : "";
+      safe(update(ref(db, `vehicles/${key}`), updates));
+    };
+    window.saveDesc = function (e) {
+      e.preventDefault();
+      if (!editingDescKey) return;
+      const { key, col } = editingDescKey;
+      safe(update(ref(db, `${col}/${key}`), { aciklama: $("f_aciklama_duzenle").value.trim().toUpperCase() }));
+      window.closeDescModal();
+    };
+    window.deleteVehicle = function (key, col) {
+      if (confirm("Bu araç kaydını silmek istediğinize emin misiniz?")) safe(remove(ref(db, `${col}/${key}`)));
+    };
+    window.saveVehicle = function (e) {
+      e.preventDefault();
+      const plaka = $("f_plaka").value.trim().toUpperCase();
+      const dups = findDuplicatePlates(plaka);
+      if (dups.length) {
+        const ok = confirm(`"${plaka}" plakası aktif listede zaten kayıtlı (${dups.map(d => d.surec).join(", ")}). Yine de yeni kayıt eklemek istiyor musunuz?`);
+        if (!ok) return;
+      }
+      const surec = $("f_surec").value;
+      const rawRepairDate = $("f_onarimTarih").value;
+      const onarimTarih = rawRepairDate || (surec === "ONARIM DEVAM EDİYOR" ? todayIso() : "");
+      safe(set(push(vehiclesRef), clean({
+        id: Date.now(),
+        plaka,
+        musteri: $("f_musteri").value.trim().toUpperCase(),
+        telefon: $("f_telefon").value.trim(),
+        kasko: $("f_kasko").value,
+        dosyaTarih: $("f_dosyaTarih").value,
+        onarimTarih,
+        tahminiTeslim: $("f_tahmini").value,
+        surec,
+        teslimTarih: surec === "TESLİM EDİLDİ" ? todayTr() : "",
+        aciklama: $("f_aciklama").value.trim().toUpperCase()
+      })));
+      window.closeModal();
+    };
 
-async function runRollover(force = false) {
-  if (!isAdmin || rolloverBusy || !vehiclesLoaded || !metaLoaded) return;
-  const cur = curYM();
-  if (!force && lastResetMonth === cur) return;
-  const updates = { "meta/lastResetMonth": cur };
-  vehicles.filter(v => v.surec === "TESLİM EDİLDİ").forEach(v => {
-    const tarih = v.teslimTarih || todayTr();
-    updates[`archived_vehicles/a_${v.firebaseKey}`] = { ...clean(v), teslimTarih: tarih, archiveMonth: ymFromDelivery(tarih) };
-    updates[`vehicles/${v.firebaseKey}`] = null;
-  });
-  rolloverBusy = true;
-  try { await update(ref(db), updates); }
-  catch (e) { console.error(e); }
-  finally { rolloverBusy = false; }
-}
+    $("vehicleForm")?.addEventListener("submit", window.saveVehicle);
+    $("descForm")?.addEventListener("submit", window.saveDesc);
+    $("loginForm")?.addEventListener("submit", window.doLogin);
+    $("staffAddForm")?.addEventListener("submit", window.addStaffMember);
+    $("staffEditForm")?.addEventListener("submit", window.saveStaffEdit);
 
-onValue(metaRef, snap => {
-  lastResetMonth = snap.val() || curYM();
-  if (!snap.exists() && isAdmin) safe(set(metaRef, curYM()));
-  metaLoaded = true;
-  runRollover(false);
-});
-onValue(vehiclesRef, snap => {
-  const d = snap.val();
-  vehicles = d ? Object.keys(d).map(k => ({ firebaseKey: k, ...d[k] })) : [];
-  vehiclesLoaded = true;
-  softRender();
-  runRollover(false);
-});
-onValue(ref(db, "archived_vehicles"), snap => {
-  const d = snap.val();
-  archivedVehicles = d ? Object.keys(d).map(k => ({ firebaseKey: k, ...d[k] })) : [];
-  softRender();
-});
-onValue(staffRef, snap => {
-  const d = snap.val();
-  staffList = d ? Object.keys(d).map(k => ({ id: k, ...d[k] })) : [];
-  softRender();
-});
-onValue(attendanceRef, snap => {
-  attendanceMap = snap.val() || {};
-  softRender();
-});
-
-window.addStaffMember = function (e) {
-  e.preventDefault();
-  if (!isAdmin) { alert("Personel eklemek için yönetici girişi yapın."); return; }
-  const adSoyad = $("s_adsoyad").value.trim().toUpperCase();
-  const gorev = $("s_gorev").value.trim();
-  if (!adSoyad || !gorev) return;
-  safe(set(push(staffRef), { adSoyad, gorev, createdAt: Date.now() }));
-  $("staffAddForm").reset();
-};
-
-window.deleteStaffMember = function (staffId) {
-  if (!isAdmin) return;
-  if (confirm("Bu personeli listeden silmek istediğinize emin misiniz?")) {
-    safe(remove(ref(db, `staff/${staffId}`)));
-  }
-};
-
-window.markAttendance = function (staffId, mode) {
-  if (!isAdmin) { alert("Yoklama işlemek için yönetici girişi yapın."); return; }
-  const targetDate = $("attTargetDate")?.value || todayIso();
-  selectedCalendarDate = targetDate;
-  calendarYM = targetDate.slice(0, 7);
-  if ($("calMonthSelect")) $("calMonthSelect").value = calendarYM;
-
-  let payload;
-  if (mode === "now") {
-    payload = { status: "geldi", time: nowHHMM(), updatedAt: Date.now() };
-  } else if (mode === "ontime") {
-    payload = { status: "geldi", time: "08:30", updatedAt: Date.now() };
-  } else if (mode === "absent") {
-    payload = { status: "gelmedi", time: "", updatedAt: Date.now() };
-  }
-  safe(set(ref(db, `attendance/${targetDate}/${staffId}`), payload));
-};
-
-window.setEta = (key, iso) => safe(update(ref(db, `vehicles/${key}`), { tahminiTeslim: iso || "" }));
-window.saveDeliveryDate = function (key, iso, col) {
-  editingDeliveryKey = null;
-  if (iso) {
-    const tr = isoToTr(iso), data = { teslimTarih: tr };
-    if (col === "archived_vehicles") data.archiveMonth = ymFromDelivery(tr);
-    safe(update(ref(db, `${col}/${key}`), data));
-  }
-  renderAll();
-};
-window.editPhone = function (key) {
-  const v = vehicles.find(x => x.firebaseKey === key);
-  if (!v) return;
-  const p = prompt("Müşteri telefonu (boş bırakırsanız silinir):", v.telefon || "");
-  if (p !== null) safe(update(ref(db, `vehicles/${key}`), { telefon: p.trim() }));
-};
-window.startRepair = function (key) {
-  const item = vehicles.find(v => v.firebaseKey === key);
-  if (!item) return;
-  safe(update(ref(db, `vehicles/${key}`), {
-    surec: "ONARIM DEVAM EDİYOR",
-    onarimTarih: item.onarimTarih || todayIso(),
-    teslimTarih: ""
-  }));
-};
-window.changeStatus = function (key, status) {
-  const item = vehicles.find(v => v.firebaseKey === key);
-  if (!item || item.surec === status) return;
-  const updates = { surec: status };
-  if (status === "ONARIM DEVAM EDİYOR" && !item.onarimTarih) updates.onarimTarih = todayIso();
-  updates.teslimTarih = status === "TESLİM EDİLDİ" ? todayTr() : "";
-  safe(update(ref(db, `vehicles/${key}`), updates));
-};
-window.saveDesc = function (e) {
-  e.preventDefault();
-  if (!editingDescKey) return;
-  const { key, col } = editingDescKey;
-  safe(update(ref(db, `${col}/${key}`), { aciklama: $("f_aciklama_duzenle").value.trim().toUpperCase() }));
-  window.closeDescModal();
-};
-window.deleteVehicle = function (key, col) {
-  if (confirm("Bu araç kaydını silmek istediğinize emin misiniz?")) safe(remove(ref(db, `${col}/${key}`)));
-};
-window.saveVehicle = function (e) {
-  e.preventDefault();
-  const plaka = $("f_plaka").value.trim().toUpperCase();
-  const dups = findDuplicatePlates(plaka);
-  if (dups.length) {
-    const ok = confirm(`"${plaka}" plakası aktif listede zaten kayıtlı (${dups.map(d => d.surec).join(", ")}). Yine de yeni kayıt eklemek istiyor musunuz?`);
-    if (!ok) return;
-  }
-  const surec = $("f_surec").value;
-  const rawRepairDate = $("f_onarimTarih").value;
-  const onarimTarih = rawRepairDate || (surec === "ONARIM DEVAM EDİYOR" ? todayIso() : "");
-  safe(set(push(vehiclesRef), clean({
-    id: Date.now(),
-    plaka,
-    musteri: $("f_musteri").value.trim().toUpperCase(),
-    telefon: $("f_telefon").value.trim(),
-    kasko: $("f_kasko").value,
-    dosyaTarih: $("f_dosyaTarih").value,
-    onarimTarih,
-    tahminiTeslim: $("f_tahmini").value,
-    surec,
-    teslimTarih: surec === "TESLİM EDİLDİ" ? todayTr() : "",
-    aciklama: $("f_aciklama").value.trim().toUpperCase()
-  })));
-  window.closeModal();
-};
-
-$("vehicleForm")?.addEventListener("submit", window.saveVehicle);
-$("descForm")?.addEventListener("submit", window.saveDesc);
-$("loginForm")?.addEventListener("submit", window.doLogin);
-$("staffAddForm")?.addEventListener("submit", window.addStaffMember);
-setInterval(() => { softRender(); runRollover(false); }, 60000);
-</script>
+    setInterval(() => {
+      softRender();
+      runRollover(false);
+    }, 60000);
+  </script>
 </head>
 <body>
-<div class="container">
-  <header class="topbar">
-    <div class="brand-area">
-      <div class="brand-logo">🔧</div>
-      <div>
-        <h1>ORSA OTO KAPORTA ATÖLYESİ TAKİP</h1>
-        <p id="currentDateText">Atölye Durum Raporu</p>
-      </div>
-    </div>
-    <div class="header-actions">
-      <span class="clock-pill" id="liveClockText">🕒 --:--:--</span>
-      <button type="button" class="btn-success" onclick="window.exportCSV()">Excel (CSV) İndir</button>
-      <button type="button" class="btn-light" onclick="window.print()">Yazdır / PDF Al</button>
-      <button type="button" class="btn-light viewer-only" onclick="window.openLogin()">🔒 Yönetici Girişi</button>
-      <button type="button" class="btn-light admin-only" onclick="window.doLogout()">Çıkış</button>
-    </div>
-  </header>
-
-  <div class="workspace-bar">
-    <div class="tab-group">
-      <button type="button" id="tabDashboardBtn" class="tab-btn active" onclick="window.switchTab('dashboard')">🏠 Ana Dashboard</button>
-      <button type="button" id="tabCurrentBtn" class="tab-btn" onclick="window.switchTab('current')">📋 Kaporta Güncel Durum <span class="tab-count" id="activeTabCount">0</span></button>
-      <button type="button" id="tabStaffBtn" class="tab-btn" onclick="window.switchTab('staff')">🗓️ Personel &amp; Takvim <span class="tab-count" id="staffTabCount">0</span></button>
-      <button type="button" id="tabArchiveBtn" class="tab-btn" onclick="window.switchTab('archive')">🗂️ Geçmiş Aylar <span class="tab-count" id="archiveTabCount">0</span></button>
-    </div>
-    <div class="workspace-right">
-      <span class="active-filter-pill" id="activeFilterPill">
-        <span id="activeFilterText">Filtre</span>
-        <button type="button" onclick="window.resetFilters()">✕ Kaldır</button>
-      </span>
-      <button type="button" class="btn-plus-tile admin-only" onclick="window.openModal()">＋ Yeni Araç Kaydı</button>
-    </div>
-  </div>
-
-  <!-- ANA DASHBOARD -->
-  <section id="dashboardTabSection">
-    <div class="dashboard-stack">
-      <div class="repair-summary-box" onclick="window.openRepairListFromDashboard()">
+  <div class="container">
+    <header class="topbar">
+      <div class="brand-area">
+        <div class="brand-logo">🔧</div>
         <div>
-          <div class="repair-summary-title">Atölyede Onarım Gören Araçlar</div>
-          <div class="repair-summary-sub">Şu an "Onarım Devam Ediyor" aşamasındaki araçlar • Listeyi açmak için tıkla</div>
+          <h1>ORSA OTO KAPORTA</h1>
         </div>
-        <span class="repair-summary-badge" id="dashRepairCount">0</span>
       </div>
-
-      <div class="module-card viewer-only" style="--m-accent:#0f172a" onclick="window.openLogin()">
-        <div class="module-left">
-          <div class="module-icon">🔒</div>
-          <div>
-            <div class="module-name">Yönetici Girişi</div>
-            <div class="module-desc">Araç ekleme, düzenleme, silme ve personel yoklama işlemleri</div>
-          </div>
-        </div>
-        <span class="module-arrow">Giriş Yap ➔</span>
+      <div class="header-actions">
+        <span class="clock-pill" id="liveClockText">🕒 --:--:--</span>
+        <button type="button" class="btn-success" onclick="window.exportCSV()">Excel (CSV) İndir</button>
+        <button type="button" class="btn-light" onclick="window.print()">Yazdır / PDF Al</button>
+        <button type="button" class="btn-light viewer-only" onclick="window.openLogin()">🔒 Yönetici Girişi</button>
+        <button type="button" class="btn-light admin-only" onclick="window.doLogout()">Çıkış</button>
       </div>
+    </header>
 
-      <div class="module-card admin-only" style="--m-accent:#059669" onclick="window.doLogout()">
-        <div class="module-left">
-          <div class="module-icon">🔓</div>
-          <div>
-            <div class="module-name">Yönetici Oturumu Aktif</div>
-            <div class="module-desc">Tüm düzenleme ve yoklama yetkileri açık • Çıkış yapmak için tıkla</div>
-          </div>
-        </div>
-        <span class="module-arrow">Çıkış Yap ➔</span>
+    <div class="workspace-bar">
+      <div class="tab-group">
+        <button type="button" id="tabDashboardBtn" class="tab-btn active" onclick="window.switchTab('dashboard')">🏠 Ana Dashboard</button>
+        <button type="button" id="tabCurrentBtn" class="tab-btn" onclick="window.switchTab('current')">📋 Kaporta Güncel Durum <span class="tab-count" id="activeTabCount">0</span></button>
+        <button type="button" id="tabStaffBtn" class="tab-btn" onclick="window.switchTab('staff')">🗓️ Personel &amp; Takvim <span class="tab-count" id="staffTabCount">0</span></button>
+        <button type="button" id="tabArchiveBtn" class="tab-btn" onclick="window.switchTab('archive')">🗂️ Geçmiş Aylar <span class="tab-count" id="archiveTabCount">0</span></button>
       </div>
-
-      <div class="module-card" style="--m-accent:#2563eb" onclick="window.switchTab('current')">
-        <div class="module-left">
-          <div class="module-icon">🚗</div>
-          <div>
-            <div class="module-name">Kaporta Güncel Durum Listesi</div>
-            <div class="module-desc">Hasar dosyaları, onay/parça/onarım süreçleri ve WhatsApp bildirimleri</div>
-          </div>
-        </div>
-        <span class="module-arrow">Aç ➔</span>
-      </div>
-
-      <div class="module-card" style="--m-accent:#7c3aed" onclick="window.switchTab('staff')">
-        <div class="module-left">
-          <div class="module-icon">📅</div>
-          <div>
-            <div class="module-name">Personel İşe Giriş Listesi &amp; Aylık Takvim</div>
-            <div class="module-desc">İşe Geldi, Zamanında Geldi (08:30), Gelmedi kayıtları ve gün bazlı takvim</div>
-          </div>
-        </div>
-        <span class="module-arrow">Aç ➔</span>
-      </div>
-
-      <div class="module-card" style="--m-accent:#475569" onclick="window.switchTab('archive')">
-        <div class="module-left">
-          <div class="module-icon">🗂️</div>
-          <div>
-            <div class="module-name">Geçmiş Aylar Arşivi</div>
-            <div class="module-desc">Önceki aylarda teslim edilen araç kayıtları ve arama</div>
-          </div>
-        </div>
-        <span class="module-arrow">Aç ➔</span>
+      <div class="workspace-right">
+        <span class="active-filter-pill" id="activeFilterPill">
+          <span id="activeFilterText">Filtre</span>
+          <button type="button" onclick="window.resetFilters()">✕ Kaldır</button>
+        </span>
+        <button type="button" class="btn-plus-tile admin-only" onclick="window.openModal()">＋ Yeni Araç Kaydı</button>
       </div>
     </div>
-  </section>
 
-  <!-- KAPORTA GÜNCEL DURUM -->
-  <section id="currentTabSection" style="display:none">
-    <div class="toolbar">
-      <input type="text" id="searchInput" placeholder="Plaka, müşteri, telefon, kasko veya açıklama ara...">
-      <select id="statusFilter">
-        <option value="ALL">Aktif Araçlar (Teslim Hariç)</option>
-        <option value="ALL_INC">Tüm Kayıtlar (Teslim Dahil)</option>
-        <option value="GRP_ONAY">Grup: Onay Bekleyen (Modül + Eksper)</option>
-        <option value="GRP_ONARIM">Grup: Randevu + Onarım + Son Kontrol</option>
-        <option value="LATE">Teslimi Gecikenler</option>
-        <option value="MODÜL ONAY BEKLİYOR">MODÜL ONAY BEKLİYOR</option>
-        <option value="EKSPER ONAYI BEKLİYOR">EKSPER ONAYI BEKLİYOR</option>
-        <option value="PERT DURUMU BEKLİYOR">PERT DURUMU BEKLİYOR</option>
-        <option value="PARÇALARI SİPARİŞ EDİLDİ">PARÇALARI SİPARİŞ EDİLDİ</option>
-        <option value="ONARIM RANDEVUSU VERİLDİ">ONARIM RANDEVUSU VERİLDİ</option>
-        <option value="ONARIM DEVAM EDİYOR">ONARIM DEVAM EDİYOR</option>
-        <option value="SON KONTROLDE">SON KONTROLDE</option>
-        <option value="TESLİM EDİLDİ">TESLİM EDİLDİ</option>
-      </select>
-      <select id="insuranceFilter">
-        <option value="">Tüm Sigorta / Kasko Şirketleri</option>
-      </select>
-      <select id="sortFilter" title="Tablo Sıralaması">
-        <option value="default">Sıralama: Varsayılan</option>
-        <option value="dosya_desc">Dosya Açılış (Yeni → Eski)</option>
-        <option value="dosya_asc">Dosya Açılış (Eski → Yeni)</option>
-        <option value="serviste_desc">Serviste Kalma (En Uzun)</option>
-        <option value="serviste_asc">Serviste Kalma (En Kısa)</option>
-        <option value="tahmini_asc">Tahmini Teslim (Yakın Tarih)</option>
-        <option value="tahmini_desc">Tahmini Teslim (Uzak Tarih)</option>
-        <option value="surec_asc">Onarım Süreci (Akış Sırası)</option>
-      </select>
-      <button type="button" class="btn-reset" onclick="window.resetFilters()">Sıfırla</button>
-    </div>
-
-    <div class="table-wrapper">
-      <table>
-        <thead>
-          <tr>
-            <th>Sıra</th>
-            <th>Araç Plakası</th>
-            <th>Müşteri</th>
-            <th>Kasko / Sigorta</th>
-            <th>Dosya Açılış</th>
-            <th>Serviste</th>
-            <th>Onarım Başlama</th>
-            <th>Tahmini Teslim</th>
-            <th>Onarım Süreci</th>
-            <th>Açıklama</th>
-            <th class="admin-only">İşlem</th>
-          </tr>
-        </thead>
-        <tbody id="vehicleTableBody"></tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- PERSONEL & AYLIK TAKVİM -->
-  <section id="staffTabSection" style="display:none">
-    <div class="staff-layout">
-      <div class="panel-box">
-        <h3>
-          <span>👷 Personel Listesi &amp; Hızlı Giriş</span>
-          <input type="date" id="attTargetDate" title="İşlem yapılacak tarih">
-        </h3>
-
-        <form id="staffAddForm" class="staff-add-form admin-only">
-          <input type="text" id="s_adsoyad" placeholder="İsim Soyisim" required>
-          <input type="text" id="s_gorev" placeholder="Görev Yeri (Kaportacı, Boyacı, Çırak...)" required>
-          <button type="submit" class="btn-primary">＋ Ekle</button>
-        </form>
-
-        <div id="staffListContainer"></div>
-      </div>
-
-      <div class="panel-box">
-        <div class="cal-header">
-          <h3>📅 Aylık Giriş Takvimi</h3>
-          <select id="calMonthSelect" onchange="window.changeCalendarMonth(this.value)"></select>
+    <!-- ANA DASHBOARD -->
+    <section id="dashboardTabSection">
+      <div class="dashboard-stack">
+        <div class="repair-summary-box" onclick="window.openRepairListFromDashboard()">
+          <div>
+            <div class="repair-summary-title">Atölyede Onarım Gören Araçlar</div>
+            <div class="repair-summary-sub">Şu an "Onarım Devam Ediyor" aşamasındaki araçlar • Listeyi açmak için tıkla</div>
+          </div>
+          <span class="repair-summary-badge" id="dashRepairCount">0</span>
         </div>
-        <div class="cal-grid" id="calendarGrid"></div>
-        <div class="day-detail-box">
-          <div class="day-detail-title" id="selectedDayTitle">Gün Detayı</div>
-          <div id="selectedDayDetail"></div>
+
+        <div class="module-card viewer-only" style="--m-accent:#0f172a" onclick="window.openLogin()">
+          <div class="module-left">
+            <div class="module-icon">🔒</div>
+            <div>
+              <div class="module-name">Yönetici Girişi</div>
+              <div class="module-desc">Araç ekleme, düzenleme, silme ve personel yoklama işlemleri</div>
+            </div>
+          </div>
+          <span class="module-arrow">Giriş Yap ➔</span>
+        </div>
+
+        <div class="module-card admin-only" style="--m-accent:#059669" onclick="window.doLogout()">
+          <div class="module-left">
+            <div class="module-icon">🔓</div>
+            <div>
+              <div class="module-name">Yönetici Oturumu Aktif</div>
+              <div class="module-desc">Tüm düzenleme ve yoklama yetkileri açık • Çıkış yapmak için tıkla</div>
+            </div>
+          </div>
+          <span class="module-arrow">Çıkış Yap ➔</span>
+        </div>
+
+        <div class="module-card" style="--m-accent:#2563eb" onclick="window.switchTab('current')">
+          <div class="module-left">
+            <div class="module-icon">🚗</div>
+            <div>
+              <div class="module-name">Kaporta Güncel Durum Listesi</div>
+              <div class="module-desc">Hasar dosyaları, onay/parça/onarım süreçleri ve WhatsApp bildirimleri</div>
+            </div>
+          </div>
+          <span class="module-arrow">Aç ➔</span>
+        </div>
+
+        <div class="module-card" style="--m-accent:#7c3aed" onclick="window.switchTab('staff')">
+          <div class="module-left">
+            <div class="module-icon">📅</div>
+            <div>
+              <div class="module-name">Personel İşe Giriş Listesi &amp; Aylık Takvim</div>
+              <div class="module-desc">7 günlük giriş durumu, saat kayıtları ve gün bazlı takvim</div>
+            </div>
+          </div>
+          <span class="module-arrow">Aç ➔</span>
+        </div>
+
+        <div class="module-card" style="--m-accent:#475569" onclick="window.switchTab('archive')">
+          <div class="module-left">
+            <div class="module-icon">🗂️</div>
+            <div>
+              <div class="module-name">Geçmiş Aylar Arşivi</div>
+              <div class="module-desc">Önceki aylarda teslim edilen araç kayıtları ve arama</div>
+            </div>
+          </div>
+          <span class="module-arrow">Aç ➔</span>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- GEÇMİŞ AYLAR -->
-  <section id="archiveTabSection" style="display:none">
-    <div class="toolbar">
-      <input type="text" id="archiveSearchInput" placeholder="Geçmiş aylarda plaka, müşteri, kasko, teslim tarihi veya açıklama ara...">
-      <button type="button" class="btn-reset" onclick="window.resetArchiveFilter()">Sıfırla</button>
-    </div>
-    <div id="archiveGroupsContainer"></div>
-  </section>
-</div>
+    <!-- KAPORTA GÜNCEL DURUM -->
+    <section id="currentTabSection" style="display:none">
+      <div class="toolbar">
+        <input type="text" id="searchInput" placeholder="Plaka, müşteri, telefon, kasko veya açıklama ara...">
+        <select id="statusFilter">
+          <option value="ALL">Aktif Araçlar (Teslim Hariç)</option>
+          <option value="ALL_INC">Tüm Kayıtlar (Teslim Dahil)</option>
+          <option value="GRP_ONAY">Grup: Onay Bekleyen (Modül + Eksper)</option>
+          <option value="GRP_ONARIM">Grup: Randevu + Onarım + Son Kontrol</option>
+          <option value="LATE">Teslimi Gecikenler</option>
+          <option value="MODÜL ONAY BEKLİYOR">MODÜL ONAY BEKLİYOR</option>
+          <option value="EKSPER ONAYI BEKLİYOR">EKSPER ONAYI BEKLİYOR</option>
+          <option value="PERT DURUMU BEKLİYOR">PERT DURUMU BEKLİYOR</option>
+          <option value="PARÇALARI SİPARİŞ EDİLDİ">PARÇALARI SİPARİŞ EDİLDİ</option>
+          <option value="ONARIM RANDEVUSU VERİLDİ">ONARIM RANDEVUSU VERİLDİ</option>
+          <option value="ONARIM DEVAM EDİYOR">ONARIM DEVAM EDİYOR</option>
+          <option value="SON KONTROLDE">SON KONTROLDE</option>
+          <option value="TESLİM EDİLDİ">TESLİM EDİLDİ</option>
+        </select>
+        <select id="insuranceFilter">
+          <option value="">Tüm Sigorta / Kasko Şirketleri</option>
+        </select>
+        <select id="sortFilter" title="Tablo Sıralaması">
+          <option value="default">Sıralama: Varsayılan</option>
+          <option value="dosya_desc">Dosya Açılış (Yeni → Eski)</option>
+          <option value="dosya_asc">Dosya Açılış (Eski → Yeni)</option>
+          <option value="serviste_desc">Serviste Kalma (En Uzun)</option>
+          <option value="serviste_asc">Serviste Kalma (En Kısa)</option>
+          <option value="tahmini_asc">Tahmini Teslim (Yakın Tarih)</option>
+          <option value="tahmini_desc">Tahmini Teslim (Uzak Tarih)</option>
+          <option value="surec_asc">Onarım Süreci (Akış Sırası)</option>
+        </select>
+        <button type="button" class="btn-reset" onclick="window.resetFilters()">Sıfırla</button>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Sıra</th>
+              <th>Araç Plakası</th>
+              <th>Müşteri</th>
+              <th>Kasko / Sigorta</th>
+              <th>Dosya Açılış</th>
+              <th>Serviste</th>
+              <th>Onarım Başlama</th>
+              <th>Tahmini Teslim</th>
+              <th>Onarım Süreci</th>
+              <th>Açıklama</th>
+              <th class="admin-only">İşlem</th>
+            </tr>
+          </thead>
+          <tbody id="vehicleTableBody"></tbody>
+        </table>
+      </div>
+    </section>
 
-<!-- Yeni Araç Modalı -->
-<div class="modal-backdrop" id="vehicleModal">
-  <div class="modal">
-    <h2>Yeni Araç Kaydı Ekle</h2>
-    <form id="vehicleForm">
-      <div class="form-grid">
-        <div class="form-group">
-          <label for="f_plaka">Araç Plakası *</label>
-          <input type="text" id="f_plaka" required placeholder="34 ABC 123">
-          <div id="dupPlateAlert" class="dup-alert"></div>
+    <!-- PERSONEL & AYLIK TAKVİM -->
+    <section id="staffTabSection" style="display:none">
+      <div class="staff-layout">
+        <div class="panel-box">
+          <h3>
+            <span>👷 Personel Listesi</span>
+            <label class="date-picker-badge" for="attTargetDate">
+              <span>İşlem Tarihi:</span>
+              <input type="date" id="attTargetDate" title="İşlem yapılacak tarih">
+            </label>
+          </h3>
+          <form id="staffAddForm" class="staff-add-form admin-only">
+            <input type="text" id="s_adsoyad" placeholder="İsim Soyisim" required>
+            <input type="text" id="s_gorev" placeholder="Görev Yeri (Kaporta, Boya, Çırak...)" required>
+            <button type="submit" class="btn-primary">＋ Ekle</button>
+          </form>
+          <div id="staffListContainer"></div>
         </div>
-        <div class="form-group">
-          <label for="f_musteri">Müşteri Adı / Unvan *</label>
-          <input type="text" id="f_musteri" required placeholder="AD SOYAD / FİRMA">
-        </div>
-        <div class="form-group">
-          <label for="f_telefon">Telefon (WhatsApp)</label>
-          <input type="text" id="f_telefon" placeholder="05XX XXX XX XX">
-        </div>
-        <div class="form-group">
-          <label for="f_kasko">Kasko / Sigorta Şirketi</label>
-          <input type="text" id="f_kasko" placeholder="Örn: Allianz, Anadolu, Trafik">
-        </div>
-        <div class="form-group">
-          <label for="f_dosyaTarih">Dosya Açılma Tarihi</label>
-          <input type="date" id="f_dosyaTarih">
-        </div>
-        <div class="form-group">
-          <label for="f_onarimTarih">Onarım Başlama Tarihi</label>
-          <input type="date" id="f_onarimTarih">
-        </div>
-        <div class="form-group">
-          <label for="f_tahmini">Tahmini Teslim Tarihi</label>
-          <input type="date" id="f_tahmini">
-        </div>
-        <div class="form-group">
-          <label for="f_surec">Onarım Süreci *</label>
-          <select id="f_surec" required>
-            <option value="MODÜL ONAY BEKLİYOR">MODÜL ONAY BEKLİYOR</option>
-            <option value="EKSPER ONAYI BEKLİYOR">EKSPER ONAYI BEKLİYOR</option>
-            <option value="PERT DURUMU BEKLİYOR">PERT DURUMU BEKLİYOR</option>
-            <option value="PARÇALARI SİPARİŞ EDİLDİ">PARÇALARI SİPARİŞ EDİLDİ</option>
-            <option value="ONARIM RANDEVUSU VERİLDİ">ONARIM RANDEVUSU VERİLDİ</option>
-            <option value="ONARIM DEVAM EDİYOR">ONARIM DEVAM EDİYOR</option>
-            <option value="SON KONTROLDE">SON KONTROLDE</option>
-            <option value="TESLİM EDİLDİ">TESLİM EDİLDİ</option>
-          </select>
-        </div>
-        <div class="form-group full">
-          <label for="f_aciklama">Hasar / Onarım Açıklaması</label>
-          <textarea id="f_aciklama" rows="2" placeholder="Yapılacak işlemler, parça notları..."></textarea>
+
+        <div class="panel-box cal-panel">
+          <div class="cal-header">
+            <h3>📅 Aylık Takvim</h3>
+            <select id="calMonthSelect" onchange="window.changeCalendarMonth(this.value)"></select>
+          </div>
+          <div class="cal-grid" id="calendarGrid"></div>
+          <div class="day-detail-box">
+            <div class="day-detail-title" id="selectedDayTitle">Gün Detayı</div>
+            <div id="selectedDayDetail"></div>
+          </div>
         </div>
       </div>
-      <div class="modal-footer">
-        <button type="button" class="btn-cancel" onclick="window.closeModal()">İptal</button>
-        <button type="submit" class="btn-primary">Kaydet</button>
+    </section>
+
+    <!-- GEÇMİŞ AYLAR -->
+    <section id="archiveTabSection" style="display:none">
+      <div class="toolbar">
+        <input type="text" id="archiveSearchInput" placeholder="Geçmiş aylarda plaka, müşteri, kasko, teslim tarihi veya açıklama ara...">
+        <button type="button" class="btn-reset" onclick="window.resetArchiveFilter()">Sıfırla</button>
       </div>
-    </form>
+      <div id="archiveGroupsContainer"></div>
+    </section>
   </div>
-</div>
 
-<!-- Açıklama Düzenleme Modalı -->
-<div class="modal-backdrop" id="descModal">
-  <div class="modal">
-    <h2 id="descModalTitle">Açıklamayı Düzenle</h2>
-    <form id="descForm">
-      <div class="form-group full">
-        <label for="f_aciklama_duzenle">Açıklama Metni</label>
-        <textarea id="f_aciklama_duzenle" rows="3" placeholder="Hasar / onarım açıklaması girin..."></textarea>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn-cancel" onclick="window.closeDescModal()">İptal</button>
-        <button type="submit" class="btn-primary">Açıklamayı Kaydet</button>
-      </div>
-    </form>
+  <!-- Yeni Araç Modalı -->
+  <div class="modal-backdrop" id="vehicleModal">
+    <div class="modal">
+      <h2>Yeni Araç Kaydı Ekle</h2>
+      <form id="vehicleForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="f_plaka">Araç Plakası *</label>
+            <input type="text" id="f_plaka" required placeholder="34 ABC 123">
+            <div id="dupPlateAlert" class="dup-alert"></div>
+          </div>
+          <div class="form-group">
+            <label for="f_musteri">Müşteri Adı / Unvan *</label>
+            <input type="text" id="f_musteri" required placeholder="AD SOYAD / FİRMA">
+          </div>
+          <div class="form-group">
+            <label for="f_telefon">Telefon (WhatsApp)</label>
+            <input type="text" id="f_telefon" placeholder="05XX XXX XX XX">
+          </div>
+          <div class="form-group">
+            <label for="f_kasko">Kasko / Sigorta Şirketi</label>
+            <input type="text" id="f_kasko" placeholder="Örn: Allianz, Anadolu, Trafik">
+          </div>
+          <div class="form-group">
+            <label for="f_dosyaTarih">Dosya Açılma Tarihi</label>
+            <input type="date" id="f_dosyaTarih">
+          </div>
+          <div class="form-group">
+            <label for="f_onarimTarih">Onarım Başlama Tarihi</label>
+            <input type="date" id="f_onarimTarih">
+          </div>
+          <div class="form-group">
+            <label for="f_tahmini">Tahmini Teslim Tarihi</label>
+            <input type="date" id="f_tahmini">
+          </div>
+          <div class="form-group">
+            <label for="f_surec">Onarım Süreci *</label>
+            <select id="f_surec" required>
+              <option value="MODÜL ONAY BEKLİYOR">MODÜL ONAY BEKLİYOR</option>
+              <option value="EKSPER ONAYI BEKLİYOR">EKSPER ONAYI BEKLİYOR</option>
+              <option value="PERT DURUMU BEKLİYOR">PERT DURUMU BEKLİYOR</option>
+              <option value="PARÇALARI SİPARİŞ EDİLDİ">PARÇALARI SİPARİŞ EDİLDİ</option>
+              <option value="ONARIM RANDEVUSU VERİLDİ">ONARIM RANDEVUSU VERİLDİ</option>
+              <option value="ONARIM DEVAM EDİYOR">ONARIM DEVAM EDİYOR</option>
+              <option value="SON KONTROLDE">SON KONTROLDE</option>
+              <option value="TESLİM EDİLDİ">TESLİM EDİLDİ</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label for="f_aciklama">Hasar / Onarım Açıklaması</label>
+            <textarea id="f_aciklama" rows="2" placeholder="Yapılacak işlemler, parça notları..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-cancel" onclick="window.closeModal()">İptal</button>
+          <button type="submit" class="btn-primary">Kaydet</button>
+        </div>
+      </form>
+    </div>
   </div>
-</div>
 
-<!-- Yönetici Giriş Modalı -->
-<div class="modal-backdrop" id="loginModal">
-  <div class="modal">
-    <h2>Yönetici Girişi</h2>
-    <form id="loginForm">
-      <div class="form-grid">
+  <!-- Açıklama Düzenleme Modalı -->
+  <div class="modal-backdrop" id="descModal">
+    <div class="modal">
+      <h2 id="descModalTitle">Açıklamayı Düzenle</h2>
+      <form id="descForm">
         <div class="form-group full">
-          <label for="l_email">E-posta</label>
-          <input type="email" id="l_email" autocomplete="username" placeholder="E-posta adresinizi girin" required>
+          <label for="f_aciklama_duzenle">Açıklama Metni</label>
+          <textarea id="f_aciklama_duzenle" rows="3" placeholder="Hasar / onarım açıklaması girin..."></textarea>
         </div>
-        <div class="form-group full">
-          <label for="l_pass">Şifre</label>
-          <input type="password" id="l_pass" autocomplete="current-password" placeholder="Şifrenizi girin" required>
+        <div class="modal-footer">
+          <button type="button" class="btn-cancel" onclick="window.closeDescModal()">İptal</button>
+          <button type="submit" class="btn-primary">Açıklamayı Kaydet</button>
         </div>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn-cancel" onclick="window.closeLogin()">İptal</button>
-        <button type="submit" class="btn-primary">Giriş Yap</button>
-      </div>
-    </form>
+      </form>
+    </div>
   </div>
-</div>
+
+  <!-- Personel Düzenleme Modalı -->
+  <div class="modal-backdrop" id="staffEditModal">
+    <div class="modal">
+      <h2>Personel Bilgilerini Düzenle</h2>
+      <form id="staffEditForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="es_adsoyad">İsim Soyisim *</label>
+            <input type="text" id="es_adsoyad" required>
+          </div>
+          <div class="form-group">
+            <label for="es_gorev">Görev Yeri *</label>
+            <input type="text" id="es_gorev" required>
+          </div>
+        </div>
+        <div class="modal-footer" style="justify-content:space-between">
+          <button type="button" class="btn-danger" onclick="window.deleteStaffMemberFromEdit()">Personeli Sil</button>
+          <div style="display:flex;gap:10px">
+            <button type="button" class="btn-cancel" onclick="window.closeStaffEditModal()">İptal</button>
+            <button type="submit" class="btn-primary">Kaydet</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Yönetici Giriş Modalı -->
+  <div class="modal-backdrop" id="loginModal">
+    <div class="modal">
+      <h2>Yönetici Girişi</h2>
+      <form id="loginForm">
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="l_email">E-posta</label>
+            <input type="email" id="l_email" autocomplete="username" placeholder="E-posta adresinizi girin" required>
+          </div>
+          <div class="form-group full">
+            <label for="l_pass">Şifre</label>
+            <input type="password" id="l_pass" autocomplete="current-password" placeholder="Şifrenizi girin" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-cancel" onclick="window.closeLogin()">İptal</button>
+          <button type="submit" class="btn-primary">Giriş Yap</button>
+        </div>
+      </form>
+    </div>
+  </div>
 </body>
 </html>
