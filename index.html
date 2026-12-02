@@ -644,6 +644,51 @@
     .dashboard-tiles > .module-card:hover::before { opacity: 1; }
     .dashboard-tiles > .module-card > * { position: relative; z-index: 1; }
 
+
+    /* KESIN HOVER DUZELTMESI: kart renklerini hover aninda da sabit tut */
+    #dashboardTabSection .dashboard-tiles > .module-card.tile-current,
+    #dashboardTabSection .dashboard-tiles > .module-card.tile-current:hover,
+    #dashboardTabSection .dashboard-tiles > .module-card.tile-current:focus-visible {
+      background: #08aeb0 linear-gradient(130deg,#08c9c5 0%,#008d9b 100%) !important;
+      background-color: #08aeb0 !important;
+      background-image: linear-gradient(130deg,#08c9c5 0%,#008d9b 100%) !important;
+    }
+    #dashboardTabSection .dashboard-tiles > .module-card.tile-staff,
+    #dashboardTabSection .dashboard-tiles > .module-card.tile-staff:hover,
+    #dashboardTabSection .dashboard-tiles > .module-card.tile-staff:focus-visible {
+      background: #6824d2 linear-gradient(130deg,#9145f5 0%,#4d12b8 100%) !important;
+      background-color: #6824d2 !important;
+      background-image: linear-gradient(130deg,#9145f5 0%,#4d12b8 100%) !important;
+    }
+    #dashboardTabSection .dashboard-tiles > .module-card.tile-archive,
+    #dashboardTabSection .dashboard-tiles > .module-card.tile-archive:hover,
+    #dashboardTabSection .dashboard-tiles > .module-card.tile-archive:focus-visible {
+      background: #e72a87 linear-gradient(130deg,#ff4ca7 0%,#d90d68 100%) !important;
+      background-color: #e72a87 !important;
+      background-image: linear-gradient(130deg,#ff4ca7 0%,#d90d68 100%) !important;
+    }
+    #dashboardTabSection .dashboard-tiles > .module-card {
+      opacity: 1 !important;
+      transition: transform .2s ease, box-shadow .2s ease, filter .2s ease !important;
+      filter: none !important;
+      isolation: isolate;
+    }
+    #dashboardTabSection .dashboard-tiles > .module-card:hover,
+    #dashboardTabSection .dashboard-tiles > .module-card:focus-visible {
+      transform: scale(1.025) !important;
+      filter: brightness(.90) saturate(1.05) !important;
+      box-shadow: 0 18px 32px rgba(21,42,85,.26) !important;
+      opacity: 1 !important;
+    }
+    #dashboardTabSection .repair-summary-box {
+      transition: transform .2s ease, filter .2s ease, box-shadow .2s ease !important;
+    }
+    #dashboardTabSection .repair-summary-box:hover {
+      background: linear-gradient(112deg,#1765f6 0%,#0646c8 62%,#123c9c 100%) !important;
+      transform: scale(1.015) !important;
+      filter: brightness(.92) saturate(1.05) !important;
+    }
+
   </style>
 
   <!-- 1. ANINDA ÇALIŞAN ARAYÜZ & SEKME / MODAL KONTROLÜ -->
