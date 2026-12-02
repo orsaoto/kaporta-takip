@@ -745,7 +745,266 @@
     @media(max-width:1050px){.staff-card-main{align-items:flex-start !important}.week-strip{width:100% !important;overflow-x:auto !important}.staff-identity{width:100% !important}}
     @media(max-width:700px){.brand-area{gap:12px !important}.brand-copy{margin-left:0 !important}.staff-heading-actions{width:100%;justify-content:flex-end}.date-picker-badge{font-size:.7rem}.week-day-box{min-width:48px !important}}
 
-  </style>
+  /* ==========================================================
+   ORSA OTO — DARK RENAULT THEME (2026)
+   Ana tema: siyah / lacivert / Renault sarısı / mavi
+   ========================================================== */
+:root{
+  --bg:#070d18 !important;
+  --surface:#111b2b !important;
+  --border:#293a54 !important;
+  --text:#f3f6fc !important;
+  --muted:#a4b2c8 !important;
+  --navy:#071225 !important;
+  --navy2:#14233b !important;
+  --blue:#1769e8 !important;
+  --sh:0 8px 22px rgba(0,0,0,.24) !important;
+  --sh2:0 14px 34px rgba(0,0,0,.34) !important;
+  --orsa-yellow:#ffd21c;
+}
+html{background:#070d18 !important;color-scheme:dark}
+body{
+  background:radial-gradient(ellipse at 50% -20%,#1b2c49 0%,#0b1424 48%,#060b14 100%) !important;
+  color:#f3f6fc !important;padding:0 0 32px !important;
+}
+.container{max-width:1760px !important;width:100% !important;padding:0 22px !important}
+
+/* Header + yeni Renault elmas logosu */
+.topbar{
+  position:relative !important;isolation:isolate;overflow:hidden !important;
+  min-height:104px !important;padding:12px 28px !important;
+  border-radius:0 !important;border-bottom:2px solid #d7ad00 !important;
+  background:linear-gradient(105deg,#03060c 0%,#0b1425 44%,#142746 100%) !important;
+  box-shadow:0 8px 24px rgba(0,0,0,.34) !important;color:#fff !important;
+}
+.topbar:before{
+  content:"" !important;position:absolute !important;inset:0 auto 0 0 !important;width:142px !important;
+  background:linear-gradient(145deg,#02050a,#101d32) !important;
+  clip-path:polygon(0 0,100% 0,84% 100%,0 100%) !important;z-index:-1 !important;
+}
+.topbar:after{
+  content:"" !important;position:absolute !important;top:0;bottom:0;left:min(42vw,730px);width:330px !important;
+  background:linear-gradient(125deg,transparent 0 28%,rgba(119,139,169,.16) 29% 34%,transparent 35% 48%,rgba(255,210,28,.95) 49% 53%,transparent 54% 100%) !important;
+  pointer-events:none !important;z-index:0 !important;
+}
+.brand-area,.header-actions{position:relative !important;z-index:2 !important}
+.brand-area{gap:24px !important;flex-wrap:nowrap !important}
+.brand-logo{width:76px !important;height:84px !important;min-width:76px !important;color:#fff !important;margin-left:2px !important;filter:drop-shadow(0 2px 8px rgba(255,255,255,.08)) !important}
+.brand-logo svg{width:100% !important;height:100% !important;display:block !important}
+.brand-copy{margin-left:5px !important;min-width:0 !important}
+.brand-area h1{font-size:clamp(1rem,1.55vw,1.48rem) !important;font-weight:950 !important;letter-spacing:.25px !important;color:#fff !important}
+.brand-subtitle{color:#cbd5e1 !important;font-size:.8rem !important;font-weight:850 !important;letter-spacing:.35px !important}
+.brand-dot{background:var(--orsa-yellow) !important;box-shadow:0 0 10px rgba(255,210,28,.55) !important}
+.header-actions{gap:12px !important}
+.clock-display{background:transparent !important;border:0 !important;color:#f8fafc !important;padding:7px 8px !important;font-weight:850 !important}
+.clock-icon{color:var(--orsa-yellow) !important}
+.clock-divider{background:#65748c !important}
+.btn-admin{background:linear-gradient(135deg,#142746,#071225) !important;color:#fff !important;border:1px solid #405575 !important;box-shadow:0 5px 14px rgba(0,0,0,.3) !important}
+.btn-admin:hover{background:linear-gradient(135deg,#203b62,#10213b) !important;color:#fff !important}
+.notification-bell{color:#f8fafc !important}
+.notification-bell i{background:var(--orsa-yellow) !important;color:#101827 !important}
+
+/* Beyaz şerit kaldırıldı; Yeni Araç Kaydı başlıkla bütünleşik */
+.workspace-bar{
+  background:linear-gradient(105deg,#0a1425 0%,#111f36 58%,#0b1527 100%) !important;
+  border:1px solid #263954 !important;border-top:0 !important;
+  border-radius:0 0 16px 16px !important;box-shadow:0 10px 26px rgba(0,0,0,.26) !important;
+  margin:0 0 20px !important;min-height:62px !important;padding:8px 18px !important;
+}
+.workspace-right{margin-left:auto !important}
+.btn-plus-tile{background:linear-gradient(135deg,#ffe34b,#f2b900) !important;color:#111827 !important;border:1px solid #ffe36a !important;box-shadow:0 5px 16px rgba(255,205,0,.2) !important;font-weight:950 !important}
+.btn-plus-tile:hover{background:linear-gradient(135deg,#ffec75,#ffd21c) !important;color:#0b1424 !important;filter:none !important}
+
+/* Genel paneller, arama alanları ve tablolar */
+.panel-box,.table-wrapper,.month-group,.empty-state,.toolbar{
+  background:linear-gradient(155deg,#121e31 0%,#0d1728 100%) !important;
+  border:1px solid #2b3d59 !important;color:#eef4ff !important;
+  box-shadow:0 10px 26px rgba(0,0,0,.22) !important;
+}
+.panel-box h3,.month-title,.repair-summary-title,.day-detail-title{color:#f8fafc !important}
+.toolbar{background:rgba(14,24,41,.96) !important}
+input,select,textarea,
+.toolbar input,.toolbar select,.cal-header select,
+.date-picker-badge input,.staff-add-form input{
+  background:#0a1424 !important;color:#f1f5fb !important;
+  border:1px solid #3a4d6b !important;box-shadow:inset 0 1px 2px rgba(0,0,0,.22) !important;
+}
+input::placeholder,textarea::placeholder{color:#8191aa !important;opacity:1 !important}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(255,210,28,.28) !important;border-color:#d8b51c !important}
+select option{background:#101b2d !important;color:#f8fafc !important}
+.btn-reset,.btn-icon-edit,.btn-staff-edit,.btn-cancel{
+  background:#1b2a42 !important;color:#e7edf7 !important;border:1px solid #405574 !important;
+}
+.btn-reset:hover,.btn-icon-edit:hover,.btn-staff-edit:hover,.btn-cancel:hover{background:#263b5c !important;color:#fff !important}
+.btn-primary{background:linear-gradient(135deg,#2478f2,#1454c5) !important;color:#fff !important}
+.btn-success{background:linear-gradient(135deg,#0d9d78,#08795f) !important;color:#fff !important}
+.btn-danger{background:linear-gradient(135deg,#e83d61,#b91f43) !important;color:#fff !important}
+
+/* Dashboard — aynı koyu tema, kutular birbirinden ayırt edilebilir */
+.dashboard-stack{max-width:1520px !important;gap:18px !important;margin:20px auto 34px !important}
+.repair-summary-box{
+  background:linear-gradient(112deg,#1459d4 0%,#0b347e 58%,#111e38 100%) !important;
+  border:1px solid #347ce9 !important;border-left:4px solid var(--orsa-yellow) !important;
+  box-shadow:0 16px 34px rgba(0,0,0,.3) !important;
+}
+.repair-summary-box:hover{background:linear-gradient(112deg,#1b68eb 0%,#10408f 58%,#142642 100%) !important;filter:brightness(.94) !important;transform:scale(1.012) !important}
+.repair-summary-badge{background:var(--orsa-yellow) !important;color:#111827 !important;box-shadow:0 4px 16px rgba(255,210,28,.18) !important}
+.summary-progress{background:rgba(255,255,255,.18) !important}
+.summary-progress i{background:var(--orsa-yellow) !important;box-shadow:0 0 12px rgba(255,210,28,.5) !important}
+.summary-car-icon{background:rgba(255,255,255,.1) !important;color:#fff !important}
+.summary-open{background:var(--orsa-yellow) !important;color:#111827 !important}
+.dashboard-tiles{gap:16px !important}
+.dashboard-tiles > .module-card{
+  min-height:225px !important;border:1px solid #31425d !important;border-top:3px solid var(--tile-accent) !important;
+  background:linear-gradient(145deg,#17253b 0%,#0d1728 100%) !important;
+  box-shadow:0 12px 28px rgba(0,0,0,.3) !important;filter:none !important;opacity:1 !important;
+  transition:transform .2s ease,box-shadow .2s ease,filter .2s ease !important;
+}
+.dashboard-tiles > .tile-current{--tile-accent:#20c9c1;background:linear-gradient(145deg,#172e3b 0%,#0c1b2b 100%) !important}
+.dashboard-tiles > .tile-staff{--tile-accent:#8b72ff;background:linear-gradient(145deg,#222044 0%,#11182e 100%) !important}
+.dashboard-tiles > .tile-archive{--tile-accent:#f05a9d;background:linear-gradient(145deg,#3a203b 0%,#1b172d 100%) !important}
+.dashboard-tiles > .module-card.tile-current:hover,.dashboard-tiles > .module-card.tile-current:focus-visible{background:linear-gradient(145deg,#1b3948 0%,#102333 100%) !important}
+.dashboard-tiles > .module-card.tile-staff:hover,.dashboard-tiles > .module-card.tile-staff:focus-visible{background:linear-gradient(145deg,#2a2852 0%,#171f39 100%) !important}
+.dashboard-tiles > .module-card.tile-archive:hover,.dashboard-tiles > .module-card.tile-archive:focus-visible{background:linear-gradient(145deg,#482744 0%,#251a36 100%) !important}
+.dashboard-tiles > .module-card:hover,.dashboard-tiles > .module-card:focus-visible{
+  transform:scale(1.025) !important;filter:brightness(.94) saturate(1.05) !important;
+  box-shadow:0 18px 36px rgba(0,0,0,.42) !important;opacity:1 !important;
+}
+.dashboard-tiles > .module-card:before{background:rgba(255,255,255,.025) !important}
+.module-icon{background:rgba(255,255,255,.09) !important;color:var(--tile-accent,#ffd21c) !important;border:1px solid rgba(255,255,255,.1) !important}
+.module-name{color:#f8fafc !important}
+.module-desc{color:#b8c5d8 !important}
+.module-arrow{background:var(--orsa-yellow) !important;color:#111827 !important}
+.tile-visual{background:rgba(255,255,255,.08) !important;border:1px solid rgba(255,255,255,.08) !important;color:#f8fafc !important}
+.tile-visual i{background:var(--orsa-yellow) !important}
+.admin-status-card{background:#111e31 !important;color:#f8fafc !important;border:1px solid #2d405d !important}
+.admin-status-card .module-name{color:#f8fafc !important}.admin-status-card .module-desc{color:#aab8cd !important}
+
+/* Araç listesi */
+.table-wrapper{overflow-x:auto !important}
+table{color:#e8eef8 !important}
+thead{background:#1a2940 !important;border-bottom:1px solid #3a4d6b !important}
+th{color:#dce6f5 !important;border-bottom:1px solid #344864 !important}
+td{color:#e5edf8 !important;border-bottom:1px solid rgba(119,143,176,.18) !important}
+tbody tr{background:transparent !important}
+tbody tr:hover{background:#1a2b45 !important;box-shadow:inset 3px 0 0 var(--orsa-yellow) !important}
+.month-header{background:#17253b !important;border-bottom:1px solid #334762 !important;color:#f8fafc !important}
+.month-pill{background:#1c3761 !important;color:#dbeafe !important}
+.plate{background:#f8fafc !important;color:#0f172a !important;border-color:#8da0ba !important}
+
+/* Personel listesi: kompakt satırlar, 6 iş günü */
+.staff-layout{grid-template-columns:minmax(0,1.65fr) 340px !important;gap:16px !important}
+.panel-box{padding:14px !important}
+.panel-box h3{color:#f8fafc !important;margin-bottom:10px !important}
+.date-picker-badge{background:#0b1628 !important;border:1px solid #3a4d6b !important;color:#dce6f5 !important}
+.staff-heading-actions{display:flex !important;align-items:center !important;gap:9px !important}
+.staff-add-open-btn{width:38px !important;height:38px !important;min-width:38px !important;background:linear-gradient(135deg,#ffe34b,#e8b600) !important;color:#101827 !important;border:1px solid #ffe36a !important;font-size:1.45rem !important;box-shadow:0 4px 14px rgba(255,210,28,.18) !important}
+.staff-add-open-btn:hover{background:linear-gradient(135deg,#fff078,#ffd21c) !important;color:#101827 !important;transform:translateY(-1px) !important}
+.staff-cards-stack{gap:7px !important}
+.staff-card{
+  background:linear-gradient(145deg,#17243a 0%,#101a2b 100%) !important;
+  border:1px solid #2c405d !important;border-left:4px solid #2879ed !important;
+  border-radius:12px !important;padding:8px 10px !important;gap:6px !important;
+  box-shadow:0 5px 14px rgba(0,0,0,.2) !important;
+}
+.staff-card:hover{border-color:#49658c !important;box-shadow:0 8px 20px rgba(0,0,0,.3) !important}
+.staff-card-main{gap:10px !important;min-height:58px !important}
+.staff-identity{gap:9px !important;min-width:205px !important}
+.staff-avatar{width:34px !important;height:34px !important;border-radius:10px !important;background:linear-gradient(135deg,#2783ff,#1551bc) !important;color:#fff !important;font-size:.85rem !important}
+.staff-full-title{font-size:.9rem !important;color:#f8fafc !important}
+.staff-role-inline{color:#78aaff !important}
+.week-strip{gap:5px !important;flex-wrap:nowrap !important}
+.week-day-box{
+  min-width:49px !important;min-height:59px !important;padding:3px 4px !important;gap:2px !important;
+  background:#0c1728 !important;border:1px solid #334762 !important;color:#f8fafc !important;
+  cursor:pointer !important;transition:background .16s,border-color .16s,transform .16s !important;
+}
+.week-day-box:hover{background:#172b46 !important;border-color:#6b91c7 !important;transform:translateY(-1px) !important}
+.week-day-box.is-target{background:#182b46 !important;border:1px solid var(--orsa-yellow) !important;box-shadow:0 0 0 2px rgba(255,210,28,.12) !important}
+.week-day-dow{min-height:18px !important;background:#164b9b !important;color:#fff !important;font-size:.76rem !important;border-radius:6px !important}
+.week-day-date{font-size:.64rem !important;color:#c5d2e5 !important}
+.week-day-status{min-height:20px !important}
+.week-day-mark{font-size:.95rem !important}
+.mark-ok{color:#39d99b !important}.mark-no{color:#ff6683 !important}.mark-empty{color:#63748d !important}
+.week-day-time-pill{background:#123a31 !important;color:#7af0bd !important;border:1px solid #217b61 !important;font-size:.64rem !important;padding:0 5px !important}
+.staff-admin-bar{padding-top:6px !important;border-top:1px dashed #344762 !important}
+.att-btns{gap:5px !important}
+.btn-att-now,.btn-att-ontime,.btn-att-absent{padding:5px 9px !important;font-size:.7rem !important}
+.btn-staff-edit{background:#1a2b45 !important;color:#e8eef8 !important;border:1px solid #405574 !important;padding:5px 8px !important}
+
+/* Aylık takvim */
+.cal-panel{background:linear-gradient(155deg,#142139 0%,#0c1627 100%) !important;padding:14px !important}
+.cal-header h3{color:#f8fafc !important}
+.cal-header select{background:#0a1424 !important;color:#f1f5fb !important;border-color:#3a4d6b !important}
+.cal-dow{color:#aebbd0 !important}
+.cal-day{background:#111f34 !important;border:1px solid #30435f !important}
+.cal-day:hover{background:#1d3555 !important;border-color:#6b91c7 !important}
+.cal-day-num{color:#e7eef9 !important}
+.cal-day.selected{background:#1769e8 !important;border-color:#5598ff !important;box-shadow:0 3px 10px rgba(23,105,232,.32) !important}
+.cal-day.selected .cal-day-num{color:#fff !important}
+.cal-day.empty{background:transparent !important;border-color:transparent !important}
+
+/* Arşiv / detay kutuları */
+.detail-item{background:#17253b !important;border:1px solid #30435f !important;color:#eaf0fa !important}
+.day-detail-title{color:#f8d84b !important}
+.badge-none{background:#25354d !important;color:#cbd5e1 !important}
+.badge-time{background:#123a31 !important;color:#8af0c2 !important}
+.badge-absent{background:#4a2030 !important;color:#ff9aae !important}
+
+/* Modallar */
+.modal-backdrop{background:rgba(1,5,12,.78) !important;backdrop-filter:blur(5px) !important}
+.modal{background:linear-gradient(150deg,#17243a 0%,#0c1627 100%) !important;color:#f8fafc !important;border:1px solid #3a4d6b !important;box-shadow:0 24px 70px rgba(0,0,0,.55) !important}
+.modal h2{color:#fff !important;border-bottom:1px solid #30435f !important;padding-bottom:12px !important}
+.form-group label{color:#dce6f5 !important}
+.form-group input,.form-group select,.form-group textarea{background:#0a1424 !important;color:#f8fafc !important;border:1px solid #3a4d6b !important}
+.modal-footer{border-top:1px solid #2b3d59 !important;padding-top:14px !important}
+
+/* Genel renk uyumu */
+.dup-alert{background:#421f2b !important;border-color:#743247 !important;color:#ffb3c1 !important}
+.active-filter-pill{background:#162b48 !important;border-color:#31527e !important;color:#cfe1ff !important}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#080f1c}
+::-webkit-scrollbar-thumb{background:#334762;border-radius:20px;border:2px solid #080f1c}
+::-webkit-scrollbar-thumb:hover{background:#526a8c}
+
+@media(max-width:1050px){
+  .staff-layout{grid-template-columns:1fr !important}
+  .staff-card-main{align-items:center !important;flex-direction:row !important;gap:10px !important}
+  .staff-identity{width:auto !important;min-width:180px !important}
+  .week-strip{width:auto !important;flex-wrap:nowrap !important}
+}
+@media(max-width:760px){
+  .container{padding:0 10px !important}
+  .topbar{padding:12px 14px !important;gap:10px !important;align-items:center !important}
+  .brand-area{gap:10px !important;flex-wrap:wrap !important}
+  .brand-logo{width:56px !important;height:62px !important;min-width:56px !important}
+  .brand-area h1{font-size:.95rem !important}
+  .brand-subtitle{font-size:.62rem !important}
+  .header-actions{gap:5px !important;flex-wrap:wrap !important}
+  .clock-display{font-size:.74rem !important;gap:7px !important}
+  .clock-icon{font-size:1rem !important}
+  .btn-admin{padding:8px 10px !important;font-size:.68rem !important}
+  .workspace-bar{min-height:52px !important;margin-bottom:14px !important}
+  .dashboard-stack{margin:14px auto 22px !important;gap:12px !important}
+  .repair-summary-box{min-height:175px !important;padding:20px 16px !important;gap:10px !important}
+  .repair-summary-title{font-size:1.05rem !important}
+  .repair-summary-badge{min-width:92px !important;height:44px !important;padding:0 10px !important}
+  .summary-progress{width:95px !important}
+  .summary-open{font-size:.65rem !important;padding:9px !important}
+  .dashboard-tiles{grid-template-columns:1fr !important}
+  .dashboard-tiles > .module-card{min-height:185px !important;padding:18px !important}
+  .staff-card-main{flex-direction:column !important;align-items:stretch !important}
+  .staff-identity{width:100% !important}
+  .week-strip{width:100% !important}
+  .week-day-box{min-width:0 !important;flex:1 1 0 !important}
+  .form-grid{grid-template-columns:1fr !important}
+}
+@media print{
+  body{background:#fff !important;color:#111 !important}
+  .panel-box,.table-wrapper,.month-group{background:#fff !important;color:#111 !important}
+}
+
+</style>
 
   <!-- 1. ANINDA ÇALIŞAN ARAYÜZ & SEKME / MODAL KONTROLÜ -->
   <script>
@@ -1513,6 +1772,11 @@
     window.markAttendance = function (staffId, mode) {
       if (!isAdmin) { alert("Yoklama işlemek için yönetici girişi yapın."); return; }
       const targetDate = $("attTargetDate")?.value || todayIso();
+      const attendanceDate = parseIso(targetDate);
+      if (attendanceDate && attendanceDate.getDay() === 0) {
+        alert("Pazar günü tatildir. Yoklama yalnızca Pazartesi-Cumartesi arasında yapılabilir.");
+        return;
+      }
       selectedCalendarDate = targetDate;
       calendarYM = targetDate.slice(0, 7);
       if ($("calMonthSelect")) $("calMonthSelect").value = calendarYM;
@@ -1611,11 +1875,7 @@
     <header class="topbar">
       <div class="brand-area" role="button" tabindex="0" title="Ana Dashboard" onclick="window.switchTab('dashboard')" onkeydown="if(event.key==='Enter'){window.switchTab('dashboard')}">
         <div class="brand-logo" aria-label="Renault logosu">
-          <svg viewBox="0 0 100 100" role="img" aria-hidden="true">
-            <path d="M50 5 91 50 50 95 9 50 50 5Z" fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="miter"/>
-            <path d="M50 24 74 50 50 76 26 50 50 24Z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="miter"/>
-            <path d="M37 36 63 64M63 36 37 64" stroke="currentColor" stroke-width="0"/>
-          </svg>
+          <svg viewBox="0 0 90 113" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M 32 3 L 5 55 L 31 105 L 33 107 L 39 107 L 65 57 L 67 55 L 51 24 L 49 23 L 47 27 L 47 30 L 60 54 L 60 56 L 36 100 L 30 91 L 12 56 L 12 53 L 38 3 Z" fill="currentColor" fill-rule="evenodd"/><path d="M 48 3 L 21 55 L 38 87 L 41 81 L 27 55 L 48 14 L 52 10 L 76 54 L 49 107 L 55 107 L 75 68 L 77 66 L 82 56 L 82 53 L 80 51 L 79 47 L 77 45 L 55 3 Z" fill="currentColor" fill-rule="evenodd"/></svg>
         </div>
         <div class="brand-copy">
           <h1>ORSA OTO RENAULT YETKİLİ SERVİS</h1>
