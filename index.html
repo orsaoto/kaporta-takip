@@ -319,8 +319,10 @@
       flex-wrap:wrap;
     }
     .week-day-box{
-      min-width:62px;
-      padding:6px 7px;
+      flex:1 1 0;
+      min-width:54px;
+      min-height:78px;
+      padding:5px 5px 4px;
       border-radius:10px;
       border:1.5px solid #e2e8f0;
       background:#ffffff;
@@ -331,6 +333,7 @@
       gap:4px;
       text-align:center;
       transition:all .14s ease;
+      overflow:hidden;
     }
     .week-day-box.is-target{
       border-color:#2563eb;
@@ -338,10 +341,34 @@
       box-shadow:0 0 0 2px rgba(37,99,235,.14);
     }
     .week-day-date{
-      font-size:.71rem;
-      font-weight:800;
+      font-size:.68rem;
+      font-weight:850;
       color:#475569;
       white-space:nowrap;
+      line-height:1.2;
+    }
+    .week-day-dow{
+      width:100%;
+      min-height:24px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border-radius:7px;
+      background:#123d86;
+      color:#fff;
+      font-size:.92rem;
+      font-weight:950;
+      line-height:1;
+    }
+    .week-day-status{
+      width:100%;
+      min-height:30px;
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:2px;
     }
     .week-day-mark{
       font-size:1.05rem;
@@ -540,7 +567,7 @@
       transition:transform .18s ease,box-shadow .18s ease;cursor:pointer
     }
     .module-card:after{content:"";position:absolute;right:-28px;top:22px;width:150px;height:190px;border:22px solid rgba(255,255,255,.07);transform:rotate(35deg);pointer-events:none}
-    .module-card:hover{transform:translateY(-4px);box-shadow:0 18px 30px rgba(21,42,85,.24);background:inherit}
+    .module-card:hover{transform:translateY(-3px);box-shadow:0 16px 28px rgba(21,42,85,.22);filter:brightness(.94)}
     .tile-current{background:linear-gradient(130deg,#08c9c5 0%,#008d9b 100%)}
     .tile-staff{background:linear-gradient(130deg,#9145f5 0%,#4d12b8 100%)}
     .tile-archive{background:linear-gradient(130deg,#ff4ca7 0%,#d90d68 100%)}
@@ -562,6 +589,10 @@
     @media(max-width:1050px){
       .topbar{align-items:flex-start}.topbar:after{display:none}.header-actions{justify-content:flex-start}
       .dashboard-tiles{grid-template-columns:1fr 1fr}
+      .staff-card-main{align-items:flex-start;flex-direction:column;gap:12px}
+      .staff-identity{min-width:0;width:100%}
+      .week-strip{width:100%;flex-wrap:nowrap}
+      .week-day-box{min-width:0}
     }
     @media(max-width:700px){
       .container{padding:0 12px}.topbar{padding:14px;gap:12px}.topbar:before{width:90px}
@@ -731,10 +762,12 @@
           const upperName = esc((s.adSoyad || "").toUpperCase());
           const upperRole = esc((s.gorev || "").toUpperCase());
 
+          const weekdayLetters = ["P", "S", "Ç", "P", "C", "C", "P"];
           const sevenDaysHtml = sevenDays.map(dIso => {
             const rec = (attendanceMap[dIso] || {})[s.id];
             const isTarget = dIso === targetDate ? "is-target" : "";
-            let statusHtml = `<span class="week-day-mark mark-empty">•</span>`;
+            const dayLetter = weekdayLetters[(parseIso(dIso).getDay() + 6) % 7];
+            let statusHtml = "";
             if (rec && rec.status === "geldi") {
               statusHtml = `
                 <span class="week-day-mark mark-ok">✓</span>
@@ -746,7 +779,8 @@
             return `
               <div class="week-day-box ${isTarget}" title="${fmt(dIso)}">
                 <span class="week-day-date">${fmtShort(dIso)}</span>
-                ${statusHtml}
+                <span class="week-day-dow">${dayLetter}</span>
+                <span class="week-day-status">${statusHtml}</span>
               </div>
             `;
           }).join("");
