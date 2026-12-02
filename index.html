@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ORSA OTO KAPORTA</title>
+  <title>ORSA OTO RENAULT YETKİLİ SERVİS</title>
   <style>
     :root{
       --bg:#eef2f7;
@@ -483,6 +483,103 @@
       .topbar{border-radius:12px;margin-bottom:14px}
       .table-wrapper,.month-group{box-shadow:none;border:1px solid #cbd5e1}
     }
+
+    /* ORSA OTO - Renault esintili ana ekran tasarımı */
+    body{background:radial-gradient(circle at 50% 0%,#ffffff 0,#f2f5fc 58%,#e9eef8 100%);padding:0 0 32px}
+    .container{max-width:1760px;width:100%;padding:0 28px}
+    .topbar{
+      position:relative;overflow:hidden;min-height:112px;padding:14px 30px;
+      border-radius:0;background:linear-gradient(105deg,#ffd21c 0%,#ffdf3e 38%,#fff 38.1%,#fff 100%);
+      color:#10264e;border-bottom:5px solid #f4c400;box-shadow:0 5px 18px rgba(15,35,75,.08);
+    }
+    .topbar:before{content:"";position:absolute;left:0;top:0;bottom:0;width:150px;background:#10264e;clip-path:polygon(0 0,100% 0,82% 100%,0 100%);z-index:0}
+    .topbar:after{content:"";position:absolute;left: min(39vw,700px);top:0;height:100%;width:110px;background:linear-gradient(125deg,transparent 0 35%,#10264e 36% 48%,#fff 49% 59%,#f4c400 60% 68%,transparent 69%);pointer-events:none}
+    .brand-area,.header-actions{position:relative;z-index:1}
+    .brand-area{gap:22px;flex-wrap:nowrap}
+    .brand-logo{width:82px;height:82px;color:#fff;filter:none;flex-shrink:0}
+    .brand-logo svg{width:100%;height:100%}
+    .brand-area h1{font-size:clamp(1.05rem,1.7vw,1.55rem);font-weight:950;letter-spacing:.1px;color:#10264e}
+    .brand-subtitle{display:flex;align-items:center;gap:9px;margin-top:5px;font-size:.84rem;font-weight:850;letter-spacing:.35px;color:#10264e}
+    .brand-dot{width:10px;height:10px;border-radius:50%;background:#e5a900;display:inline-block}
+    .header-actions{gap:13px}
+    .clock-display{display:flex;align-items:center;gap:18px;padding:7px 8px;color:#10264e;font-weight:850;font-size:1rem;white-space:nowrap}
+    .clock-unit{display:inline-flex;align-items:center;gap:10px}
+    .clock-icon{font-size:1.55rem;line-height:1;color:#10264e}
+    .clock-divider{height:34px;width:2px;background:#10264e;opacity:.7}
+    .btn-admin{background:#10264e;color:#fff;border-radius:13px;padding:13px 19px;box-shadow:0 5px 14px rgba(16,38,78,.2);font-size:.84rem;font-weight:900;text-transform:uppercase}
+    .btn-admin:hover{background:#1c3b70;transform:translateY(-1px)}
+    .notification-bell{position:relative;font-size:1.55rem;color:#10264e;padding:8px 12px}
+    .notification-bell i{position:absolute;right:2px;top:0;background:#1455c7;color:#fff;font-style:normal;font-size:.65rem;font-weight:900;border-radius:50%;width:19px;height:19px;display:grid;place-items:center}
+    .workspace-bar{border-radius:0 0 16px 16px;margin-bottom:24px;padding:12px 18px}
+    .dashboard-stack{max-width:1520px;gap:22px;margin:22px auto 34px}
+    .repair-summary-box{
+      min-height:220px;position:relative;overflow:hidden;display:grid;grid-template-columns:1fr auto;grid-template-rows:1fr auto;
+      gap:18px;padding:34px 38px;border:2px solid #287bff;border-left:2px solid #287bff;border-radius:20px;
+      background:linear-gradient(112deg,#1765f6 0%,#0646c8 62%,#123c9c 100%);color:#fff;
+      box-shadow:0 16px 30px rgba(16,75,190,.23);cursor:pointer;
+    }
+    .repair-summary-box:after{content:"";position:absolute;right:18%;top:-80px;width:260px;height:360px;transform:skewX(-38deg);background:rgba(5,28,93,.13)}
+    .repair-summary-box:hover{background:linear-gradient(112deg,#2878ff,#0646c8 65%,#123c9c);box-shadow:0 20px 36px rgba(16,75,190,.3)}
+    .repair-summary-heading{display:flex;align-items:center;gap:20px;position:relative;z-index:1}
+    .summary-icon{font-size:2.15rem;color:#fff}
+    .repair-summary-title{font-size:clamp(1.35rem,2.2vw,2.15rem);font-weight:950;color:#fff;letter-spacing:.3px}
+    .repair-summary-sub{display:none}
+    .repair-summary-badge{position:relative;z-index:1;display:flex;align-items:center;gap:8px;min-width:190px;height:58px;padding:0 22px;border-radius:999px;background:#fff;color:#0753c9;box-shadow:0 5px 18px rgba(255,255,255,.2)}
+    .repair-summary-badge strong{font-size:1.65rem;font-weight:950}
+    .repair-summary-badge small{font-size:.78rem;font-weight:950}
+    .summary-bottom{grid-column:1/-1;display:flex;align-items:center;gap:22px;padding-top:17px;border-top:1px solid rgba(255,255,255,.28);position:relative;z-index:1}
+    .summary-progress{width:205px;height:13px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden}
+    .summary-progress i{display:block;width:58%;height:100%;border-radius:99px;background:#fff;box-shadow:0 0 12px #fff}
+    .summary-car-icon{display:grid;place-items:center;width:52px;height:48px;border-radius:17px;background:rgba(255,255,255,.2);font-size:1.6rem}
+    .summary-open{margin-left:auto;background:#fff;color:#10264e;border-radius:12px;padding:12px 19px;font-size:.82rem;font-weight:950;white-space:nowrap}
+    .summary-open b{font-size:1.15rem;margin-left:8px}
+    .dashboard-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .module-card{
+      position:relative;overflow:hidden;min-height:255px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;
+      padding:24px 24px 20px;border:0;border-radius:19px;color:#fff;box-shadow:0 13px 24px rgba(21,42,85,.18);
+      transition:transform .18s ease,box-shadow .18s ease;cursor:pointer
+    }
+    .module-card:after{content:"";position:absolute;right:-28px;top:22px;width:150px;height:190px;border:22px solid rgba(255,255,255,.07);transform:rotate(35deg);pointer-events:none}
+    .module-card:hover{transform:translateY(-4px);box-shadow:0 18px 30px rgba(21,42,85,.24);background:inherit}
+    .tile-current{background:linear-gradient(130deg,#08c9c5 0%,#008d9b 100%)}
+    .tile-staff{background:linear-gradient(130deg,#9145f5 0%,#4d12b8 100%)}
+    .tile-archive{background:linear-gradient(130deg,#ff4ca7 0%,#d90d68 100%)}
+    .module-icon{width:54px;height:54px;border-radius:15px;background:rgba(255,255,255,.2);color:#fff;font-size:1.8rem;margin-bottom:14px;position:relative;z-index:1}
+    .module-name{font-size:1.02rem;font-weight:950;color:#fff;line-height:1.3;position:relative;z-index:1}
+    .module-desc{font-size:.78rem;font-weight:650;line-height:1.5;color:rgba(255,255,255,.96);margin-top:8px;max-width:95%;position:relative;z-index:1}
+    .tile-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:auto;padding-top:15px;position:relative;z-index:1}
+    .tile-visual{min-height:48px;min-width:175px;padding:8px 13px;border-radius:13px;background:rgba(255,255,255,.18);display:flex;align-items:center;gap:9px;font-size:1.35rem;font-weight:900;color:#fff}
+    .tile-visual i{width:28px;height:10px;border-radius:99px;background:#fff;display:inline-block}
+    .tile-visual i:last-child{opacity:.45}
+    .week-visual{font-size:.88rem;letter-spacing:2px;display:block;padding-top:13px}
+    .archive-visual{font-size:1.2rem;letter-spacing:2px}
+    .archive-visual b{font-size:.65rem;letter-spacing:0}
+    .module-arrow{background:#fff;color:#10264e;border-radius:12px;padding:11px 16px;font-size:.78rem;font-weight:950}
+    .admin-status-card{min-height:78px;flex-direction:row;align-items:center;justify-content:space-between;background:#fff;color:#10264e;border:1px solid #dce4f0;box-shadow:var(--sh);padding:14px 18px}
+    .admin-status-card .module-name{color:#10264e}.admin-status-card .module-desc{color:#64748b}
+    .admin-status-card .module-icon{margin:0;background:#edf3ff;color:#164fb4;width:42px;height:42px}
+    .admin-status-card .module-left{display:flex;align-items:center;gap:12px}
+    @media(max-width:1050px){
+      .topbar{align-items:flex-start}.topbar:after{display:none}.header-actions{justify-content:flex-start}
+      .dashboard-tiles{grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:700px){
+      .container{padding:0 12px}.topbar{padding:14px;gap:12px}.topbar:before{width:90px}
+      .brand-area{gap:12px}.brand-logo{width:60px;height:60px}.brand-area h1{font-size:1rem}
+      .brand-subtitle{font-size:.68rem}.header-actions{gap:6px}.clock-display{gap:8px;font-size:.78rem;padding:4px}
+      .clock-icon{font-size:1.15rem}.clock-divider{height:24px}.btn-admin{padding:9px 11px;font-size:.7rem}
+      .notification-bell{font-size:1.2rem;padding:5px 8px}
+      .dashboard-stack{margin:16px auto 24px;gap:14px}
+      .repair-summary-box{min-height:190px;padding:22px 18px;gap:12px}
+      .repair-summary-heading{gap:10px}.repair-summary-title{font-size:1.12rem}
+      .repair-summary-badge{min-width:105px;height:48px;padding:0 12px}.repair-summary-badge strong{font-size:1.25rem}
+      .repair-summary-badge small{font-size:.62rem}.summary-progress{width:95px}
+      .summary-open{font-size:.65rem;padding:10px}
+      .dashboard-tiles{grid-template-columns:1fr}
+      .module-card{min-height:220px;padding:20px}
+      .workspace-bar{padding:9px}.tab-btn{font-size:.72rem;padding:8px 10px}
+    }
+
   </style>
 
   <!-- 1. ANINDA ÇALIŞAN ARAYÜZ & SEKME / MODAL KONTROLÜ -->
@@ -554,8 +651,10 @@
 
     function updateClock() {
       const now = new Date();
+      const dateStr = now.toLocaleDateString("tr-TR", { day: "2-digit", month: "2-digit", year: "numeric" });
       const timeStr = now.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-      if ($("liveClockText")) $("liveClockText").textContent = `🕒 ${timeStr} • ${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${now.getFullYear()}`;
+      if ($("liveDateText")) $("liveDateText").textContent = dateStr;
+      if ($("liveTimeText")) $("liveTimeText").textContent = timeStr;
     }
 
     window.switchTab = function (tab) {
@@ -1300,17 +1399,27 @@
   <div class="container">
     <header class="topbar">
       <div class="brand-area">
-        <div class="brand-logo">🔧</div>
-        <div>
-          <h1>ORSA OTO KAPORTA</h1>
+        <div class="brand-logo" aria-label="Renault logosu">
+          <svg viewBox="0 0 100 100" role="img" aria-hidden="true">
+            <path d="M50 5 88 27 88 73 50 95 12 73 12 27Z" fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="miter"/>
+            <path d="M50 19 74 33 74 67 50 81 26 67 26 33Z" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="miter"/>
+            <path d="M36 31 64 69M64 31 36 69" stroke="currentColor" stroke-width="5" opacity=".0"/>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <h1>ORSA OTO RENAULT YETKİLİ SERVİS</h1>
+          <div class="brand-subtitle"><span class="brand-dot"></span>KAPORTA ATÖLYESİ YÖNETİM PANELİ</div>
         </div>
       </div>
       <div class="header-actions">
-        <span class="clock-pill" id="liveClockText">🕒 --:--:--</span>
-        <button type="button" class="btn-success" onclick="window.exportCSV()">Excel (CSV) İndir</button>
-        <button type="button" class="btn-light" onclick="window.print()">Yazdır / PDF Al</button>
-        <button type="button" class="btn-light viewer-only" onclick="window.openLogin()">🔒 Yönetici Girişi</button>
-        <button type="button" class="btn-light admin-only" onclick="window.doLogout()">Çıkış</button>
+        <div class="clock-display">
+          <span class="clock-unit"><span class="clock-icon">▦</span><span id="liveDateText">--.--.----</span></span>
+          <span class="clock-divider"></span>
+          <span class="clock-unit"><span class="clock-icon">◷</span><span id="liveTimeText">--:--:--</span></span>
+        </div>
+        <button type="button" class="btn-admin viewer-only" onclick="window.openLogin()">♙ <span>Yönetici Girişi</span></button>
+        <button type="button" class="btn-admin admin-only" onclick="window.doLogout()">↪ <span>Çıkış Yap</span></button>
+        <span class="notification-bell" aria-label="Bildirimler">♧<i>1</i></span>
       </div>
     </header>
 
@@ -1334,66 +1443,48 @@
     <section id="dashboardTabSection">
       <div class="dashboard-stack">
         <div class="repair-summary-box" onclick="window.openRepairListFromDashboard()">
-          <div>
-            <div class="repair-summary-title">Atölyede Onarım Gören Araçlar</div>
-            <div class="repair-summary-sub">Şu an "Onarım Devam Ediyor" aşamasındaki araçlar • Listeyi açmak için tıkla</div>
+          <div class="repair-summary-heading">
+            <span class="summary-icon">▤</span>
+            <span class="repair-summary-title">ONARIM DEVAM EDEN ARAÇLAR</span>
           </div>
-          <span class="repair-summary-badge" id="dashRepairCount">0</span>
+          <span class="repair-summary-badge"><strong id="dashRepairCount">0</strong><small>AKTİF ARAÇ</small></span>
+          <div class="summary-bottom">
+            <span class="summary-progress"><i></i></span>
+            <span class="summary-car-icon">▣</span>
+            <span class="summary-open">LİSTEYİ GÖRÜNTÜLE <b>→</b></span>
+          </div>
         </div>
 
-        <div class="module-card viewer-only" style="--m-accent:#0f172a" onclick="window.openLogin()">
-          <div class="module-left">
-            <div class="module-icon">🔒</div>
-            <div>
-              <div class="module-name">Yönetici Girişi</div>
-              <div class="module-desc">Araç ekleme, düzenleme, silme ve personel yoklama işlemleri</div>
-            </div>
+        <div class="dashboard-tiles">
+          <div class="module-card tile-current" onclick="window.switchTab('current')">
+            <div class="module-icon">▤</div>
+            <div class="module-name">KAPORTA GÜNCEL DURUM LİSTESİ</div>
+            <div class="module-desc">HASAR DOSYALARI, ONAY/PARÇA/ONARIM SÜREÇLERİ VE WHATSAPP BİLDİRİMLERİ</div>
+            <div class="tile-bottom"><span class="tile-visual">▣ <i></i><i></i><i></i></span><span class="module-arrow">AÇ&nbsp; →</span></div>
           </div>
-          <span class="module-arrow">Giriş Yap ➔</span>
+
+          <div class="module-card tile-staff" onclick="window.switchTab('staff')">
+            <div class="module-icon">♧</div>
+            <div class="module-name">PERSONEL İŞE GİRİŞ LİSTESİ &amp; AYLIK TAKVİM</div>
+            <div class="module-desc">7 GÜNLÜK GİRİŞ DURUMU, SAAT KAYITLARI VE GÜN BAZLI TAKVİM</div>
+            <div class="tile-bottom"><span class="tile-visual week-visual">P&nbsp; S&nbsp; Ç&nbsp; P&nbsp; C&nbsp; C&nbsp; P</span><span class="module-arrow">AÇ&nbsp; →</span></div>
+          </div>
+
+          <div class="module-card tile-archive" onclick="window.switchTab('archive')">
+            <div class="module-icon">▣</div>
+            <div class="module-name">GEÇMİŞ AYLAR ARŞİVİ</div>
+            <div class="module-desc">ÖNCEKİ AYLARDA TESLİM EDİLEN ARAÇ KAYITLARI VE ARAMA</div>
+            <div class="tile-bottom"><span class="tile-visual archive-visual">▮▮▮▮▮ <b>GEÇMİŞ KAYITLAR</b></span><span class="module-arrow">AÇ&nbsp; →</span></div>
+          </div>
         </div>
 
-        <div class="module-card admin-only" style="--m-accent:#059669" onclick="window.doLogout()">
-          <div class="module-left">
-            <div class="module-icon">🔓</div>
-            <div>
-              <div class="module-name">Yönetici Oturumu Aktif</div>
-              <div class="module-desc">Tüm düzenleme ve yoklama yetkileri açık • Çıkış yapmak için tıkla</div>
-            </div>
-          </div>
-          <span class="module-arrow">Çıkış Yap ➔</span>
+        <div class="module-card admin-status-card viewer-only" onclick="window.openLogin()">
+          <div class="module-left"><div class="module-icon">♙</div><div><div class="module-name">YÖNETİCİ GİRİŞİ</div><div class="module-desc">Araç ve personel kayıtlarını yönetmek için giriş yapın.</div></div></div>
+          <span class="module-arrow">GİRİŞ YAP →</span>
         </div>
-
-        <div class="module-card" style="--m-accent:#2563eb" onclick="window.switchTab('current')">
-          <div class="module-left">
-            <div class="module-icon">🚗</div>
-            <div>
-              <div class="module-name">Kaporta Güncel Durum Listesi</div>
-              <div class="module-desc">Hasar dosyaları, onay/parça/onarım süreçleri ve WhatsApp bildirimleri</div>
-            </div>
-          </div>
-          <span class="module-arrow">Aç ➔</span>
-        </div>
-
-        <div class="module-card" style="--m-accent:#7c3aed" onclick="window.switchTab('staff')">
-          <div class="module-left">
-            <div class="module-icon">📅</div>
-            <div>
-              <div class="module-name">Personel İşe Giriş Listesi &amp; Aylık Takvim</div>
-              <div class="module-desc">7 günlük giriş durumu, saat kayıtları ve gün bazlı takvim</div>
-            </div>
-          </div>
-          <span class="module-arrow">Aç ➔</span>
-        </div>
-
-        <div class="module-card" style="--m-accent:#475569" onclick="window.switchTab('archive')">
-          <div class="module-left">
-            <div class="module-icon">🗂️</div>
-            <div>
-              <div class="module-name">Geçmiş Aylar Arşivi</div>
-              <div class="module-desc">Önceki aylarda teslim edilen araç kayıtları ve arama</div>
-            </div>
-          </div>
-          <span class="module-arrow">Aç ➔</span>
+        <div class="module-card admin-status-card admin-only" onclick="window.doLogout()">
+          <div class="module-left"><div class="module-icon">✓</div><div><div class="module-name">YÖNETİCİ OTURUMU AKTİF</div><div class="module-desc">Düzenleme ve yoklama yetkileri açık.</div></div></div>
+          <span class="module-arrow">ÇIKIŞ YAP →</span>
         </div>
       </div>
     </section>
