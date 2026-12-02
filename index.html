@@ -1004,6 +1004,116 @@ tbody tr:hover{background:#1a2b45 !important;box-shadow:inset 3px 0 0 var(--orsa
   .panel-box,.table-wrapper,.month-group{background:#fff !important;color:#111 !important}
 }
 
+
+
+/* PERSONEL ÇİZELGESİ — dengeli ve okunaklı kompakt düzen */
+.staff-card-main{
+  display:grid !important;
+  grid-template-columns:minmax(220px, 270px) minmax(0, 1fr) !important;
+  justify-content:start !important;
+  align-items:center !important;
+  gap:12px !important;
+  flex-wrap:nowrap !important;
+}
+.staff-identity{
+  width:auto !important;
+  min-width:0 !important;
+  gap:9px !important;
+}
+.staff-full-title{
+  font-size:.86rem !important;
+  line-height:1.25 !important;
+  overflow-wrap:anywhere;
+}
+.week-strip{
+  display:grid !important;
+  grid-template-columns:repeat(6, minmax(50px, 56px)) !important;
+  justify-content:start !important;
+  align-items:stretch !important;
+  gap:5px !important;
+  width:max-content !important;
+  max-width:100% !important;
+  flex-wrap:nowrap !important;
+}
+.week-day-box{
+  width:100% !important;
+  min-width:50px !important;
+  min-height:63px !important;
+  padding:4px 4px 3px !important;
+  gap:3px !important;
+  border-radius:8px !important;
+}
+.week-day-dow{
+  min-height:19px !important;
+  font-size:.70rem !important;
+  border-radius:5px !important;
+}
+.week-day-date{
+  font-size:.66rem !important;
+  line-height:1.15 !important;
+}
+.week-day-status{
+  min-height:22px !important;
+  gap:2px !important;
+}
+.week-day-mark{font-size:.88rem !important}
+.week-day-time-pill{
+  font-size:.73rem !important;
+  line-height:1.35 !important;
+  padding:1px 5px !important;
+  font-weight:950 !important;
+  letter-spacing:.1px !important;
+}
+.staff-admin-bar{
+  padding-top:6px !important;
+  gap:8px !important;
+}
+.att-actions-wrap{
+  display:flex !important;
+  align-items:center !important;
+  gap:10px !important;
+  flex-wrap:wrap !important;
+}
+.att-selection-hint{
+  color:#aab8cd !important;
+  font-size:.66rem !important;
+  font-weight:750 !important;
+}
+.att-selection-hint.is-selected{
+  color:#ffdf45 !important;
+}
+.att-btns{gap:5px !important}
+.btn-att-now,.btn-att-ontime,.btn-att-absent{
+  padding:5px 8px !important;
+  font-size:.68rem !important;
+  border-radius:7px !important;
+}
+.btn-att-now:disabled,.btn-att-ontime:disabled,.btn-att-absent:disabled{
+  opacity:.38 !important;
+  filter:saturate(.45) !important;
+  cursor:not-allowed !important;
+}
+.staff-card.attendance-person-selected{
+  border-color:#e5bd22 !important;
+  box-shadow:0 0 0 1px rgba(255,210,28,.18),0 6px 18px rgba(0,0,0,.24) !important;
+}
+.week-day-box.is-target{
+  border-color:var(--orsa-yellow) !important;
+  box-shadow:0 0 0 1px rgba(255,210,28,.22) !important;
+}
+@media(max-width:1100px){
+  .staff-card-main{grid-template-columns:minmax(185px, 230px) minmax(0,1fr) !important;gap:9px !important}
+  .week-strip{grid-template-columns:repeat(6,minmax(46px,1fr)) !important;width:100% !important}
+  .week-day-box{min-width:46px !important}
+}
+@media(max-width:760px){
+  .staff-card-main{grid-template-columns:1fr !important;gap:8px !important}
+  .staff-identity{width:100% !important}
+  .week-strip{grid-template-columns:repeat(6,minmax(46px,1fr)) !important;width:100% !important;overflow:visible !important}
+  .week-day-box{min-width:0 !important}
+  .att-actions-wrap{align-items:flex-start !important;flex-direction:column !important;gap:6px !important}
+}
+
 </style>
 
   <!-- 1. ANINDA ÇALIŞAN ARAYÜZ & SEKME / MODAL KONTROLÜ -->
@@ -1034,6 +1144,7 @@ tbody tr:hover{background:#1a2b45 !important;box-shadow:inset 3px 0 0 var(--orsa
 
     let vehicles = [], archivedVehicles = [], staffList = [], attendanceMap = {}, lastResetMonth = null;
     let vehiclesLoaded = false, metaLoaded = false, isAdmin = false;
+    let selectedAttendanceStaffId = null;
     let activeTab = "dashboard", editingDescKey = null, editingDeliveryKey = null, editingStaffId = null, rolloverBusy = false, renderScheduled = false;
 
     const $ = id => document.getElementById(id);
@@ -1186,7 +1297,7 @@ tbody tr:hover{background:#1a2b45 !important;box-shadow:inset 3px 0 0 var(--orsa
               statusHtml = `<span class="week-day-mark mark-no">✕</span>`;
             }
             return `
-              <div class="week-day-box ${isTarget}" role="button" tabindex="0" aria-pressed="${dIso === targetDate}" title="${fmt(dIso)} — işlem yapmak için tıklayın" onclick="window.selectStaffDate('${dIso}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.selectStaffDate('${dIso}')}" >
+              <div class="week-day-box ${isTarget}" role="button" tabindex="0" aria-pressed="${dIso === targetDate}" title="${fmt(dIso)} — işlem yapmak için tıklayın" onclick="window.selectStaffDate('${dIso}','${s.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.selectStaffDate('${dIso}','${s.id}')}" >
                 <span class="week-day-dow">${dayName}</span>
                 <span class="week-day-date">${fmtShort(dIso)}</span>
                 <span class="week-day-status">${statusHtml}</span>
@@ -1194,8 +1305,11 @@ tbody tr:hover{background:#1a2b45 !important;box-shadow:inset 3px 0 0 var(--orsa
             `;
           }).join("");
 
+          const isSelectedStaff = selectedAttendanceStaffId === s.id;
+          const selectedDateLabel = fmt(targetDate);
+          const actionDisabled = isSelectedStaff ? "" : "disabled";
           return `
-            <div class="staff-card">
+            <div class="staff-card ${isSelectedStaff ? "attendance-person-selected" : ""}">
               <div class="staff-card-main">
                 <div class="staff-identity">
                   <div class="staff-avatar">${esc(getInitials(s.adSoyad))}</div>
@@ -1204,10 +1318,13 @@ tbody tr:hover{background:#1a2b45 !important;box-shadow:inset 3px 0 0 var(--orsa
                 <div class="week-strip">${sixDaysHtml}</div>
               </div>
               <div class="staff-admin-bar admin-only">
-                <div class="att-btns">
-                  <button type="button" class="btn-att-now" onclick="window.markAttendance('${s.id}','now')">🕒 İşe Geldi</button>
-                  <button type="button" class="btn-att-ontime" onclick="window.markAttendance('${s.id}','ontime')">⏱ Zamanında Geldi (08:30)</button>
-                  <button type="button" class="btn-att-absent" onclick="window.markAttendance('${s.id}','absent')">✖ Gelmedi</button>
+                <div class="att-actions-wrap">
+                  <span class="att-selection-hint ${isSelectedStaff ? "is-selected" : ""}">${isSelectedStaff ? `Seçili personel · ${selectedDateLabel}` : "Yoklama için bu personelin gün kutusunu seçin"}</span>
+                  <div class="att-btns">
+                    <button type="button" class="btn-att-now" ${actionDisabled} onclick="window.markAttendance('${s.id}','now')" title="Seçilen güne mevcut saati kaydet">🕒 İşe Geldi</button>
+                    <button type="button" class="btn-att-ontime" ${actionDisabled} onclick="window.markAttendance('${s.id}','ontime')" title="Seçilen güne 08:30 kaydet">⏱ Zamanında Geldi (08:30)</button>
+                    <button type="button" class="btn-att-absent" ${actionDisabled} onclick="window.markAttendance('${s.id}','absent')" title="Seçilen gün için gelmedi kaydı oluştur">✖ Gelmedi</button>
+                  </div>
                 </div>
                 <button type="button" class="btn-staff-edit" title="Personeli Düzenle" aria-label="Personeli Düzenle" onclick="window.openStaffEditModal('${s.id}')">✏️</button>
               </div>
@@ -1246,16 +1363,18 @@ tbody tr:hover{background:#1a2b45 !important;box-shadow:inset 3px 0 0 var(--orsa
       renderSelectedDayDetail();
     }
 
-    window.selectStaffDate = function (iso) {
+    window.selectStaffDate = function (iso, staffId = null) {
       if (!iso) return;
       selectedCalendarDate = iso;
       calendarYM = iso.slice(0, 7);
+      selectedAttendanceStaffId = staffId || null;
       if ($("attTargetDate")) $("attTargetDate").value = iso;
       if ($("calMonthSelect")) $("calMonthSelect").value = calendarYM;
       renderStaffAndCalendar();
     };
 
     window.changeCalendarMonth = function (ym) {
+      selectedAttendanceStaffId = null;
       calendarYM = ym;
       selectedCalendarDate = `${ym}-01`;
       if ($("attTargetDate")) $("attTargetDate").value = selectedCalendarDate;
@@ -1263,6 +1382,7 @@ tbody tr:hover{background:#1a2b45 !important;box-shadow:inset 3px 0 0 var(--orsa
     };
 
     window.selectCalendarDay = function (iso) {
+      selectedAttendanceStaffId = null;
       selectedCalendarDate = iso;
       calendarYM = iso.slice(0, 7);
       if ($("attTargetDate")) $("attTargetDate").value = iso;
@@ -1589,6 +1709,7 @@ tbody tr:hover{background:#1a2b45 !important;box-shadow:inset 3px 0 0 var(--orsa
       $("sortFilter")?.addEventListener("change", renderAll);
       $("f_plaka")?.addEventListener("input", window.checkDuplicatePlateUI);
       $("attTargetDate")?.addEventListener("change", e => {
+        selectedAttendanceStaffId = null;
         selectedCalendarDate = e.target.value || todayIso();
         calendarYM = selectedCalendarDate.slice(0, 7);
         renderStaffAndCalendar();
@@ -1771,6 +1892,10 @@ tbody tr:hover{background:#1a2b45 !important;box-shadow:inset 3px 0 0 var(--orsa
 
     window.markAttendance = function (staffId, mode) {
       if (!isAdmin) { alert("Yoklama işlemek için yönetici girişi yapın."); return; }
+      if (selectedAttendanceStaffId !== staffId) {
+        alert("Önce işlem yapmak istediğiniz personelin ilgili gün kutusuna tıklayın.");
+        return;
+      }
       const targetDate = $("attTargetDate")?.value || todayIso();
       const attendanceDate = parseIso(targetDate);
       if (attendanceDate && attendanceDate.getDay() === 0) {
