@@ -611,6 +611,39 @@
       .workspace-bar{padding:9px}.tab-btn{font-size:.72rem;padding:8px 10px}
     }
 
+  
+    /* Dashboard kartlari: hover sirasinda arka plan renklerini zorla koru */
+    .dashboard-tiles > .module-card.tile-current,
+    .dashboard-tiles > .module-card.tile-current:hover {
+      background: linear-gradient(130deg,#08c9c5 0%,#008d9b 100%) !important;
+    }
+    .dashboard-tiles > .module-card.tile-staff,
+    .dashboard-tiles > .module-card.tile-staff:hover {
+      background: linear-gradient(130deg,#9145f5 0%,#4d12b8 100%) !important;
+    }
+    .dashboard-tiles > .module-card.tile-archive,
+    .dashboard-tiles > .module-card.tile-archive:hover {
+      background: linear-gradient(130deg,#ff4ca7 0%,#d90d68 100%) !important;
+    }
+    .dashboard-tiles > .module-card:hover {
+      transform: scale(1.015);
+      filter: none !important;
+      box-shadow: 0 16px 28px rgba(21,42,85,.22);
+    }
+    .dashboard-tiles > .module-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: rgba(255,255,255,.10);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .18s ease;
+      z-index: 0;
+    }
+    .dashboard-tiles > .module-card:hover::before { opacity: 1; }
+    .dashboard-tiles > .module-card > * { position: relative; z-index: 1; }
+
   </style>
 
   <!-- 1. ANINDA ÇALIŞAN ARAYÜZ & SEKME / MODAL KONTROLÜ -->
