@@ -109,7 +109,7 @@
       display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;
       transition:all .16s ease;
     }
-    .repair-summary-box:hover{background:#f8fbff;box-shadow:var(--sh2)}
+    .repair-summary-box:hover{box-shadow:var(--sh2)}
     .repair-summary-title{font-size:.9rem;font-weight:800;color:#0f172a}
     .repair-summary-sub{font-size:.75rem;color:var(--muted);font-weight:600;margin-top:2px}
     .repair-summary-badge{
@@ -123,7 +123,7 @@
       display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;
       transition:all .16s ease;
     }
-    .module-card:hover{transform:translateX(2px);box-shadow:var(--sh2);background:#f8fbff}
+    .module-card:hover{transform:translateX(2px);box-shadow:var(--sh2)}
     .module-left{display:flex;align-items:center;gap:12px}
     .module-icon{
       width:34px;height:34px;border-radius:9px;background:#eff6ff;color:var(--m-accent,#2563eb);
@@ -546,7 +546,7 @@
       box-shadow:0 16px 30px rgba(16,75,190,.23);cursor:pointer;
     }
     .repair-summary-box:after{content:"";position:absolute;right:18%;top:-80px;width:260px;height:360px;transform:skewX(-38deg);background:rgba(5,28,93,.13)}
-    .repair-summary-box:hover{background:linear-gradient(112deg,#2878ff,#0646c8 65%,#123c9c);box-shadow:0 20px 36px rgba(16,75,190,.3)}
+    .repair-summary-box:hover{transform:scale(1.015);filter:brightness(.93);box-shadow:0 20px 36px rgba(16,75,190,.3)}
     .repair-summary-heading{display:flex;align-items:center;gap:20px;position:relative;z-index:1}
     .summary-icon{font-size:2.15rem;color:#fff}
     .repair-summary-title{font-size:clamp(1.35rem,2.2vw,2.15rem);font-weight:950;color:#fff;letter-spacing:.3px}
@@ -564,10 +564,10 @@
     .module-card{
       position:relative;overflow:hidden;min-height:255px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;
       padding:24px 24px 20px;border:0;border-radius:19px;color:#fff;box-shadow:0 13px 24px rgba(21,42,85,.18);
-      transition:transform .18s ease,box-shadow .18s ease;cursor:pointer
+      transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;cursor:pointer
     }
     .module-card:after{content:"";position:absolute;right:-28px;top:22px;width:150px;height:190px;border:22px solid rgba(255,255,255,.07);transform:rotate(35deg);pointer-events:none}
-    .module-card:hover{transform:translateY(-3px);box-shadow:0 16px 28px rgba(21,42,85,.22);filter:brightness(.94)}
+    .module-card:hover{transform:scale(1.015);box-shadow:0 16px 28px rgba(21,42,85,.22);filter:brightness(.93)}
     .tile-current{background:linear-gradient(130deg,#08c9c5 0%,#008d9b 100%)}
     .tile-staff{background:linear-gradient(130deg,#9145f5 0%,#4d12b8 100%)}
     .tile-archive{background:linear-gradient(130deg,#ff4ca7 0%,#d90d68 100%)}
@@ -661,11 +661,16 @@
     function ymFromDelivery(t) { const p = (t || "").split("."); return p.length === 3 && p[2].length === 4 ? `${p[2]}-${p[1].padStart(2, "0")}` : curYM(); }
     function ymLabel(ym) { if (!ym || !ym.includes("-")) return "Diğer Dönem"; const [y, m] = ym.split("-"); return `${MONTHS_TR[+m - 1] || m} ${y}`; }
 
-    function getSevenDaysEnding(baseIso) {
+    function getSixWorkdaysEnding(baseIso) {
       const base = parseIso(baseIso) || new Date();
+      const weekAnchor = new Date(base.getFullYear(), base.getMonth(), base.getDate());
+      // Pazar tatil: pazar seçilirse bir önceki cumartesinin haftası gösterilir.
+      if (weekAnchor.getDay() === 0) weekAnchor.setDate(weekAnchor.getDate() - 1);
+      const monday = new Date(weekAnchor);
+      monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
       const days = [];
-      for (let offset = -6; offset <= 0; offset++) {
-        const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + offset);
+      for (let offset = 0; offset < 6; offset++) {
+        const d = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + offset);
         days.push(`${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`);
       }
       return days;
@@ -751,7 +756,7 @@
     /* Modern Personel Listesi & Kompakt Takvim Görünümü */
     function renderStaffAndCalendar() {
       const targetDate = $("attTargetDate")?.value || todayIso();
-      const sevenDays = getSevenDaysEnding(targetDate);
+      const sixWorkdays = getSixWorkdaysEnding(targetDate);
       const listEl = $("staffListContainer");
       if (!listEl) return;
 
@@ -762,8 +767,8 @@
           const upperName = esc((s.adSoyad || "").toUpperCase());
           const upperRole = esc((s.gorev || "").toUpperCase());
 
-          const weekdayLetters = ["P", "S", "Ç", "P", "C", "C", "P"];
-          const sevenDaysHtml = sevenDays.map(dIso => {
+          const weekdayLetters = ["P", "S", "Ç", "P", "C", "C"];
+          const sixDaysHtml = sixWorkdays.map(dIso => {
             const rec = (attendanceMap[dIso] || {})[s.id];
             const isTarget = dIso === targetDate ? "is-target" : "";
             const dayLetter = weekdayLetters[(parseIso(dIso).getDay() + 6) % 7];
@@ -793,7 +798,7 @@
                   <div class="staff-full-title">${upperName} <span class="staff-role-inline">-${upperRole}-</span></div>
                 </div>
                 <div class="week-strip">
-                  ${sevenDaysHtml}
+                  ${sixDaysHtml}
                 </div>
               </div>
               <div class="staff-admin-bar admin-only">
@@ -1604,10 +1609,6 @@
             <select id="calMonthSelect" onchange="window.changeCalendarMonth(this.value)"></select>
           </div>
           <div class="cal-grid" id="calendarGrid"></div>
-          <div class="day-detail-box">
-            <div class="day-detail-title" id="selectedDayTitle">Gün Detayı</div>
-            <div id="selectedDayDetail"></div>
-          </div>
         </div>
       </div>
     </section>
