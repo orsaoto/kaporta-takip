@@ -910,6 +910,88 @@
       .brand-subtitle{font-size:.62rem!important}
     }
 
+    /* =========================================================
+       GÜNCELLEME — ana ekran düzeni, kart sırası, personel teması
+       ========================================================= */
+    #dashboardTabSection .dashboard-stack{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+    #dashboardTabSection .repair-summary-box,#dashboardTabSection .repair-summary-box:hover{height:auto!important;min-height:0!important;padding:18px 26px!important;gap:18px!important}
+    #dashboardTabSection .repair-summary-symbol{width:72px!important;height:72px!important;min-width:72px!important;flex:0 0 72px!important}
+    #dashboardTabSection .repair-summary-symbol svg{width:44px!important;height:44px!important}
+    #dashboardTabSection .repair-summary-title{white-space:nowrap!important;font-size:clamp(1.05rem,1.6vw,1.45rem)!important}
+    #dashboardTabSection .repair-summary-sub{font-size:.9rem!important}
+    #dashboardTabSection .summary-total-number{font-size:2.8rem!important}
+    #dashboardTabSection .repair-summary-action{padding:10px 20px!important;font-size:.8rem!important;margin-left:12px!important}
+    #dashboardTabSection .dashboard-tiles>.module-card{min-height:290px!important;height:290px!important}
+
+    #currentTabSection .card-late{--card-accent:#ff4d5e}
+    #currentTabSection .card-pending{--card-accent:#ffd21c}
+    #currentTabSection .card-repair{--card-accent:#1688ef}
+
+    /* Personel işe giriş sayfası — koyu lacivert / sarı tema */
+    #staffTabSection{color:#f4f7fc!important;max-width:1720px;margin:28px auto 34px}
+    #staffTabSection .panel-box{
+      background:linear-gradient(145deg,#102744 0%,#091a31 62%,#071426 100%)!important;
+      border:1px solid #294565!important;border-top:3px solid var(--orsa-yellow,#ffd21c)!important;
+      border-radius:20px!important;box-shadow:0 12px 26px rgba(7,25,51,.19)!important;color:#fff!important;
+    }
+    #staffTabSection .panel-box h3{color:#fff!important;font-weight:950!important}
+    #staffTabSection .date-picker-badge{background:rgba(255,255,255,.07)!important;border:1px solid rgba(170,198,231,.22)!important;color:#dce6f3!important;border-radius:999px!important;padding:6px 14px!important}
+    #staffTabSection .date-picker-badge input{color:#fff!important;color-scheme:dark}
+    #staffTabSection .staff-add-open-btn{background:var(--orsa-yellow,#ffd21c)!important;color:#111827!important;border:0!important;border-radius:999px!important;font-weight:950!important}
+    #staffTabSection .staff-card{
+      background:linear-gradient(145deg,#0f2440 0%,#0a1b32 100%)!important;
+      border:1px solid #294565!important;border-left:5px solid var(--orsa-yellow,#ffd21c)!important;
+      border-radius:16px!important;box-shadow:0 8px 18px rgba(3,10,22,.28)!important;
+    }
+    #staffTabSection .staff-card:hover{border-color:#4d6f98!important;box-shadow:0 12px 24px rgba(3,10,22,.4)!important}
+    #staffTabSection .staff-card.attendance-person-selected{border-color:var(--orsa-yellow,#ffd21c)!important;box-shadow:0 0 0 2px rgba(255,210,28,.25)!important}
+    #staffTabSection .staff-avatar{background:rgba(255,255,255,.045)!important;border:2px solid var(--orsa-yellow,#ffd21c)!important;color:#fff!important;box-shadow:0 0 14px rgba(255,210,28,.22)!important}
+    #staffTabSection .staff-full-title{color:#fff!important}
+    #staffTabSection .staff-role-inline{color:var(--orsa-yellow,#ffd21c)!important}
+    #staffTabSection .week-day-box{background:rgba(255,255,255,.045)!important;border:1px solid rgba(170,198,231,.2)!important}
+    #staffTabSection .week-day-box.is-target{border-color:var(--orsa-yellow,#ffd21c)!important;background:rgba(255,210,28,.1)!important;box-shadow:0 0 0 2px rgba(255,210,28,.2)!important}
+    #staffTabSection .week-day-dow{background:#1a3a66!important;color:#fff!important}
+    #staffTabSection .week-day-box.is-target .week-day-dow{background:var(--orsa-yellow,#ffd21c)!important;color:#111827!important}
+    #staffTabSection .week-day-date{color:#cfdbec!important}
+    #staffTabSection .mark-ok{color:#16c98b!important}
+    #staffTabSection .mark-no{color:#ff4d5e!important}
+    #staffTabSection .week-day-empty,#staffTabSection .mark-empty{color:#7f93ae!important}
+    #staffTabSection .week-day-time-pill{background:rgba(22,201,139,.16)!important;color:#7df0c3!important;border:1px solid rgba(22,201,139,.5)!important}
+    #staffTabSection .staff-admin-bar{border-top:1px dashed rgba(170,198,231,.25)!important}
+    #staffTabSection .att-selection-hint{color:#cfdbec!important}
+    #staffTabSection .att-selection-hint.is-selected{color:var(--orsa-yellow,#ffd21c)!important}
+    #staffTabSection .btn-att-now{background:#1688ef!important;border-radius:999px!important}
+    #staffTabSection .btn-att-ontime{background:#16c98b!important;color:#05231a!important;border-radius:999px!important}
+    #staffTabSection .btn-att-absent{background:#e93645!important;border-radius:999px!important}
+    #staffTabSection .btn-att-now:disabled,#staffTabSection .btn-att-ontime:disabled,#staffTabSection .btn-att-absent:disabled{opacity:.4}
+    #staffTabSection .btn-staff-edit{background:#203650!important;color:#f2f7ff!important;border:1px solid #365371!important}
+    #staffTabSection .btn-staff-edit:hover{background:var(--orsa-yellow,#ffd21c)!important;color:#111827!important}
+    #staffTabSection .cal-header select{background:#0b1d35!important;color:#fff!important;border:1px solid #365171!important;border-radius:999px!important;padding:6px 12px!important}
+    #staffTabSection .cal-dow{color:#aebfd6!important}
+    #staffTabSection .cal-day{background:rgba(255,255,255,.045)!important;border:1px solid rgba(170,198,231,.18)!important}
+    #staffTabSection .cal-day:hover{border-color:var(--orsa-yellow,#ffd21c)!important;background:rgba(255,210,28,.1)!important}
+    #staffTabSection .cal-day.empty{background:transparent!important;border-color:transparent!important}
+    #staffTabSection .cal-day.selected{background:var(--orsa-yellow,#ffd21c)!important;border-color:var(--orsa-yellow,#ffd21c)!important;box-shadow:0 0 14px rgba(255,210,28,.4)!important}
+    #staffTabSection .cal-day-num{color:#f4f7fc!important}
+    #staffTabSection .cal-day.selected .cal-day-num{color:#111827!important}
+    #staffTabSection .day-detail-box{border-top:1px solid rgba(170,198,231,.22)!important}
+    #staffTabSection .day-detail-title{color:var(--orsa-yellow,#ffd21c)!important}
+    #staffTabSection .detail-item{background:rgba(255,255,255,.05)!important;border:1px solid rgba(170,198,231,.16)!important;color:#e7effa!important}
+    #staffTabSection .detail-item strong{color:#fff!important}
+    #staffTabSection .detail-item span[style]{color:var(--orsa-yellow,#ffd21c)!important}
+    #staffTabSection .badge-time{background:rgba(22,201,139,.16)!important;color:#7df0c3!important}
+    #staffTabSection .badge-absent{background:rgba(255,77,94,.18)!important;color:#ffb3bb!important}
+    #staffTabSection .badge-none{background:rgba(255,255,255,.08)!important;color:#b9c8dc!important}
+    #staffTabSection .empty-state{background:#102541!important;border:1px solid #294565!important;color:#e0eafa!important}
+
+    @media(max-width:1250px){
+      #dashboardTabSection .dashboard-stack{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+    }
+    @media(max-width:760px){
+      #dashboardTabSection .dashboard-stack{grid-template-columns:1fr!important}
+      #dashboardTabSection .repair-summary-title{white-space:normal!important}
+    }
+
   </style>
 
   <!-- 1. ANINDA ÇALIŞAN ARAYÜZ & SEKME / MODAL KONTROLÜ -->
@@ -1887,13 +1969,6 @@
             <div class="tile-bottom"><span class="tile-visual week-visual"><span class="week-days">Pzt&nbsp; Sal&nbsp; Çar&nbsp; Per&nbsp; Cum&nbsp; Cmt</span><span class="week-bars"><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span class="module-arrow">AÇ&nbsp; →</span></div>
           </div>
 
-          <div class="module-card tile-delivered" onclick="window.applyDashboardFilter('DELIVERED_CURRENT_MONTH')">
-            <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 39V27h7v12M19 39V19h7v20M31 39V9h7v30"/><path d="M5 42h38"/></svg></div>
-            <div class="module-name">TESLİM EDİLEN</div>
-            <div class="module-desc">Bu ay teslim edilen ve kaydı tamamlanan araçlar</div>
-            <div class="tile-bottom"><span class="tile-visual delivered-visual"><strong id="dashboardDeliveredCount">0</strong><small>BU AY</small></span><span class="module-arrow">AÇ&nbsp; →</span></div>
-          </div>
-
           <div class="module-card tile-archive" onclick="window.switchTab('archive')">
             <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="7" y="10" width="34" height="31" rx="4"/><path d="M15 6v9M33 6v9M7 19h34M15 26h3m7 0h3m-13 7h3m7 0h3"/></svg></div>
             <div class="module-name">GEÇMİŞ AYLAR ARŞİVİ</div>
@@ -1906,10 +1981,6 @@
           <div class="module-left"><div class="module-icon">♙</div><div><div class="module-name">YÖNETİCİ GİRİŞİ</div><div class="module-desc">Araç ve personel kayıtlarını yönetmek için giriş yapın.</div></div></div>
           <span class="module-arrow">GİRİŞ YAP →</span>
         </div>
-        <div class="module-card admin-status-card admin-only" onclick="window.doLogout()">
-          <div class="module-left"><div class="module-icon">✓</div><div><div class="module-name">YÖNETİCİ OTURUMU AKTİF</div><div class="module-desc">Düzenleme ve yoklama yetkileri açık.</div></div></div>
-          <span class="module-arrow">ÇIKIŞ YAP →</span>
-        </div>
       </div>
     </section>
 
@@ -1919,17 +1990,17 @@
           <span class="status-overview-icon">🚘</span><span class="status-overview-count" id="currentTotalCount">0</span><span class="status-overview-title">TOPLAM ARAÇ SAYISI</span>
           <span class="status-overview-foot"><span class="mini-car">🚙</span><small>AKTİF VE TESLİM EDİLEN KAYITLAR</small></span>
         </button>
-        <button type="button" class="status-overview-card card-complete" onclick="window.applyDashboardFilter('SON KONTROLDE')">
-          <span class="status-overview-icon">✓</span><span class="status-overview-count" id="countComplete">0</span><span class="status-overview-title">SON KONTROLDE</span>
-          <span class="status-overview-foot"><span class="mini-doc">✓</span><small>ONARIMI TAMAMLANAN</small></span>
-        </button>
-        <button type="button" class="status-overview-card card-repair" onclick="window.applyDashboardFilter('GRP_ONARIM')">
-          <span class="status-overview-icon">🔧</span><span class="status-overview-count" id="countRepair">0</span><span class="status-overview-title">ONARIM SÜRECİNDE</span>
-          <span class="status-overview-foot"><span class="mini-car">🚘</span><small>RANDEVU VE ONARIM</small></span>
-        </button>
         <button type="button" class="status-overview-card card-pending" onclick="window.applyDashboardFilter('GRP_ONAY')">
           <span class="status-overview-icon">◷</span><span class="status-overview-count" id="countApproval">0</span><span class="status-overview-title">ONAY BEKLEYEN</span>
           <span class="status-overview-foot"><span class="mini-clock">◷</span><small>MODÜL VE EKSPER ONAYI</small></span>
+        </button>
+        <button type="button" class="status-overview-card card-repair" onclick="window.applyDashboardFilter('GRP_ONARIM')">
+          <span class="status-overview-icon">🔧</span><span class="status-overview-count" id="countRepair">0</span><span class="status-overview-title">ONARIM SÜRECİNDE</span>
+          <span class="status-overview-foot"><span class="mini-car">🚘</span><small>RANDEVU, ONARIM VE SON KONTROL</small></span>
+        </button>
+        <button type="button" class="status-overview-card card-late" onclick="window.applyDashboardFilter('LATE')">
+          <span class="status-overview-icon">⚠</span><span class="status-overview-count" id="countLate">0</span><span class="status-overview-title">TESLİMİ GECİKEN</span>
+          <span class="status-overview-foot"><span class="mini-clock">⏰</span><small>TAHMİNİ TESLİM TARİHİ GEÇEN</small></span>
         </button>
         <button type="button" class="status-overview-card card-delivered" onclick="window.applyDashboardFilter('DELIVERED_CURRENT_MONTH')">
           <span class="status-overview-icon">🏁</span><span class="status-overview-count" id="countDelivered">0</span><span class="status-overview-title">BU AY TESLİM EDİLEN</span>
