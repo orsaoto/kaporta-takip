@@ -1251,6 +1251,22 @@
     #dashboardTabSection .arrival-item small{font-size:.74rem!important}
     @media(max-width:900px){#dashboardTabSection .arrivals-list{grid-template-columns:1fr!important}#dashboardTabSection .arrival-col:first-child{border-right:0}}
 
+    /* 22-23: geniş sol menü, sabit sol kutu, dar giriş saatleri kutusu */
+    body{padding-left:300px!important}
+    .sidebar{width:300px!important}
+    .side-logo svg{width:88px!important;height:106px!important}
+    .side-name{font-size:1.85rem!important;margin-top:14px!important;letter-spacing:.6px!important}
+    .side-name2{font-size:1.08rem!important;margin-top:4px!important;font-weight:900!important;white-space:nowrap}
+    .side-sub{font-size:.78rem!important;margin-top:12px!important;white-space:nowrap}
+    .side-nav button{white-space:nowrap!important}
+    @media(min-width:901px){
+      /* sol kutu: menü 256px iken sahip olduğu genişlikte kalır */
+      #dashboardTabSection .info-row{grid-template-columns:calc((100vw - 256px - 56px - 20px) * .9 / 2.9) minmax(0,740px)!important;justify-content:start}
+      #dashboardTabSection .arrivals-list{max-width:100%!important;margin:6px 0 0!important}
+      #dashboardTabSection .arrival-col{padding:0 18px!important}
+    }
+    @media(max-width:900px){body{padding-left:0!important}.sidebar{width:300px!important}}
+
   </style>
 
   <!-- 1. ANINDA ÇALIŞAN ARAYÜZ & SEKME / MODAL KONTROLÜ -->
