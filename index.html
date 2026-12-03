@@ -1196,6 +1196,54 @@
     #dashboardTabSection .dashboard-tiles>.module-card .module-arrow{font-size:.9rem!important;padding:12px 20px!important}
     #dashboardTabSection .week-days{font-size:.82rem!important}
 
+    /* ===== 16-20: büyütmeler, arşiv teması, ay klasörleri ===== */
+    body{padding-left:256px!important}
+    .sidebar{width:256px!important;background:#171b22!important;background-image:none!important}
+    .side-brand{padding-top:30px!important}
+    .side-logo svg{width:76px!important;height:92px!important}
+    .side-name{font-size:1.55rem!important;margin-top:12px!important}
+    .side-name2{font-size:.92rem!important;margin-top:4px!important}
+    .side-sub{font-size:.7rem!important;margin-top:10px!important}
+    .side-nav button{font-size:1.04rem!important;padding:16px 24px!important}
+    .side-nav button b{font-size:1.25rem!important;width:26px!important}
+    @media(max-width:900px){body{padding-left:0!important}}
+
+    #dashboardTabSection .info-repair .info-box-icon{width:84px!important;height:84px!important;min-width:84px!important}
+    #dashboardTabSection .info-repair .info-box-icon svg{width:50px!important;height:50px!important}
+    #dashboardTabSection .info-repair .info-box-title{font-size:1.4rem!important;line-height:1.25!important}
+    #dashboardTabSection .info-repair .info-box-number{font-size:5.4rem!important;line-height:1!important}
+    #dashboardTabSection .info-repair .info-box-sub{font-size:1.1rem!important;font-weight:900!important}
+
+    #dashboardTabSection .arrival-item small{font-size:.86rem!important;font-weight:800!important;color:#3d4654!important;margin-left:8px!important}
+
+    #archiveTabSection{color:#14181f!important}
+    #archiveTabSection .toolbar,#archiveTabSection .archive-toolbar,#archiveTabSection>div:first-child{background:#fff!important;border:1px solid #e1e5ea!important;box-shadow:none!important;border-radius:15px!important}
+    #archiveTabSection input[type=text],#archiveTabSection input[type=search]{background:#fff!important;color:#14181f!important;border:1px solid #d9dde4!important}
+    #archiveTabSection .btn-reset{background:#14181f!important;color:#fff!important;border:0!important}
+    #archiveTabSection .month-group{background:#fff!important;border:1px solid #e1e5ea!important;border-left:5px solid #ffd21c!important;border-radius:16px!important;box-shadow:0 2px 8px rgba(20,24,31,.05)!important;overflow:hidden}
+    #archiveTabSection .month-header{background:#fff!important;border-bottom:0!important;padding:20px 24px!important;cursor:pointer;user-select:none}
+    #archiveTabSection .month-header:hover{background:#fffbe6!important}
+    #archiveTabSection .month-group.open .month-header{border-bottom:1px solid #e1e5ea!important}
+    #archiveTabSection .month-title{display:flex;align-items:center;gap:14px;font-size:1.3rem!important;font-weight:900!important;color:#14181f!important}
+    #archiveTabSection .folder-ico{font-style:normal;font-size:1.6rem}
+    #archiveTabSection .month-right{display:flex;align-items:center;gap:16px}
+    #archiveTabSection .month-pill{background:#ffd21c!important;color:#14181f!important;font-size:.85rem!important;font-weight:900!important}
+    #archiveTabSection .month-chevron{font-size:1.4rem;color:#14181f;transition:transform .2s}
+    #archiveTabSection .month-group.open .month-chevron{transform:rotate(180deg)}
+    #archiveTabSection .month-group:not(.open) .table-wrapper{display:none!important}
+    #archiveTabSection .table-wrapper{background:#fff!important;border:0!important;box-shadow:none!important}
+    #archiveTabSection table,#archiveTabSection td,#archiveTabSection .notes-cell,#archiveTabSection .desc-text,#archiveTabSection td strong{color:#14181f!important}
+    #archiveTabSection thead{background:#f1f3f6!important;border-bottom:1px solid #e1e5ea!important}
+    #archiveTabSection th{color:#14181f!important;background:transparent!important}
+    #archiveTabSection td{border-bottom:1px solid #eceff3!important;background:transparent!important}
+    #archiveTabSection tbody tr,#archiveTabSection tbody tr:nth-child(even){background:#fff!important}
+    #archiveTabSection tbody tr:hover{background:#fffbe6!important}
+    #archiveTabSection .plate{background:#fff!important;border:1px solid #c9ced6!important}
+    #archiveTabSection .plate-text{color:#14181f!important}
+    #archiveTabSection .days{background:#eef0f3!important;color:#14181f!important}
+    #archiveTabSection .btn-icon-edit{background:#f1f3f6!important;color:#14181f!important;border:1px solid #d9dde4!important}
+    #archiveTabSection .empty-state{background:#fff!important;border:1px solid #e1e5ea!important;color:#555e6b!important}
+
   </style>
 
   <!-- 1. ANINDA ÇALIŞAN ARAYÜZ & SEKME / MODAL KONTROLÜ -->
@@ -1753,6 +1801,11 @@
         </tr>`).join("") : `<tr><td colspan="11"><div class="empty-state">Kayıt bulunamadı.</div></td></tr>`;
     }
 
+    window.archiveOpenSet = window.archiveOpenSet || new Set();
+    window.toggleArchiveMonth = function (ym) {
+      if (window.archiveOpenSet.has(ym)) window.archiveOpenSet.delete(ym); else window.archiveOpenSet.add(ym);
+      renderArchive();
+    };
     function renderArchive() {
       const box = $("archiveGroupsContainer");
       if (!box) return;
@@ -1769,8 +1822,8 @@
       const g = {};
       filtered.forEach(v => { const ym = v.archiveMonth || ymFromDelivery(v.teslimTarih); (g[ym] = g[ym] || []).push(v); });
       box.innerHTML = Object.keys(g).sort((a, b) => b.localeCompare(a)).map(ym => `
-        <div class="month-group">
-          <div class="month-header"><span class="month-title">🗓️ ${esc(ymLabel(ym))}</span><span class="month-pill">${g[ym].length} Teslim Edilen Araç</span></div>
+        <div class="month-group ${(window.archiveOpenSet.has(ym) || q) ? "open" : ""}">
+          <div class="month-header" role="button" tabindex="0" onclick="window.toggleArchiveMonth('${ym}')" onkeydown="if(event.key==='Enter'){window.toggleArchiveMonth('${ym}')}"><span class="month-title"><i class="folder-ico">📁</i>${esc(ymLabel(ym))}</span><span class="month-right"><span class="month-pill">${g[ym].length} Teslim Edilen Araç</span><span class="month-chevron">▾</span></span></div>
           <div class="table-wrapper"><table>
             <thead><tr><th>Sıra</th><th>Araç Plakası</th><th>Müşteri</th><th>Kasko / Sigorta / Tür</th><th>Dosya Açılış</th><th>Serviste</th><th>Teslim Tarihi</th><th>Açıklama</th><th class="admin-only">İşlem</th></tr></thead>
             <tbody>${g[ym].map((v, i) => `
