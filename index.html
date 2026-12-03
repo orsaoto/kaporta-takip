@@ -1029,6 +1029,149 @@
     #dashboardTabSection .arrival-time.none{background:rgba(255,255,255,.07);color:#b9c8dc;border-color:rgba(170,198,231,.25)}
     @media(max-width:900px){#dashboardTabSection .info-row{grid-template-columns:1fr}}
 
+    /* =========================================================
+       AÇIK TEMA — referans görsel (sol menü + beyaz kartlar)
+       ========================================================= */
+    html,body{background:#f4f5f7!important}
+    body{color:#14181f!important;padding:0 0 34px 240px!important;background:#f4f5f7!important}
+    .container{max-width:none!important;padding:0 28px!important}
+    .sidebar{position:fixed;inset:0 auto 0 0;width:240px;z-index:60;background:#171b22;color:#e8ecf2;display:flex;flex-direction:column;overflow-y:auto}
+    .side-brand{padding:26px 16px 20px;text-align:center;border-bottom:1px solid rgba(255,255,255,.1);margin:0 16px 14px;padding-left:0;padding-right:0;cursor:pointer}
+    .side-logo svg{width:48px;height:58px;color:#fff}
+    .side-name{margin-top:10px;font-weight:900;font-size:1.05rem;letter-spacing:.5px;color:#fff}
+    .side-name2{font-weight:800;font-size:.72rem;color:#fff;margin-top:2px}
+    .side-sub{margin-top:8px;font-size:.58rem;color:#aab3c0;display:flex;justify-content:center;align-items:center;gap:6px}
+    .side-sub i{width:6px;height:6px;border-radius:50%;background:#ffd21c}
+    .side-nav{display:flex;flex-direction:column}
+    .side-nav button{display:flex;align-items:center;gap:14px;padding:14px 22px;background:none;border:0;border-left:4px solid transparent;color:#c3cad5;font-size:.92rem;font-weight:600;text-align:left;cursor:pointer}
+    .side-nav button b{width:22px;text-align:center;font-weight:400;font-size:1.05rem}
+    .side-nav button:hover{background:rgba(255,255,255,.06);color:#fff}
+    .side-nav button.active{background:rgba(255,255,255,.1);border-left-color:#ffd21c;color:#fff}
+    .nav-toggle{display:none}
+
+    .topbar{min-height:0!important;margin:0 -28px 26px!important;padding:20px 32px!important;background:#fff!important;border:0!important;border-top:4px solid #ffd21c!important;border-bottom:1px solid #e6e9ee!important;border-radius:0!important;box-shadow:none!important}
+    .topbar:before,.topbar:after{display:none!important}
+    .brand-logo{display:none!important}
+    .brand-area h1{color:#14181f!important;font-size:1.4rem!important}
+    .brand-subtitle{color:#5b6472!important;font-size:.72rem!important;font-weight:700!important}
+    .clock-display{background:#fff!important;border:1px solid #d9dde4!important;color:#14181f!important}
+    .clock-icon{color:#14181f!important}
+    .clock-divider{background:#d9dde4!important}
+    .btn-admin{background:#fff!important;color:#14181f!important;border:1px solid #d9dde4!important;box-shadow:none!important;text-transform:uppercase!important}
+    .btn-admin:hover{background:#f4f5f7!important}
+    .btn-plus-tile{background:#ffd21c!important;color:#14181f!important;box-shadow:none!important}
+    .notification-bell{color:#14181f!important}
+
+    #dashboardTabSection .dashboard-stack{max-width:none!important;margin:0 0 28px!important}
+    #dashboardTabSection .info-row{grid-template-columns:minmax(250px,.9fr) minmax(0,2fr)}
+    #dashboardTabSection .info-box,#dashboardTabSection .dashboard-tiles>.module-card,#dashboardTabSection .dashboard-tiles>.module-card:hover{
+      background:#fff!important;color:#14181f!important;border:1px solid #e1e5ea!important;border-radius:18px!important;box-shadow:0 2px 8px rgba(20,24,31,.05)!important}
+    #dashboardTabSection .dashboard-tiles>.module-card{cursor:pointer;transition:transform .15s,box-shadow .15s}
+    #dashboardTabSection .dashboard-tiles>.module-card:hover{transform:translateY(-3px)!important;box-shadow:0 10px 22px rgba(20,24,31,.1)!important}
+    #dashboardTabSection .dashboard-tiles>.module-card:after{display:none!important}
+    #dashboardTabSection .info-repair{flex-direction:column;justify-content:center;text-align:center;gap:6px;border-left:1px solid #e1e5ea!important}
+    #dashboardTabSection .info-repair .info-box-icon{width:46px;height:46px;min-width:46px;border-radius:50%;background:#ffd21c;border:0;box-shadow:none}
+    #dashboardTabSection .info-repair .info-box-icon svg{width:28px;height:28px;stroke:#14181f}
+    #dashboardTabSection .info-box-body{flex:0 1 auto;width:100%}
+    #dashboardTabSection .info-box-title{color:#14181f!important;font-size:1.05rem!important;font-weight:900!important;letter-spacing:0!important}
+    #dashboardTabSection .info-box-title span{color:#6b7380!important;font-weight:500!important}
+    #dashboardTabSection .info-arrivals .info-box-title{text-align:center;margin-bottom:10px}
+    #dashboardTabSection .info-box-number{color:#14181f!important;font-size:3rem!important}
+    #dashboardTabSection .info-box-sub{color:#b8860b!important}
+    #dashboardTabSection .arrivals-list{display:block!important;column-count:2;column-gap:36px;column-rule:1px solid #e1e5ea;max-height:none!important;overflow:visible!important}
+    #dashboardTabSection .arrival-item{break-inside:avoid;background:none!important;border:0!important;padding:5px 2px!important;color:#14181f!important;font-size:.88rem!important;margin-bottom:4px}
+    #dashboardTabSection .arrival-item small{color:#6b7380!important;margin-left:6px}
+    #dashboardTabSection .arrival-time{background:#dcfce7!important;color:#14532d!important;border:0!important;border-radius:6px!important}
+    #dashboardTabSection .arrival-time.absent{background:#fde2e4!important;color:#b4232f!important}
+    #dashboardTabSection .arrival-time.none{background:#eef0f3!important;color:#6b7380!important}
+    #dashboardTabSection .module-icon{background:#fff3b8!important;border:2px solid #ffd21c!important;box-shadow:none!important;border-radius:50%!important}
+    #dashboardTabSection .module-icon svg{stroke:#b8860b!important}
+    #dashboardTabSection .module-name{color:#14181f!important}
+    #dashboardTabSection .module-desc{color:#555e6b!important}
+    #dashboardTabSection .tile-visual{background:#f1f3f6!important;border:1px solid #dde1e7!important;color:#14181f!important}
+    #dashboardTabSection .tile-visual svg{stroke:#6b7380!important}
+    #dashboardTabSection .week-days,#dashboardTabSection .archive-visual b,#dashboardTabSection .archive-visual b strong{color:#14181f!important}
+    #dashboardTabSection .archive-visual b small{color:#6b7380!important}
+    #dashboardTabSection .week-bars i{background:#d5d9df!important}
+    #dashboardTabSection .week-bars i:nth-child(1),#dashboardTabSection .week-bars i:nth-child(2),#dashboardTabSection .week-bars i:nth-child(3){background:#ffd21c!important}
+    #dashboardTabSection .current-visual i{background:#2b3038!important}
+    #dashboardTabSection .module-arrow{background:#ffd21c!important;color:#14181f!important}
+    #dashboardTabSection .admin-status-card{background:#fff!important;color:#14181f!important;border:1px solid #e1e5ea!important;border-left:4px solid #ffd21c!important;box-shadow:none!important}
+    #dashboardTabSection .admin-status-card .module-name{color:#14181f!important}
+    #dashboardTabSection .admin-status-card .module-desc{color:#555e6b!important}
+
+    #currentTabSection,#staffTabSection,#archiveTabSection{max-width:none!important;margin:0 0 30px!important}
+    #currentTabSection .status-overview-card{background:#fff!important;color:#14181f!important;border:1px solid #e1e5ea!important;border-top:3px solid var(--card-accent,#ffd21c)!important;box-shadow:0 2px 8px rgba(20,24,31,.05)!important}
+    #currentTabSection .status-overview-card:before{display:none!important}
+    #currentTabSection .status-overview-icon{background:#fff8d6!important}
+    #currentTabSection .status-overview-count,#currentTabSection .status-overview-title{color:#14181f!important}
+    #currentTabSection .status-overview-foot,#currentTabSection .status-overview-foot small{color:#555e6b!important;border-top-color:#e6e9ee!important}
+    #currentTabSection .toolbar{background:#fff!important;border:1px solid #e1e5ea!important;box-shadow:none!important}
+    #currentTabSection .toolbar .btn-reset{background:#14181f!important;color:#fff!important;border:0!important}
+    #currentTabSection .table-wrapper{background:#fff!important;border:1px solid #e1e5ea!important;box-shadow:0 2px 8px rgba(20,24,31,.05)!important}
+    #currentTabSection table,#currentTabSection td,#currentTabSection .notes-cell,#currentTabSection .desc-text{color:#14181f!important}
+    #currentTabSection thead{background:#f1f3f6!important;border-bottom:1px solid #e1e5ea!important}
+    #currentTabSection th{color:#14181f!important}
+    #currentTabSection td{border-bottom:1px solid #eceff3!important}
+    #currentTabSection tbody tr,#currentTabSection tbody tr:nth-child(even){background:#fff!important}
+    #currentTabSection tbody tr:hover{background:#fffbe6!important;box-shadow:inset 3px 0 0 #ffd21c!important}
+    #currentTabSection .plate{border:1px solid #c9ced6!important;background:#fff!important}
+    #currentTabSection .days{background:#eef0f3!important;color:#14181f!important}
+    #currentTabSection .days.late{background:#fde2e4!important;color:#b4232f!important}
+    #currentTabSection .btn-icon-edit{background:#f1f3f6!important;color:#14181f!important;border:1px solid #d9dde4!important}
+    #currentTabSection .empty-state{background:#fff!important;border-color:#e1e5ea!important;color:#555e6b!important}
+
+    #staffTabSection{color:#14181f!important}
+    #staffTabSection .panel-box{background:#fff!important;border:1px solid #e1e5ea!important;border-top:3px solid #ffd21c!important;box-shadow:0 2px 8px rgba(20,24,31,.05)!important;color:#14181f!important}
+    #staffTabSection .panel-box h3{color:#14181f!important}
+    #staffTabSection .date-picker-badge{background:#f1f3f6!important;border:1px solid #d9dde4!important;color:#333b47!important}
+    #staffTabSection .date-picker-badge input{color:#14181f!important;color-scheme:light}
+    #staffTabSection .staff-card{background:#fff!important;border:1px solid #e1e5ea!important;border-left:5px solid #ffd21c!important;box-shadow:0 2px 8px rgba(20,24,31,.05)!important}
+    #staffTabSection .staff-card:hover{border-color:#ffd21c!important;box-shadow:0 6px 16px rgba(20,24,31,.09)!important}
+    #staffTabSection .staff-card.attendance-person-selected{box-shadow:0 0 0 2px rgba(255,210,28,.5)!important}
+    #staffTabSection .staff-avatar{background:#ffd21c!important;border:0!important;color:#14181f!important;box-shadow:none!important}
+    #staffTabSection .staff-full-title{color:#14181f!important}
+    #staffTabSection .staff-role-inline{color:#8a6a00!important}
+    #staffTabSection .week-day-box{background:#fff!important;border:1px solid #e1e5ea!important}
+    #staffTabSection .week-day-box.is-target{background:#fff8d6!important;border-color:#ffd21c!important;box-shadow:0 0 0 2px rgba(255,210,28,.35)!important}
+    #staffTabSection .week-day-dow{background:#171b22!important;color:#fff!important}
+    #staffTabSection .week-day-box.is-target .week-day-dow{background:#ffd21c!important;color:#14181f!important}
+    #staffTabSection .week-day-date{color:#555e6b!important}
+    #staffTabSection .mark-ok{color:#15803d!important}
+    #staffTabSection .mark-no{color:#d4202f!important}
+    #staffTabSection .week-day-time-pill{background:#dcfce7!important;color:#14532d!important;border:1px solid #86efac!important}
+    #staffTabSection .staff-admin-bar{border-top:1px dashed #d9dde4!important}
+    #staffTabSection .att-selection-hint{color:#555e6b!important}
+    #staffTabSection .att-selection-hint.is-selected{color:#8a6a00!important}
+    #staffTabSection .btn-att-ontime{color:#fff!important}
+    #staffTabSection .btn-staff-edit{background:#f1f3f6!important;color:#14181f!important;border:1px solid #d9dde4!important}
+    #staffTabSection .btn-staff-edit:hover{background:#ffd21c!important}
+    #staffTabSection .cal-header select{background:#fff!important;color:#14181f!important;border:1px solid #d9dde4!important}
+    #staffTabSection .cal-dow{color:#6b7380!important}
+    #staffTabSection .cal-day{background:#fff!important;border:1px solid #e1e5ea!important}
+    #staffTabSection .cal-day:hover{background:#fff8d6!important;border-color:#ffd21c!important}
+    #staffTabSection .cal-day.empty{background:transparent!important;border-color:transparent!important}
+    #staffTabSection .cal-day.selected{background:#ffd21c!important;border-color:#ffd21c!important;box-shadow:none!important}
+    #staffTabSection .cal-day-num{color:#14181f!important}
+    #staffTabSection .day-detail-box{border-top:1px solid #e1e5ea!important}
+    #staffTabSection .day-detail-title{color:#14181f!important}
+    #staffTabSection .detail-item{background:#f7f8fa!important;border:1px solid #e1e5ea!important;color:#14181f!important}
+    #staffTabSection .detail-item strong{color:#14181f!important}
+    #staffTabSection .detail-item span[style]{color:#8a6a00!important}
+    #staffTabSection .badge-time{background:#dcfce7!important;color:#14532d!important}
+    #staffTabSection .badge-absent{background:#fde2e4!important;color:#b4232f!important}
+    #staffTabSection .badge-none{background:#eef0f3!important;color:#6b7380!important}
+    #staffTabSection .empty-state{background:#f7f8fa!important;border:1px solid #e1e5ea!important;color:#555e6b!important}
+
+    @media(max-width:900px){
+      body{padding-left:0!important}
+      .sidebar{transform:translateX(-100%);transition:transform .2s}
+      .sidebar.open{transform:none;box-shadow:0 0 30px rgba(0,0,0,.4)}
+      .nav-toggle{display:block;position:fixed;top:12px;left:12px;z-index:70;width:42px;height:42px;border-radius:12px;border:1px solid #d9dde4;background:#fff;font-size:1.3rem;cursor:pointer}
+      .topbar{padding-left:64px!important}
+      #dashboardTabSection .arrivals-list{column-count:1}
+    }
+
   </style>
 
   <!-- 1. ANINDA ÇALIŞAN ARAYÜZ & SEKME / MODAL KONTROLÜ -->
@@ -1437,7 +1580,7 @@
       if (!box) return;
       const iso = todayIso();
       const dEl = document.getElementById("arrivalsDate");
-      if (dEl) dEl.textContent = "· " + fmt(iso);
+      if (dEl) dEl.textContent = "— " + fmt(iso) + " " + ["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"][parseIso(iso).getDay()];
       const recMap = (typeof attendanceMap !== "undefined" && attendanceMap[iso]) || {};
       const list = (typeof staffList !== "undefined" ? staffList : []).map(s => {
         const r = recMap[s.id];
@@ -1978,6 +2121,23 @@
   </script>
 </head>
 <body>
+  <button type="button" class="nav-toggle" aria-label="Menü" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+  <aside class="sidebar" id="sidebar">
+    <div class="side-brand" onclick="window.navGo('home')">
+      <div class="side-logo"><svg viewBox="0 0 90 113" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M 32 3 L 5 55 L 31 105 L 33 107 L 39 107 L 65 57 L 67 55 L 51 24 L 49 23 L 47 27 L 47 30 L 60 54 L 60 56 L 36 100 L 30 91 L 12 56 L 12 53 L 38 3 Z" fill="currentColor" fill-rule="evenodd"/><path d="M 48 3 L 21 55 L 38 87 L 41 81 L 27 55 L 48 14 L 52 10 L 76 54 L 49 107 L 55 107 L 75 68 L 77 66 L 82 56 L 82 53 L 80 51 L 79 47 L 77 45 L 55 3 Z" fill="currentColor" fill-rule="evenodd"/></svg></div>
+      <div class="side-name">ORSA OTO</div>
+      <div class="side-name2">RENAULT YETKİLİ SERVİS</div>
+      <div class="side-sub"><i></i>GÜVENİLİR SERVİS, UZMAN KADRO</div>
+    </div>
+    <nav class="side-nav">
+      <button type="button" data-nav="home" onclick="window.navGo('home')"><b>⌂</b>Anasayfa</button>
+      <button type="button" data-nav="workshop" onclick="window.navGo('workshop')"><b>🔧</b>Atölye Durumu</button>
+      <button type="button" data-nav="current" onclick="window.navGo('current')"><b>🚘</b>Kaporta Durum Listesi</button>
+      <button type="button" data-nav="staff" onclick="window.navGo('staff')"><b>👥</b>Personel &amp; Takvim</button>
+      <button type="button" data-nav="archive" onclick="window.navGo('archive')"><b>↺</b>Geçmiş Arşiv</button>
+      <button type="button" data-nav="settings" onclick="window.navGo('settings')"><b>⚙</b>Ayarlar</button>
+    </nav>
+  </aside>
   <div class="container">
     <header class="topbar">
       <div class="brand-area" role="button" tabindex="0" title="Ana Dashboard" onclick="window.switchTab('dashboard')" onkeydown="if(event.key==='Enter'){window.switchTab('dashboard')}">
@@ -2008,14 +2168,14 @@
           <div class="info-box info-repair" aria-label="Atölyede onarımı devam eden araç sayısı">
             <div class="info-box-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 27l3-10a5 5 0 0 1 5-4h16a5 5 0 0 1 5 4l3 10v10h-5v-5H13v5H8z"/><path d="M13 24h22M16 17h16"/><circle cx="15" cy="31" r="2"/><circle cx="33" cy="31" r="2"/></svg></div>
             <div class="info-box-body">
-              <div class="info-box-title">ATÖLYEDE ONARIMI DEVAM EDEN ARAÇ</div>
+              <div class="info-box-title">AKTİF ONARIMDA OLAN ARAÇLAR</div>
               <div class="info-box-number" id="countOnarimDevam">0</div>
               <div class="info-box-sub">Onarım devam ediyor</div>
             </div>
           </div>
           <div class="info-box info-arrivals" aria-label="Bugün personel giriş saatleri">
             <div class="info-box-body">
-              <div class="info-box-title">BUGÜN PERSONEL GİRİŞ SAATLERİ <span id="arrivalsDate"></span></div>
+              <div class="info-box-title">PERSONEL GÜNLÜK GİRİŞ SAATLERİ <span id="arrivalsDate"></span></div>
               <div class="arrivals-list" id="todayArrivalsList"></div>
             </div>
           </div>
@@ -2030,7 +2190,7 @@
 
           <div class="module-card tile-staff" onclick="window.switchTab('staff')">
             <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="19" cy="13" r="7"/><path d="M5 38c0-8 5-13 14-13 5 0 9 2 11 6"/><circle cx="35" cy="33" r="9"/><path d="M35 28v5l4 2"/></svg></div>
-            <div class="module-name">PERSONEL İŞE GİRİŞ LİSTESİ &amp; AYLIK TAKVİM</div>
+            <div class="module-name">PERSONEL DURUM LİSTESİ</div>
             <div class="module-desc">6 GÜNLÜK GİRİŞ DURUMU, SAAT KAYITLARI VE GÜN BAZLI TAKVİM</div>
             <div class="tile-bottom"><span class="tile-visual week-visual"><span class="week-days">Pzt&nbsp; Sal&nbsp; Çar&nbsp; Per&nbsp; Cum&nbsp; Cmt</span><span class="week-bars"><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span class="module-arrow">AÇ&nbsp; →</span></div>
           </div>
@@ -2337,5 +2497,29 @@
       </form>
     </div>
   </div>
+<script>
+  (function(){
+    function setNav(k){document.querySelectorAll('.side-nav button').forEach(function(b){b.classList.toggle('active',b.dataset.nav===k)});}
+    var orig=window.switchTab;
+    window.switchTab=function(tab){
+      orig(tab);
+      var k=({dashboard:'home',current:'current',staff:'staff',archive:'archive'})[tab]||'home';
+      var f=document.getElementById('statusFilter');
+      if(tab==='current'&&f&&f.value==='GRP_ATOLYE')k='workshop';
+      setNav(k);
+      var sb=document.getElementById('sidebar'); if(sb)sb.classList.remove('open');
+    };
+    window.navGo=function(k){
+      var f=document.getElementById('statusFilter');
+      if(k==='home')return window.switchTab('dashboard');
+      if(k==='workshop')return window.applyDashboardFilter('GRP_ATOLYE');
+      if(k==='current'){if(f)f.value='ALL';return window.switchTab('current');}
+      if(k==='staff')return window.switchTab('staff');
+      if(k==='archive')return window.switchTab('archive');
+      if(k==='settings'){alert('Ayarlar bölümü yakında eklenecek.');}
+    };
+    setNav('home');
+  })();
+</script>
 </body>
 </html>
