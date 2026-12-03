@@ -575,6 +575,341 @@
       #currentTabSection .toolbar{grid-template-columns:1fr}
       #currentTabSection .toolbar input{grid-column:auto}
     }
+
+    /* =========================================================
+       ORSA OTO — REFERANS TASARIM UYGULAMASI
+       Görsel katman: ana panel + kaporta güncel durum listesi
+       ========================================================= */
+    :root{
+      --orsa-yellow:#ffd21c;
+      --orsa-navy:#071326;
+      --orsa-panel:#0a1a31;
+      --orsa-panel-2:#102541;
+      --orsa-blue:#1688ef;
+      --orsa-green:#16c98b;
+    }
+    html,body{min-height:100%;background:#eaf1ff!important}
+    body{
+      padding:0 0 34px!important;
+      color:#f4f7fc!important;
+      background:linear-gradient(180deg,#f7faff 0%,#eaf1ff 100%)!important;
+    }
+    .container{width:100%!important;max-width:1800px!important;padding:0 22px!important}
+    .topbar{
+      min-height:126px!important;margin:0 -22px!important;padding:14px 42px!important;
+      display:flex!important;align-items:center!important;justify-content:space-between!important;
+      gap:22px!important;position:relative!important;overflow:hidden!important;
+      border:0!important;border-bottom:4px solid #18365d!important;border-radius:0 0 24px 24px!important;
+      background:linear-gradient(112deg,#031024 0%,#071a35 48%,#102846 100%)!important;
+      box-shadow:0 9px 24px rgba(7,19,38,.22)!important;
+    }
+    .topbar:before{
+      content:"";position:absolute;inset:0 auto 0 0;width:145px!important;
+      background:rgba(0,0,0,.2)!important;clip-path:polygon(0 0,100% 0,82% 100%,0 100%)!important;
+    }
+    .topbar:after{
+      content:"";position:absolute;left:42%;top:-12px;width:300px;height:150px!important;
+      background:linear-gradient(125deg,transparent 0 42%,rgba(80,112,157,.18) 43% 55%,transparent 56% 64%,#ffd21c 65% 72%,transparent 73%)!important;
+      pointer-events:none;
+    }
+    .brand-area,.header-actions{position:relative;z-index:2}
+    .brand-area{gap:24px!important;flex-wrap:nowrap!important;min-width:0}
+    .brand-logo{
+      width:96px!important;min-width:96px!important;height:82px!important;
+      padding-right:20px;border-right:2px solid rgba(224,235,250,.65);
+      color:#fff!important;filter:drop-shadow(0 2px 5px rgba(0,0,0,.25))!important;
+    }
+    .brand-logo svg{width:70px!important;height:76px!important}
+    .brand-copy{margin-left:0!important;min-width:0}
+    .brand-area h1{font-size:clamp(1.05rem,1.55vw,1.48rem)!important;font-weight:950!important;color:#fff!important;letter-spacing:.2px!important}
+    .brand-subtitle{margin-top:6px!important;color:#e0e9f6!important;font-size:.92rem!important;font-weight:600!important;letter-spacing:0!important}
+    .brand-dot{background:var(--orsa-yellow)!important;box-shadow:0 0 10px rgba(255,210,28,.55)!important}
+    .header-actions{gap:12px!important;align-items:center!important}
+    .clock-display{
+      display:flex!important;align-items:center!important;gap:16px!important;
+      padding:11px 17px!important;border-radius:999px!important;
+      background:rgba(255,255,255,.075)!important;border:1px solid rgba(255,255,255,.09)!important;
+      color:#f7faff!important;font-size:.92rem!important;font-weight:850!important;
+    }
+    .clock-icon{font-size:1.35rem!important;color:var(--orsa-yellow)!important}
+    .clock-divider{height:30px!important;background:#61728d!important}
+    .btn-admin{
+      padding:13px 18px!important;border-radius:999px!important;background:#102440!important;
+      color:#fff!important;border:1px solid #365171!important;box-shadow:0 5px 14px rgba(0,0,0,.2)!important;
+      font-weight:900!important;text-transform:uppercase!important;
+    }
+    .btn-admin:hover{background:#1a3558!important}
+    .notification-bell{color:var(--orsa-yellow)!important}
+    .notification-bell i{background:var(--orsa-yellow)!important;color:#111827!important}
+    .workspace-bar{
+      min-height:0!important;height:0!important;overflow:visible!important;
+      margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;
+    }
+    .workspace-bar .workspace-right{display:none!important}
+    .header-add-vehicle{padding:10px 15px!important;font-size:.78rem!important;white-space:nowrap!important}
+    .btn-plus-tile{
+      padding:10px 16px!important;border-radius:999px!important;
+      background:var(--orsa-yellow)!important;color:#111827!important;border:0!important;
+      box-shadow:0 5px 14px rgba(216,168,0,.2)!important;font-weight:950!important;
+    }
+
+    /* Ana ekran: geniş araç bandı + dört eşit modül kartı */
+    #dashboardTabSection .dashboard-stack{
+      width:100%!important;max-width:1720px!important;margin:30px auto 28px!important;
+      display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+      gap:20px!important;align-items:stretch!important;
+    }
+    #dashboardTabSection .dashboard-tiles{display:contents!important}
+    #dashboardTabSection .repair-summary-box,
+    #dashboardTabSection .repair-summary-box:hover{
+      grid-column:1/-1!important;width:100%!important;min-width:0!important;height:170px!important;min-height:170px!important;
+      margin:0!important;padding:26px 30px!important;display:flex!important;flex-direction:row!important;
+      align-items:center!important;justify-content:flex-start!important;gap:22px!important;
+      position:relative!important;overflow:hidden!important;text-align:left!important;
+      border:1px solid #203b60!important;border-left:5px solid var(--orsa-yellow)!important;
+      border-radius:22px!important;background:
+        linear-gradient(90deg,rgba(5,18,39,.98) 0%,rgba(6,23,48,.96) 58%,rgba(8,30,59,.94) 100%)!important;
+      box-shadow:0 13px 28px rgba(9,28,56,.2)!important;transform:none!important;filter:none!important;
+    }
+    #dashboardTabSection .repair-summary-box:after{
+      content:"";position:absolute;right:18%;top:-45px;width:360px;height:260px;
+      background:linear-gradient(130deg,transparent 30%,rgba(82,119,166,.12) 31% 55%,transparent 56%);
+      transform:skewX(-25deg);pointer-events:none;
+    }
+    #dashboardTabSection .repair-summary-box:hover{transform:translateY(-2px)!important;box-shadow:0 17px 34px rgba(9,28,56,.28)!important}
+    #dashboardTabSection .repair-summary-symbol{
+      width:104px!important;height:104px!important;min-width:104px!important;flex:0 0 104px!important;
+      margin:0!important;border-radius:22px!important;display:grid!important;place-items:center!important;
+      color:#fff!important;background:linear-gradient(145deg,#162e50,#0a1b33)!important;
+      border:2px solid var(--orsa-yellow)!important;box-shadow:0 0 0 5px rgba(255,210,28,.07),0 0 22px rgba(255,210,28,.22)!important;
+      font-size:2.3rem!important;z-index:2!important;
+    }
+    #dashboardTabSection .repair-summary-symbol svg{width:62px!important;height:62px!important;stroke:#fff!important;stroke-width:2.2!important;fill:none!important}
+    #dashboardTabSection .repair-summary-copy{z-index:2!important;gap:8px!important;min-width:0!important}
+    #dashboardTabSection .repair-summary-title{font-size:clamp(1.25rem,2vw,1.9rem)!important;line-height:1.2!important;font-weight:950!important;color:#fff!important}
+    #dashboardTabSection .repair-summary-sub{display:block!important;font-size:1rem!important;color:#d8e2f0!important;font-weight:550!important}
+    #dashboardTabSection .repair-summary-count-wrap{
+      position:relative!important;z-index:2!important;margin:0 0 0 auto!important;padding:0 12px 0 22px!important;
+      min-width:155px!important;display:grid!important;grid-template-columns:auto auto!important;
+      align-items:center!important;justify-content:center!important;column-gap:10px!important;row-gap:0!important;
+      border-left:2px solid rgba(204,220,242,.45)!important;
+    }
+    #dashboardTabSection .summary-total-number{grid-column:1/-1;color:#fff;font-size:3.6rem;line-height:1;font-weight:950}
+    #dashboardTabSection .summary-total-label{grid-column:1/-1;color:#dce7f6;font-size:.72rem;font-weight:900;letter-spacing:.8px}
+    #dashboardTabSection .repair-summary-badge{
+      width:38px!important;min-width:38px!important;height:38px!important;padding:0!important;margin-top:8px!important;
+      border-radius:50%!important;background:var(--orsa-yellow)!important;color:#111827!important;font-size:1.1rem!important;
+      font-weight:950!important;box-shadow:none!important;
+    }
+    #dashboardTabSection .repair-summary-count-label{margin-top:8px!important;color:#fff!important;font-size:.7rem!important;font-weight:900!important;white-space:nowrap!important}
+    #dashboardTabSection .repair-summary-action{
+      position:relative!important;z-index:2!important;margin:0 0 0 10px!important;padding:17px 24px!important;
+      border:0!important;border-radius:999px!important;background:var(--orsa-yellow)!important;color:#101827!important;
+      font-size:.9rem!important;font-weight:950!important;white-space:nowrap!important;
+    }
+    #dashboardTabSection .dashboard-tiles>.module-card,
+    #dashboardTabSection .dashboard-tiles>.module-card:hover{
+      min-width:0!important;min-height:310px!important;height:310px!important;padding:22px 22px 19px!important;
+      display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;
+      gap:0!important;position:relative!important;overflow:hidden!important;
+      border:1px solid #294565!important;border-top:3px solid var(--tile-accent,var(--orsa-yellow))!important;
+      border-radius:20px!important;color:#fff!important;
+      background:linear-gradient(145deg,#102744 0%,#091a31 62%,#071426 100%)!important;
+      box-shadow:0 12px 26px rgba(7,25,51,.19)!important;transform:none!important;filter:none!important;
+    }
+    #dashboardTabSection .dashboard-tiles>.module-card:after{
+      content:"";position:absolute;right:-28px;top:28px;width:140px;height:150px;
+      border:20px solid rgba(94,132,182,.08);border-radius:25px;transform:rotate(35deg);pointer-events:none;
+    }
+    #dashboardTabSection .dashboard-tiles>.module-card:hover{transform:translateY(-4px)!important;box-shadow:0 17px 30px rgba(7,25,51,.28)!important}
+    #dashboardTabSection .tile-current{--tile-accent:#ffd21c!important}
+    #dashboardTabSection .tile-staff{--tile-accent:#1688ef!important}
+    #dashboardTabSection .tile-archive{--tile-accent:#18c993!important}
+    #dashboardTabSection .tile-delivered{--tile-accent:#1688ef!important}
+    #dashboardTabSection .module-icon{
+      width:76px!important;height:76px!important;min-width:76px!important;margin:0 0 18px!important;
+      display:grid!important;place-items:center!important;border-radius:19px!important;
+      background:rgba(255,255,255,.045)!important;border:2px solid var(--tile-accent,var(--orsa-yellow))!important;
+      color:#fff!important;box-shadow:0 0 18px color-mix(in srgb,var(--tile-accent,var(--orsa-yellow)) 25%,transparent)!important;
+      font-size:2rem!important;z-index:1!important;
+    }
+    #dashboardTabSection .module-icon svg{width:48px!important;height:48px!important;stroke:#fff!important;stroke-width:2.4!important;fill:none!important}
+    #dashboardTabSection .module-name{position:relative!important;z-index:1!important;color:#fff!important;font-size:1.04rem!important;font-weight:950!important;line-height:1.3!important;margin:0 0 8px!important}
+    #dashboardTabSection .module-desc{position:relative!important;z-index:1!important;color:#dce6f3!important;font-size:.88rem!important;line-height:1.5!important;font-weight:550!important;max-width:100%!important;min-height:52px!important;margin:0!important}
+    #dashboardTabSection .tile-bottom{position:relative!important;z-index:1!important;width:100%!important;margin-top:auto!important;padding-top:14px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important}
+    #dashboardTabSection .tile-visual{
+      min-width:0!important;min-height:62px!important;padding:9px 12px!important;display:flex!important;align-items:center!important;gap:9px!important;
+      border-radius:14px!important;background:rgba(255,255,255,.055)!important;border:1px solid rgba(170,198,231,.16)!important;color:#fff!important;
+    }
+    #dashboardTabSection .tile-visual svg{width:44px!important;height:38px!important;stroke:#dce9fa!important;fill:none!important}
+    #dashboardTabSection .week-visual{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:8px!important}
+    #dashboardTabSection .week-days{font-size:.78rem!important;letter-spacing:0!important;color:#f4f7fc!important;font-weight:850!important;white-space:nowrap!important}
+    #dashboardTabSection .week-bars{display:flex!important;gap:5px!important;width:100%!important}
+    #dashboardTabSection .week-bars i{height:7px!important;flex:1!important;border-radius:99px!important;background:#687a94!important}
+    #dashboardTabSection .week-bars i:nth-child(2),#dashboardTabSection .week-bars i:nth-child(3){background:var(--orsa-yellow)!important}
+    #dashboardTabSection .archive-visual{min-width:0!important}
+    #dashboardTabSection .archive-visual b{display:flex!important;flex-direction:column!important;color:#fff!important;font-size:.78rem!important;letter-spacing:0!important}
+    #dashboardTabSection .archive-visual b strong{font-size:1rem!important}
+    #dashboardTabSection .archive-visual b small{font-size:.62rem!important;color:#cbd8e9!important}
+    #dashboardTabSection .delivered-visual{min-width:105px!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:0!important}
+    #dashboardTabSection .delivered-visual strong{font-size:2rem!important;line-height:1!important;color:#fff!important}
+    #dashboardTabSection .delivered-visual small{font-size:.66rem!important;color:#dce6f3!important;font-weight:900!important}
+    #dashboardTabSection .module-arrow{
+      flex-shrink:0!important;padding:13px 18px!important;border:0!important;border-radius:999px!important;
+      background:var(--orsa-yellow)!important;color:#111827!important;font-size:.86rem!important;font-weight:950!important;
+    }
+    #dashboardTabSection .admin-status-card{
+      grid-column:1/-1!important;min-height:88px!important;height:auto!important;padding:14px 24px!important;
+      flex-direction:row!important;align-items:center!important;justify-content:space-between!important;
+      border:1px solid #203b60!important;border-left:4px solid var(--orsa-green)!important;
+      border-radius:18px!important;background:linear-gradient(100deg,#0a1b32,#102744)!important;
+      box-shadow:0 10px 22px rgba(7,25,51,.17)!important;
+    }
+    #dashboardTabSection .admin-status-card .module-left{display:flex!important;align-items:center!important;gap:16px!important}
+    #dashboardTabSection .admin-status-card .module-icon{width:58px!important;height:58px!important;min-width:58px!important;margin:0!important;border-radius:50%!important;background:rgba(22,201,139,.12)!important;border:2px solid var(--orsa-green)!important;color:#fff!important}
+    #dashboardTabSection .admin-status-card .module-name{font-size:1.05rem!important;color:#fff!important}
+    #dashboardTabSection .admin-status-card .module-desc{min-height:0!important;color:#d3deec!important}
+    #dashboardTabSection .admin-status-card .module-arrow{padding:14px 22px!important}
+
+    /* Kaporta güncel durum listesi */
+    #currentTabSection{max-width:1720px!important;margin:28px auto 34px!important;padding-top:0!important}
+    #currentTabSection .status-overview-grid{
+      max-width:none!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+      gap:16px!important;margin:0 0 24px!important;
+    }
+    #currentTabSection .status-overview-card{
+      min-width:0!important;min-height:192px!important;padding:17px 19px 14px!important;
+      display:flex!important;flex-direction:column!important;align-items:flex-start!important;text-align:left!important;
+      position:relative!important;overflow:hidden!important;border:1px solid #294565!important;
+      border-top:3px solid var(--card-accent,var(--orsa-yellow))!important;border-radius:17px!important;
+      color:#f5f8ff!important;background:linear-gradient(145deg,#102744 0%,#091a31 62%,#071426 100%)!important;
+      box-shadow:0 10px 23px rgba(7,25,51,.18)!important;
+    }
+    #currentTabSection .status-overview-card:before{
+      content:"";position:absolute;right:-22px;top:18px;width:120px;height:120px;
+      border:17px solid rgba(113,151,199,.08);border-radius:20px;transform:rotate(35deg);z-index:-1;
+    }
+    #currentTabSection .status-overview-card:hover{transform:translateY(-3px)!important;box-shadow:0 15px 28px rgba(7,25,51,.26)!important}
+    #currentTabSection .card-total{--card-accent:#ffd21c}
+    #currentTabSection .card-complete{--card-accent:#16c98b}
+    #currentTabSection .card-repair{--card-accent:#1688ef}
+    #currentTabSection .card-pending{--card-accent:#ffd21c}
+    #currentTabSection .card-delivered{--card-accent:#16c98b}
+    #currentTabSection .status-overview-icon{
+      width:49px!important;height:49px!important;min-width:49px!important;border-radius:14px!important;
+      display:grid!important;place-items:center!important;background:rgba(255,255,255,.045)!important;
+      border:2px solid var(--card-accent,var(--orsa-yellow))!important;color:var(--card-accent,var(--orsa-yellow))!important;
+      font-size:1.55rem!important;
+    }
+    #currentTabSection .status-overview-count{margin-top:9px!important;color:#fff!important;font-size:2.25rem!important;line-height:1.05!important;font-weight:950!important}
+    #currentTabSection .status-overview-title{margin-top:4px!important;color:#f6f8fc!important;font-size:.85rem!important;font-weight:950!important;letter-spacing:.15px!important}
+    #currentTabSection .status-overview-foot{
+      width:100%!important;min-height:31px!important;margin-top:auto!important;padding:8px 0 0!important;
+      display:flex!important;align-items:center!important;gap:8px!important;border-top:1px solid rgba(197,215,239,.12)!important;
+      border-radius:0!important;background:transparent!important;color:#d8e4f3!important;font-size:.8rem!important;
+    }
+    #currentTabSection .status-overview-foot small{font-size:.62rem!important;color:#d4dfed!important;font-weight:850!important;letter-spacing:.15px!important;white-space:normal!important}
+    #currentTabSection .status-overview-foot .mini-car,
+    #currentTabSection .status-overview-foot .mini-doc,
+    #currentTabSection .status-overview-foot .mini-clock,
+    #currentTabSection .status-overview-foot .mini-chart{color:var(--card-accent,var(--orsa-yellow))!important}
+    #currentTabSection .toolbar{
+      display:grid!important;grid-template-columns:minmax(260px,2.1fr) repeat(3,minmax(150px,1fr)) auto!important;
+      gap:11px!important;padding:12px 14px!important;margin:0 0 20px!important;
+      border:1px solid #c6d5e8!important;border-radius:15px!important;
+      background:#f8fbff!important;box-shadow:0 8px 20px rgba(18,42,76,.09)!important;
+    }
+    #currentTabSection .toolbar input,#currentTabSection .toolbar select{
+      width:100%!important;min-width:0!important;height:47px!important;padding:10px 13px!important;
+      border:1px solid #c5d4e6!important;border-radius:11px!important;background:#fff!important;
+      color:#14243c!important;font-size:.84rem!important;font-weight:700!important;
+      box-shadow:inset 0 1px 2px rgba(10,30,60,.035)!important;
+    }
+    #currentTabSection .toolbar input{font-weight:600!important}
+    #currentTabSection .toolbar input:focus,#currentTabSection .toolbar select:focus{outline:2px solid rgba(37,99,235,.17)!important;border-color:#4d8be8!important}
+    #currentTabSection .toolbar .btn-reset{
+      height:47px!important;justify-content:center!important;padding:0 19px!important;
+      border-radius:11px!important;background:#0b1d35!important;color:#fff!important;border:1px solid #203c60!important;
+    }
+    #currentTabSection .table-wrapper{
+      border:1px solid #1c385a!important;border-radius:17px!important;overflow-x:auto!important;
+      background:#08172b!important;box-shadow:0 14px 28px rgba(7,25,51,.2)!important;
+    }
+    #currentTabSection table{min-width:1420px!important;width:100%!important;border-collapse:collapse!important;color:#edf4ff!important;font-size:.84rem!important}
+    #currentTabSection thead{background:#102541!important;border-bottom:1px solid #2b4668!important}
+    #currentTabSection th{
+      padding:16px 13px!important;color:#f4f8ff!important;font-size:.7rem!important;
+      font-weight:950!important;letter-spacing:.25px!important;white-space:nowrap!important;
+    }
+    #currentTabSection td{
+      padding:13px 13px!important;color:#e7effa!important;border-bottom:1px solid rgba(139,166,199,.14)!important;
+      vertical-align:middle!important;
+    }
+    #currentTabSection tbody tr{background:#0a1a30!important}
+    #currentTabSection tbody tr:nth-child(even){background:#0c1e36!important}
+    #currentTabSection tbody tr:hover{background:#142c49!important;box-shadow:inset 3px 0 0 var(--orsa-yellow)!important}
+    #currentTabSection .plate{border:1px solid #b9cce4!important;background:#f5f9ff!important;color:#0b1b31!important}
+    #currentTabSection .plate:before{background:#1475e8!important}
+    #currentTabSection .days{background:#193451!important;color:#e4efff!important}
+    #currentTabSection .days.late{background:#612b38!important;color:#ffdbe2!important}
+    #currentTabSection .status-select,#currentTabSection .status-badge{border-radius:999px!important}
+    #currentTabSection .notes-cell{min-width:190px!important;color:#dbe6f4!important}
+    #currentTabSection .desc-text{color:#dbe6f4!important}
+    #currentTabSection .btn-icon-edit{background:#203650!important;color:#f2f7ff!important;border:1px solid #365371!important}
+    #currentTabSection .btn-danger{background:#e93645!important;color:#fff!important}
+    #currentTabSection .empty-state{background:#102541!important;border-color:#294565!important;color:#e0eafa!important}
+
+    /* Personel ve arşiv ekranlarının okunabilirliğini koru */
+    #staffTabSection,#archiveTabSection{color:#14243c}
+    #staffTabSection .panel-box,#archiveTabSection .month-group{background:#fff}
+    #staffTabSection .panel-box h3,#archiveTabSection .month-title{color:#10213b}
+
+    @media(max-width:1250px){
+      #dashboardTabSection .dashboard-stack{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+      #dashboardTabSection .repair-summary-box{grid-column:1/-1!important}
+      #currentTabSection .status-overview-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+      #currentTabSection .toolbar{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+      #currentTabSection .toolbar input{grid-column:1/-1}
+    }
+    @media(max-width:760px){
+      .container{padding:0 12px!important}
+      .topbar{margin:0 -12px!important;padding:14px 16px!important;min-height:100px!important;gap:10px!important}
+      .brand-area{gap:12px!important}
+      .brand-logo{width:60px!important;min-width:60px!important;height:64px!important;padding-right:10px!important}
+      .brand-logo svg{width:48px!important;height:58px!important}
+      .brand-area h1{font-size:.88rem!important}
+      .brand-subtitle{font-size:.68rem!important}
+      .header-actions{gap:5px!important}
+      .clock-display{padding:7px 9px!important;gap:7px!important;font-size:.72rem!important}
+      .clock-divider{display:none!important}
+      .btn-admin{padding:8px 10px!important;font-size:.68rem!important}
+      .header-add-vehicle{padding:8px 10px!important;font-size:.65rem!important}
+      #dashboardTabSection .dashboard-stack{grid-template-columns:1fr!important;gap:13px!important;margin-top:25px!important}
+      #dashboardTabSection .repair-summary-box{height:auto!important;min-height:170px!important;padding:18px!important;gap:12px!important;flex-wrap:wrap!important}
+      #dashboardTabSection .repair-summary-symbol{width:66px!important;height:66px!important;min-width:66px!important;flex-basis:66px!important}
+      #dashboardTabSection .repair-summary-symbol svg{width:42px!important;height:42px!important}
+      #dashboardTabSection .repair-summary-title{font-size:1.05rem!important}
+      #dashboardTabSection .repair-summary-sub{font-size:.78rem!important}
+      #dashboardTabSection .repair-summary-count-wrap{margin-left:auto!important;min-width:95px!important;padding-left:12px!important}
+      #dashboardTabSection .summary-total-number{font-size:2.5rem!important}
+      #dashboardTabSection .repair-summary-action{margin:8px 0 0 auto!important;padding:11px 15px!important;font-size:.72rem!important}
+      #dashboardTabSection .dashboard-tiles>.module-card{height:auto!important;min-height:255px!important}
+      #dashboardTabSection .admin-status-card{min-height:82px!important}
+      #currentTabSection .status-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+      #currentTabSection .status-overview-card{min-height:160px!important;padding:13px!important}
+      #currentTabSection .status-overview-title{font-size:.72rem!important}
+      #currentTabSection .toolbar{grid-template-columns:1fr!important}
+      #currentTabSection .toolbar input{grid-column:auto!important}
+      #currentTabSection table{min-width:1250px!important}
+    }
+    @media(max-width:430px){
+      .clock-display .clock-unit:first-child{display:none!important}
+      .brand-logo{width:48px!important;min-width:48px!important}
+      .brand-logo svg{width:38px!important}
+      .brand-area h1{font-size:.78rem!important}
+      .brand-subtitle{font-size:.62rem!important}
+    }
+
   </style>
 
   <!-- 1. ANINDA ÇALIŞAN ARAYÜZ & SEKME / MODAL KONTROLÜ -->
@@ -980,6 +1315,8 @@
     function updateStats() {
       const currentMonthDeliveredCount = vehicles.filter(isCurrentMonthDelivered).length;
       const counts = {
+        countTotal: vehicles.length,
+        countComplete: vehicles.filter(v => v.surec === "SON KONTROLDE").length,
         countParts: vehicles.filter(v => v.surec === "PARÇALARI SİPARİŞ EDİLDİ").length,
         countApproval: vehicles.filter(v => APPROVAL.includes(v.surec)).length,
         countRepair: vehicles.filter(v => REPAIR.includes(v.surec)).length,
@@ -988,6 +1325,8 @@
         countDelivered: currentMonthDeliveredCount
       };
       Object.entries(counts).forEach(([id, value]) => { if ($(id)) $(id).textContent = value; });
+      if ($("currentTotalCount")) $("currentTotalCount").textContent = vehicles.length;
+      if ($("dashboardDeliveredCount")) $("dashboardDeliveredCount").textContent = currentMonthDeliveredCount;
       if ($("activeTabCount")) $("activeTabCount").textContent = vehicles.filter(v => v.surec !== "TESLİM EDİLDİ").length;
       if ($("staffTabCount")) $("staffTabCount").textContent = staffList.length;
       if ($("archiveTabCount")) $("archiveTabCount").textContent = archivedVehicles.length;
@@ -1503,7 +1842,7 @@
         </div>
         <div class="brand-copy">
           <h1>ORSA OTO RENAULT YETKİLİ SERVİS</h1>
-          <div class="brand-subtitle"><span class="brand-dot"></span>KAPORTA ATÖLYESİ YÖNETİM PANELİ</div>
+          <div class="brand-subtitle"><span class="brand-dot"></span>GÜVENİLİR SERVİS, UZMAN KADRO</div>
         </div>
       </div>
       <div class="header-actions">
@@ -1514,15 +1853,10 @@
         </div>
         <button type="button" class="btn-admin viewer-only" onclick="window.openLogin()">♙ <span>Yönetici Girişi</span></button>
         <button type="button" class="btn-admin admin-only" onclick="window.doLogout()">↪ <span>Çıkış Yap</span></button>
+        <button type="button" class="btn-plus-tile admin-only header-add-vehicle" onclick="window.openModal()">＋ Yeni Araç</button>
         <span class="notification-bell" aria-label="Bildirimler">♧<i>1</i></span>
       </div>
     </header>
-
-    <div class="workspace-bar">
-      <div class="workspace-right">
-        <button type="button" class="btn-plus-tile admin-only" onclick="window.openModal()">＋ Yeni Araç Kaydı</button>
-      </div>
-    </div>
 
     <section id="dashboardTabSection">
       <div class="dashboard-stack">
@@ -1532,7 +1866,10 @@
             <span class="repair-summary-title">ATÖLYEDE ONARIM GÖREN ARAÇLAR</span>
             <span class="repair-summary-sub">Onarımı devam eden ve son kontrolde bulunan araçlar</span>
           </span>
-          <span class="repair-summary-count-wrap"><span class="repair-summary-badge" id="countWorkshop">0</span><span class="repair-summary-count-label">AKTİF ARAÇ</span></span>
+          <span class="repair-summary-count-wrap">
+            <span class="summary-total-number" id="countTotal">0</span><span class="summary-total-label">TOPLAM ARAÇ</span>
+            <span class="repair-summary-badge" id="countWorkshop">0</span><span class="repair-summary-count-label">AKTİF ARAÇ</span>
+          </span>
           <span class="repair-summary-action">LİSTEYİ GÖRÜNTÜLE&nbsp; →</span>
         </button>
         <div class="dashboard-tiles">
@@ -1548,6 +1885,13 @@
             <div class="module-name">PERSONEL İŞE GİRİŞ LİSTESİ &amp; AYLIK TAKVİM</div>
             <div class="module-desc">6 GÜNLÜK GİRİŞ DURUMU, SAAT KAYITLARI VE GÜN BAZLI TAKVİM</div>
             <div class="tile-bottom"><span class="tile-visual week-visual"><span class="week-days">Pzt&nbsp; Sal&nbsp; Çar&nbsp; Per&nbsp; Cum&nbsp; Cmt</span><span class="week-bars"><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span class="module-arrow">AÇ&nbsp; →</span></div>
+          </div>
+
+          <div class="module-card tile-delivered" onclick="window.applyDashboardFilter('DELIVERED_CURRENT_MONTH')">
+            <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 39V27h7v12M19 39V19h7v20M31 39V9h7v30"/><path d="M5 42h38"/></svg></div>
+            <div class="module-name">TESLİM EDİLEN</div>
+            <div class="module-desc">Bu ay teslim edilen ve kaydı tamamlanan araçlar</div>
+            <div class="tile-bottom"><span class="tile-visual delivered-visual"><strong id="dashboardDeliveredCount">0</strong><small>BU AY</small></span><span class="module-arrow">AÇ&nbsp; →</span></div>
           </div>
 
           <div class="module-card tile-archive" onclick="window.switchTab('archive')">
@@ -1571,25 +1915,25 @@
 
     <section id="currentTabSection" style="display:none">
       <div class="status-overview-grid" aria-label="Araç durum özetleri">
-        <button type="button" class="status-overview-card" onclick="window.applyDashboardFilter('PARÇALARI SİPARİŞ EDİLDİ')">
-          <span class="status-overview-icon">📦</span><span class="status-overview-count" id="countParts">0</span><span class="status-overview-title">PARÇA SİPARİŞİ</span>
-          <span class="status-overview-foot"><span class="mini-car">🚘</span><i></i><i></i><i></i><small>PARÇA BEKLEYEN</small></span>
+        <button type="button" class="status-overview-card card-total" onclick="window.applyDashboardFilter('ALL_INC')">
+          <span class="status-overview-icon">🚘</span><span class="status-overview-count" id="currentTotalCount">0</span><span class="status-overview-title">TOPLAM ARAÇ SAYISI</span>
+          <span class="status-overview-foot"><span class="mini-car">🚙</span><small>AKTİF VE TESLİM EDİLEN KAYITLAR</small></span>
         </button>
-        <button type="button" class="status-overview-card" onclick="window.applyDashboardFilter('GRP_ONAY')">
-          <span class="status-overview-icon">✓</span><span class="status-overview-count" id="countApproval">0</span><span class="status-overview-title">MODÜL ONAYI</span>
-          <span class="status-overview-foot"><span class="mini-doc">▤</span><i></i><i></i><small>MODÜL + EKSPER</small></span>
+        <button type="button" class="status-overview-card card-complete" onclick="window.applyDashboardFilter('SON KONTROLDE')">
+          <span class="status-overview-icon">✓</span><span class="status-overview-count" id="countComplete">0</span><span class="status-overview-title">SON KONTROLDE</span>
+          <span class="status-overview-foot"><span class="mini-doc">✓</span><small>ONARIMI TAMAMLANAN</small></span>
         </button>
-        <button type="button" class="status-overview-card" onclick="window.applyDashboardFilter('GRP_ONARIM')">
-          <span class="status-overview-icon">🔧</span><span class="status-overview-count" id="countRepair">0</span><span class="status-overview-title">ONARIMDA</span>
-          <span class="status-overview-foot"><span class="mini-car">🚘</span><i></i><i></i><i></i><small>RANDEVU + ONARIM</small></span>
+        <button type="button" class="status-overview-card card-repair" onclick="window.applyDashboardFilter('GRP_ONARIM')">
+          <span class="status-overview-icon">🔧</span><span class="status-overview-count" id="countRepair">0</span><span class="status-overview-title">ONARIM SÜRECİNDE</span>
+          <span class="status-overview-foot"><span class="mini-car">🚘</span><small>RANDEVU VE ONARIM</small></span>
         </button>
-        <button type="button" class="status-overview-card" onclick="window.applyDashboardFilter('LATE')">
-          <span class="status-overview-icon">◷</span><span class="status-overview-count" id="countLate">0</span><span class="status-overview-title">TESLİMİ GECİKEN</span>
-          <span class="status-overview-foot"><span class="mini-clock">◷</span><i></i><i></i><small>TAHMİNİ TARİHİ GEÇEN</small></span>
+        <button type="button" class="status-overview-card card-pending" onclick="window.applyDashboardFilter('GRP_ONAY')">
+          <span class="status-overview-icon">◷</span><span class="status-overview-count" id="countApproval">0</span><span class="status-overview-title">ONAY BEKLEYEN</span>
+          <span class="status-overview-foot"><span class="mini-clock">◷</span><small>MODÜL VE EKSPER ONAYI</small></span>
         </button>
-        <button type="button" class="status-overview-card" onclick="window.applyDashboardFilter('DELIVERED_CURRENT_MONTH')">
-          <span class="status-overview-icon">✓</span><span class="status-overview-count" id="countDelivered">0</span><span class="status-overview-title">TESLİM EDİLEN</span>
-          <span class="status-overview-foot"><span class="mini-chart">▂▅▇</span><small>BU AY TESLİM EDİLEN</small></span>
+        <button type="button" class="status-overview-card card-delivered" onclick="window.applyDashboardFilter('DELIVERED_CURRENT_MONTH')">
+          <span class="status-overview-icon">🏁</span><span class="status-overview-count" id="countDelivered">0</span><span class="status-overview-title">BU AY TESLİM EDİLEN</span>
+          <span class="status-overview-foot"><span class="mini-chart">▂▅▇</span><small>TESLİMİ TAMAMLANAN ARAÇLAR</small></span>
         </button>
       </div>
       <div class="toolbar">
