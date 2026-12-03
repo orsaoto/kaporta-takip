@@ -1467,6 +1467,50 @@ body{
   outline:2px solid rgba(224,189,22,.18) !important;
 }
 
+
+/* ORSA OTO — kurumsal antrasit dashboard ve durum kartları */
+:root{--orsa-yellow:#ffd21c}
+.dashboard-tiles>.module-card,
+.dashboard-tiles>.module-card.tile-current,
+.dashboard-tiles>.module-card.tile-staff,
+.dashboard-tiles>.module-card.tile-archive,
+.dashboard-tiles>.module-card:hover,
+.dashboard-tiles>.module-card:focus-visible{
+  --tile-accent:#ffd21c !important;
+  background:linear-gradient(145deg,#292b30 0%,#17191e 58%,#0d0f13 100%) !important;
+  border:1px solid #41444b !important;border-top:3px solid #ffd21c !important;
+  box-shadow:0 14px 30px rgba(0,0,0,.22) !important;filter:none !important;
+}
+.dashboard-tiles>.module-card:hover,.dashboard-tiles>.module-card:focus-visible{transform:translateY(-4px) !important;box-shadow:0 19px 34px rgba(0,0,0,.3) !important}
+.dashboard-tiles>.module-card:after{border-color:rgba(255,255,255,.035) !important}
+.module-icon{color:#ffd21c !important;background:rgba(255,210,28,.09) !important;border:1px solid rgba(255,210,28,.22) !important}
+.module-arrow{background:#ffd21c !important;color:#171717 !important}
+.tile-visual{background:rgba(255,255,255,.055) !important;border:1px solid rgba(255,255,255,.09) !important}
+.tile-visual i{background:#ffd21c !important}
+.status-overview-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:0 auto 20px;max-width:1520px}
+.status-overview-card{position:relative;isolation:isolate;overflow:hidden;min-height:190px;padding:17px 18px 13px;border-radius:16px;border:1px solid #3b3e45;border-top:3px solid #ffd21c;background:linear-gradient(145deg,#292b30 0%,#17191e 58%,#0d0f13 100%);color:#f8fafc;text-align:left;display:flex;flex-direction:column;align-items:flex-start;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.18);transition:transform .2s ease,box-shadow .2s ease}
+.status-overview-card:before{content:"";position:absolute;z-index:-1;right:-38px;top:22px;width:130px;height:130px;border:18px solid rgba(255,255,255,.035);transform:rotate(35deg);border-radius:22px}
+.status-overview-card:hover{transform:translateY(-4px);box-shadow:0 16px 30px rgba(0,0,0,.28);border-color:#77715a}
+.status-overview-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(255,210,28,.1);border:1px solid rgba(255,210,28,.2);color:#ffd21c;font-size:1.35rem;font-weight:900}
+.status-overview-count{font-size:2rem;line-height:1.1;font-weight:950;color:#fff;margin-top:10px}
+.status-overview-title{font-size:.82rem;font-weight:900;letter-spacing:.25px;color:#f3f4f6;margin-top:3px}
+.status-overview-foot{display:flex;align-items:center;gap:7px;width:100%;min-height:34px;margin-top:auto;padding:7px 9px;border-radius:10px;background:rgba(255,255,255,.055);color:#cbd0d8;font-size:.9rem}
+.status-overview-foot i{display:block;width:19px;height:6px;border-radius:9px;background:#ffd21c;opacity:.9}
+.status-overview-foot i:last-of-type{opacity:.38}
+.status-overview-foot small{font-size:.56rem;font-weight:850;letter-spacing:.3px;margin-left:3px;color:#cbd0d8;white-space:nowrap}
+.status-overview-foot .mini-car,.status-overview-foot .mini-doc,.status-overview-foot .mini-clock{font-size:1.05rem;color:#ffd21c;margin-right:2px}
+.status-overview-foot .mini-chart{font-size:1.15rem;letter-spacing:2px;color:#ffd21c}
+.insurance-combo{position:relative;width:100%}
+.insurance-combo input{width:100%}
+.insurance-options{display:none;position:absolute;z-index:10050;top:calc(100% + 5px);left:0;right:0;max-height:270px;overflow-y:auto;padding:6px;background:#171a20;border:1px solid #4b505a;border-radius:11px;box-shadow:0 16px 34px rgba(0,0,0,.35)}
+.insurance-options.is-open{display:block}
+.insurance-option-group{padding:9px 10px 5px;color:#ffd21c;font-size:.68rem;font-weight:900;letter-spacing:.8px}
+.insurance-option{display:block;width:100%;padding:9px 10px;border:0;border-radius:7px;background:transparent;color:#f3f4f6;text-align:left;font-size:.82rem;font-weight:650;cursor:pointer}
+.insurance-option:hover,.insurance-option:focus{background:rgba(255,210,28,.14);color:#ffd21c;outline:none}
+.insurance-option[hidden]{display:none}
+@media(max-width:1100px){.status-overview-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.status-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.status-overview-card{min-height:170px;padding:13px}.status-overview-title{font-size:.72rem}.status-overview-foot small{font-size:.48rem}}
+
 </style>
 
   <!-- 1. ANINDA ÇALIŞAN ARAYÜZ & SEKME / MODAL KONTROLÜ -->
@@ -1870,12 +1914,24 @@ body{
     }
 
     function updateStats() {
-      const inRepairCount = vehicles.filter(v => v.surec === "ONARIM DEVAM EDİYOR").length;
-      if ($("dashRepairCount")) $("dashRepairCount").textContent = inRepairCount;
+      const deliveredCount = vehicles.filter(v => v.surec === "TESLİM EDİLDİ").length + archivedVehicles.length;
+      const counts = {
+        countParts: vehicles.filter(v => v.surec === "PARÇALARI SİPARİŞ EDİLDİ").length,
+        countApproval: vehicles.filter(v => APPROVAL.includes(v.surec)).length,
+        countRepair: vehicles.filter(v => REPAIR.includes(v.surec)).length,
+        countLate: vehicles.filter(v => isLate(v)).length,
+        countDelivered: deliveredCount
+      };
+      Object.entries(counts).forEach(([id, value]) => { if ($(id)) $(id).textContent = value; });
       if ($("activeTabCount")) $("activeTabCount").textContent = vehicles.filter(v => v.surec !== "TESLİM EDİLDİ").length;
       if ($("staffTabCount")) $("staffTabCount").textContent = staffList.length;
       if ($("archiveTabCount")) $("archiveTabCount").textContent = archivedVehicles.length;
     }
+
+    window.applyDashboardFilter = function (filter) {
+      if ($("statusFilter")) { $("statusFilter").value = filter; }
+      window.switchTab("current");
+    };
 
     function matchesStatus(v, f) {
       const s = v.surec;
@@ -2335,6 +2391,28 @@ body{
       window.closeModal();
     };
 
+    // Sigorta alanı: açılır liste + serbest metin girişi
+    (() => {
+      const input = $("f_kasko"), panel = $("insuranceOptions");
+      if (!input || !panel) return;
+      const open = () => { panel.classList.add("is-open"); input.setAttribute("aria-expanded", "true"); };
+      const close = () => { panel.classList.remove("is-open"); input.setAttribute("aria-expanded", "false"); };
+      input.addEventListener("focus", open);
+      input.addEventListener("click", open);
+      input.addEventListener("input", () => {
+        const q = input.value.trim().toLocaleLowerCase("tr-TR");
+        panel.querySelectorAll(".insurance-option").forEach(btn => {
+          btn.hidden = !!q && !btn.textContent.toLocaleLowerCase("tr-TR").includes(q);
+        });
+        open();
+      });
+      panel.querySelectorAll(".insurance-option").forEach(btn => btn.addEventListener("click", () => {
+        input.value = btn.textContent.trim(); close(); input.focus();
+      }));
+      document.addEventListener("click", e => { if (!e.target.closest(".insurance-combo")) close(); });
+      input.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+    })();
+
     $("vehicleForm")?.addEventListener("submit", window.saveVehicle);
     $("descForm")?.addEventListener("submit", window.saveDesc);
     $("loginForm")?.addEventListener("submit", window.doLogin);
@@ -2381,19 +2459,6 @@ body{
     <!-- ANA DASHBOARD -->
     <section id="dashboardTabSection">
       <div class="dashboard-stack">
-        <div class="repair-summary-box" onclick="window.openRepairListFromDashboard()">
-          <div class="repair-summary-heading">
-            <span class="summary-icon">▤</span>
-            <span class="repair-summary-title">ONARIM DEVAM EDEN ARAÇLAR</span>
-          </div>
-          <span class="repair-summary-badge"><strong id="dashRepairCount">0</strong><small>AKTİF ARAÇ</small></span>
-          <div class="summary-bottom">
-            <span class="summary-progress"><i></i></span>
-            <span class="summary-car-icon">▣</span>
-            <span class="summary-open">LİSTEYİ GÖRÜNTÜLE <b>→</b></span>
-          </div>
-        </div>
-
         <div class="dashboard-tiles">
           <div class="module-card tile-current" onclick="window.switchTab('current')">
             <div class="module-icon">▤</div>
@@ -2430,6 +2495,28 @@ body{
 
     <!-- KAPORTA GÜNCEL DURUM -->
     <section id="currentTabSection" style="display:none">
+      <div class="status-overview-grid" aria-label="Araç durum özetleri">
+        <button type="button" class="status-overview-card" onclick="window.applyDashboardFilter('PARÇALARI SİPARİŞ EDİLDİ')">
+          <span class="status-overview-icon">📦</span><span class="status-overview-count" id="countParts">0</span><span class="status-overview-title">PARÇA SİPARİŞİ</span>
+          <span class="status-overview-foot"><span class="mini-car">🚘</span><i></i><i></i><i></i><small>PARÇA BEKLEYEN</small></span>
+        </button>
+        <button type="button" class="status-overview-card" onclick="window.applyDashboardFilter('GRP_ONAY')">
+          <span class="status-overview-icon">✓</span><span class="status-overview-count" id="countApproval">0</span><span class="status-overview-title">MODÜL ONAYI</span>
+          <span class="status-overview-foot"><span class="mini-doc">▤</span><i></i><i></i><small>MODÜL + EKSPER</small></span>
+        </button>
+        <button type="button" class="status-overview-card" onclick="window.applyDashboardFilter('GRP_ONARIM')">
+          <span class="status-overview-icon">🔧</span><span class="status-overview-count" id="countRepair">0</span><span class="status-overview-title">ONARIMDA</span>
+          <span class="status-overview-foot"><span class="mini-car">🚘</span><i></i><i></i><i></i><small>RANDEVU + ONARIM</small></span>
+        </button>
+        <button type="button" class="status-overview-card" onclick="window.applyDashboardFilter('LATE')">
+          <span class="status-overview-icon">◷</span><span class="status-overview-count" id="countLate">0</span><span class="status-overview-title">TESLİMİ GECİKEN</span>
+          <span class="status-overview-foot"><span class="mini-clock">◷</span><i></i><i></i><small>TAHMİNİ TARİHİ GEÇEN</small></span>
+        </button>
+        <button type="button" class="status-overview-card" onclick="window.switchTab('archive')">
+          <span class="status-overview-icon">✓</span><span class="status-overview-count" id="countDelivered">0</span><span class="status-overview-title">TESLİM EDİLEN</span>
+          <span class="status-overview-foot"><span class="mini-chart">▂▅▇</span><small>TESLİM KAYITLARI</small></span>
+        </button>
+      </div>
       <div class="toolbar">
         <input type="text" id="searchInput" placeholder="Plaka, müşteri, telefon, kasko veya açıklama ara...">
         <select id="statusFilter">
@@ -2542,7 +2629,37 @@ body{
           </div>
           <div class="form-group">
             <label for="f_kasko">Kasko / Sigorta Şirketi</label>
-            <input type="text" id="f_kasko" placeholder="Örn: Allianz, Anadolu, Trafik">
+            <div class="insurance-combo">
+              <input type="text" id="f_kasko" autocomplete="off" placeholder="Seçin veya manuel yazın" aria-haspopup="listbox" aria-expanded="false">
+              <div class="insurance-options" id="insuranceOptions" role="listbox">
+                <div class="insurance-option-group">GENEL</div>
+                <button type="button" class="insurance-option" role="option">ÜCRETLİ</button>
+                <button type="button" class="insurance-option" role="option">OTS</button>
+                <button type="button" class="insurance-option" role="option">GARANTİ</button>
+                <div class="insurance-option-group">SİGORTA ŞİRKETLERİ</div>
+                <button type="button" class="insurance-option" role="option">ALLİANZ SİGORTA</button>
+                <button type="button" class="insurance-option" role="option">ANA SİGORTA</button>
+                <button type="button" class="insurance-option" role="option">ANADOLU SİGORTA</button>
+                <button type="button" class="insurance-option" role="option">ANKARA SİGORTA</button>
+                <button type="button" class="insurance-option" role="option">AXA SİGORTA</button>
+                <button type="button" class="insurance-option" role="option">BEREKET SİGORTA</button>
+                <button type="button" class="insurance-option" role="option">DOĞA SİGORTA</button>
+                <button type="button" class="insurance-option" role="option">ETHİCA SİGORTA</button>
+                <button type="button" class="insurance-option" role="option">FİBA SİGORTA</button>
+                <button type="button" class="insurance-option" role="option">HDİ SİGORTA</button>
+                <button type="button" class="insurance-option" role="option">HDİ KATILIM SİGORTA</button>
+                <button type="button" class="insurance-option" role="option">HEPİYİ SİGORTA</button>
+                <button type="button" class="insurance-option" role="option">MAGDEBURGER SİGORTA</button>
+                <button type="button" class="insurance-option" role="option">NEOVA SİGORTA</button>
+                <button type="button" class="insurance-option" role="option">RAY SİGORTA</button>
+                <button type="button" class="insurance-option" role="option">SOMPO SİGORTA</button>
+                <button type="button" class="insurance-option" role="option">QUICK SİGORTA</button>
+                <button type="button" class="insurance-option" role="option">TÜRKİYE SİGORTA</button>
+                <button type="button" class="insurance-option" role="option">TÜRKİYE KATILIM SİGORTA</button>
+                <button type="button" class="insurance-option" role="option">UNİCO SİGORTA</button>
+                <button type="button" class="insurance-option" role="option">ZURİCH SİGORTA</button>
+              </div>
+            </div>
           </div>
           <div class="form-group">
             <label for="f_dosyaTarih">Dosya Açılma Tarihi</label>
