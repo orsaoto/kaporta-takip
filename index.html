@@ -1172,6 +1172,30 @@
       #dashboardTabSection .arrivals-list{column-count:1}
     }
 
+    /* Düzeltme: alttaki 3 kartın koyu arka planı */
+    #dashboardTabSection .dashboard-tiles>.module-card.tile-current,
+    #dashboardTabSection .dashboard-tiles>.module-card.tile-staff,
+    #dashboardTabSection .dashboard-tiles>.module-card.tile-archive,
+    #dashboardTabSection .dashboard-tiles>.module-card.tile-current:hover,
+    #dashboardTabSection .dashboard-tiles>.module-card.tile-staff:hover,
+    #dashboardTabSection .dashboard-tiles>.module-card.tile-archive:hover{
+      background:#fff!important;color:#14181f!important;border:1px solid #e1e5ea!important;
+      border-radius:18px!important;filter:none!important;box-shadow:0 2px 8px rgba(20,24,31,.05)!important}
+    #dashboardTabSection .dashboard-tiles>.module-card.tile-current:hover,
+    #dashboardTabSection .dashboard-tiles>.module-card.tile-staff:hover,
+    #dashboardTabSection .dashboard-tiles>.module-card.tile-archive:hover{box-shadow:0 10px 22px rgba(20,24,31,.1)!important}
+
+    /* Düzenleme: personel saatleri sıkı düzen, kart yazıları büyütüldü */
+    #dashboardTabSection .arrivals-list{max-width:780px!important;margin:6px auto 0!important;column-gap:48px!important}
+    #dashboardTabSection .arrival-item{gap:14px!important;padding:6px 2px!important;font-size:.92rem!important}
+    #dashboardTabSection .arrival-item small{font-size:.74rem!important;font-weight:600!important;text-transform:uppercase}
+    #dashboardTabSection .arrival-time{min-width:58px;text-align:center;padding:3px 10px!important;font-size:.85rem!important}
+    #dashboardTabSection .dashboard-tiles>.module-card .module-icon{width:64px!important;height:64px!important;min-width:64px!important;margin-bottom:22px!important}
+    #dashboardTabSection .dashboard-tiles>.module-card .module-name{font-size:1.2rem!important;margin-bottom:10px!important}
+    #dashboardTabSection .dashboard-tiles>.module-card .module-desc{font-size:.98rem!important;line-height:1.55!important}
+    #dashboardTabSection .dashboard-tiles>.module-card .module-arrow{font-size:.9rem!important;padding:12px 20px!important}
+    #dashboardTabSection .week-days{font-size:.82rem!important}
+
   </style>
 
   <!-- 1. ANINDA ÇALIŞAN ARAYÜZ & SEKME / MODAL KONTROLÜ -->
