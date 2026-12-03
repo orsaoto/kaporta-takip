@@ -992,6 +992,43 @@
       #dashboardTabSection .repair-summary-title{white-space:normal!important}
     }
 
+    /* Düzeltme: başlık/sayı çakışması ve geniş buton */
+    #dashboardTabSection .repair-summary-copy{flex:0 1 auto!important;min-width:0!important}
+    #dashboardTabSection .repair-summary-title{font-size:clamp(1rem,1.35vw,1.3rem)!important;white-space:nowrap!important}
+    #dashboardTabSection .repair-summary-count-wrap{flex:0 0 auto!important;margin:0 0 0 22px!important}
+    #dashboardTabSection .repair-summary-action{
+      width:auto!important;flex:0 0 auto!important;min-height:0!important;display:inline-flex!important;
+      align-items:center!important;justify-content:center!important;margin:0 0 0 auto!important;
+      padding:10px 20px!important;font-size:.8rem!important;
+    }
+    @media(max-width:760px){
+      #dashboardTabSection .repair-summary-title{white-space:normal!important}
+      #dashboardTabSection .repair-summary-action{margin:8px 0 0 auto!important}
+    }
+
+    /* Ana ekran bilgi kutuları (tıklanmaz) */
+    #dashboardTabSection .info-row{grid-column:1/-1;display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,2fr);gap:20px;align-items:stretch}
+    #dashboardTabSection .info-box{
+      display:flex;align-items:center;gap:18px;padding:18px 24px;cursor:default;pointer-events:none;
+      border:1px solid #203b60;border-left:5px solid var(--orsa-yellow,#ffd21c);border-radius:20px;color:#fff;
+      background:linear-gradient(90deg,rgba(5,18,39,.98) 0%,rgba(6,23,48,.96) 58%,rgba(8,30,59,.94) 100%);
+      box-shadow:0 13px 28px rgba(9,28,56,.2);min-width:0;
+    }
+    #dashboardTabSection .info-box-icon{width:72px;height:72px;min-width:72px;border-radius:18px;display:grid;place-items:center;border:2px solid var(--orsa-yellow,#ffd21c);background:rgba(255,255,255,.045);box-shadow:0 0 18px rgba(255,210,28,.22)}
+    #dashboardTabSection .info-box-icon svg{width:44px;height:44px;stroke:#fff;stroke-width:2.2;fill:none}
+    #dashboardTabSection .info-box-body{min-width:0;flex:1}
+    #dashboardTabSection .info-box-title{font-size:.78rem;font-weight:950;letter-spacing:.4px;color:#dce7f6}
+    #dashboardTabSection .info-box-title span{color:var(--orsa-yellow,#ffd21c);margin-left:6px}
+    #dashboardTabSection .info-box-number{font-size:3.2rem;line-height:1.05;font-weight:950;color:#fff}
+    #dashboardTabSection .info-box-sub{font-size:.8rem;color:var(--orsa-yellow,#ffd21c);font-weight:800}
+    #dashboardTabSection .arrivals-list{margin-top:8px;max-height:112px;overflow-y:auto;pointer-events:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px 12px;padding-right:4px}
+    #dashboardTabSection .arrival-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.055);border:1px solid rgba(170,198,231,.16);font-size:.8rem;font-weight:800;color:#f4f7fc}
+    #dashboardTabSection .arrival-item small{color:#aebfd6;font-weight:700}
+    #dashboardTabSection .arrival-time{padding:2px 9px;border-radius:999px;background:rgba(22,201,139,.16);color:#7df0c3;border:1px solid rgba(22,201,139,.5);font-weight:900}
+    #dashboardTabSection .arrival-time.absent{background:rgba(255,77,94,.18);color:#ffb3bb;border-color:rgba(255,77,94,.5)}
+    #dashboardTabSection .arrival-time.none{background:rgba(255,255,255,.07);color:#b9c8dc;border-color:rgba(170,198,231,.25)}
+    @media(max-width:900px){#dashboardTabSection .info-row{grid-template-columns:1fr}}
+
   </style>
 
   <!-- 1. ANINDA ÇALIŞAN ARAYÜZ & SEKME / MODAL KONTROLÜ -->
@@ -1232,6 +1269,7 @@
       }
       if ($("calendarGrid")) $("calendarGrid").innerHTML = calHtml;
       renderSelectedDayDetail();
+      try { renderTodayArrivals(); } catch (e) {}
     }
 
     window.selectStaffDate = function (iso, staffId = null) {
@@ -1394,7 +1432,31 @@
       return ym === curYM();
     }
 
+    function renderTodayArrivals() {
+      const box = document.getElementById("todayArrivalsList");
+      if (!box) return;
+      const iso = todayIso();
+      const dEl = document.getElementById("arrivalsDate");
+      if (dEl) dEl.textContent = "· " + fmt(iso);
+      const recMap = (typeof attendanceMap !== "undefined" && attendanceMap[iso]) || {};
+      const list = (typeof staffList !== "undefined" ? staffList : []).map(s => {
+        const r = recMap[s.id];
+        return { s, r, t: r && r.status === "geldi" ? (r.time || "08:30") : null };
+      });
+      if (!list.length) { box.innerHTML = `<div class="arrival-item"><span>Kayıtlı personel yok</span></div>`; return; }
+      const rank = x => x.t ? 0 : (x.r && x.r.status === "gelmedi" ? 1 : 2);
+      list.sort((a, b) => rank(a) - rank(b) || (a.t || "").localeCompare(b.t || ""));
+      box.innerHTML = list.map(x => {
+        const badge = x.t ? `<span class="arrival-time">${esc(x.t)}</span>`
+          : (x.r && x.r.status === "gelmedi" ? `<span class="arrival-time absent">✕ Gelmedi</span>` : `<span class="arrival-time none">-</span>`);
+        return `<div class="arrival-item"><span>${esc((x.s.adSoyad || "").toUpperCase())} <small>${esc((x.s.gorev || "").toUpperCase())}</small></span>${badge}</div>`;
+      }).join("");
+    }
+
     function updateStats() {
+      try { renderTodayArrivals(); } catch (e) {}
+      const onarimDevamEl = document.getElementById("countOnarimDevam");
+      if (onarimDevamEl) onarimDevamEl.textContent = vehicles.filter(v => v.surec === "ONARIM DEVAM EDİYOR").length;
       const currentMonthDeliveredCount = vehicles.filter(isCurrentMonthDelivered).length;
       const counts = {
         countTotal: vehicles.length,
@@ -1942,18 +2004,22 @@
 
     <section id="dashboardTabSection">
       <div class="dashboard-stack">
-        <button type="button" class="repair-summary-box" onclick="window.applyDashboardFilter('GRP_ATOLYE')" aria-label="Atölyede onarım gören araçları görüntüle">
-          <span class="repair-summary-symbol" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 27l3-10a5 5 0 0 1 5-4h16a5 5 0 0 1 5 4l3 10v10h-5v-5H13v5H8z"/><path d="M13 24h22M16 17h16"/><circle cx="15" cy="31" r="2"/><circle cx="33" cy="31" r="2"/></svg></span>
-          <span class="repair-summary-copy">
-            <span class="repair-summary-title">ATÖLYEDE ONARIM GÖREN ARAÇLAR</span>
-            <span class="repair-summary-sub">Onarımı devam eden ve son kontrolde bulunan araçlar</span>
-          </span>
-          <span class="repair-summary-count-wrap">
-            <span class="summary-total-number" id="countTotal">0</span><span class="summary-total-label">TOPLAM ARAÇ</span>
-            <span class="repair-summary-badge" id="countWorkshop">0</span><span class="repair-summary-count-label">AKTİF ARAÇ</span>
-          </span>
-          <span class="repair-summary-action">LİSTEYİ GÖRÜNTÜLE&nbsp; →</span>
-        </button>
+        <div class="info-row">
+          <div class="info-box info-repair" aria-label="Atölyede onarımı devam eden araç sayısı">
+            <div class="info-box-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 27l3-10a5 5 0 0 1 5-4h16a5 5 0 0 1 5 4l3 10v10h-5v-5H13v5H8z"/><path d="M13 24h22M16 17h16"/><circle cx="15" cy="31" r="2"/><circle cx="33" cy="31" r="2"/></svg></div>
+            <div class="info-box-body">
+              <div class="info-box-title">ATÖLYEDE ONARIMI DEVAM EDEN ARAÇ</div>
+              <div class="info-box-number" id="countOnarimDevam">0</div>
+              <div class="info-box-sub">Onarım devam ediyor</div>
+            </div>
+          </div>
+          <div class="info-box info-arrivals" aria-label="Bugün personel giriş saatleri">
+            <div class="info-box-body">
+              <div class="info-box-title">BUGÜN PERSONEL GİRİŞ SAATLERİ <span id="arrivalsDate"></span></div>
+              <div class="arrivals-list" id="todayArrivalsList"></div>
+            </div>
+          </div>
+        </div>
         <div class="dashboard-tiles">
           <div class="module-card tile-current" onclick="window.switchTab('current')">
             <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 28l3-11a5 5 0 0 1 5-4h18a5 5 0 0 1 5 4l3 11v9h-5v-5H12v5H7z"/><path d="M12 24h24M15 17h18"/><circle cx="15" cy="31" r="2.5"/><circle cx="33" cy="31" r="2.5"/></svg></div>
