@@ -1516,6 +1516,36 @@ body{
 @media(max-width:1100px){.status-overview-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.status-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.status-overview-card{min-height:170px;padding:13px}.status-overview-title{font-size:.72rem}.status-overview-foot small{font-size:.48rem}}
 
+
+/* ORSA dashboard final polish: subdued charcoal cards and purpose-built icons */
+#dashboardTabSection .dashboard-tiles > .module-card.tile-current,
+#dashboardTabSection .dashboard-tiles > .module-card.tile-current:hover,
+#dashboardTabSection .dashboard-tiles > .module-card.tile-current:focus-visible{
+ background:linear-gradient(145deg,#292d33 0%,#111419 100%) !important;border-top:3px solid #ffd21c !important;
+}
+#dashboardTabSection .dashboard-tiles > .module-card.tile-staff,
+#dashboardTabSection .dashboard-tiles > .module-card.tile-staff:hover,
+#dashboardTabSection .dashboard-tiles > .module-card.tile-staff:focus-visible{
+ background:linear-gradient(145deg,#343941 0%,#191d23 100%) !important;border-top:3px solid #aeb6c2 !important;
+}
+#dashboardTabSection .dashboard-tiles > .module-card.tile-archive,
+#dashboardTabSection .dashboard-tiles > .module-card.tile-archive:hover,
+#dashboardTabSection .dashboard-tiles > .module-card.tile-archive:focus-visible{
+ background:linear-gradient(145deg,#242830 0%,#0d1015 100%) !important;border-top:3px solid #737d8b !important;
+}
+#dashboardTabSection .module-icon{display:grid;place-items:center;width:54px;height:54px;border-radius:15px;background:rgba(255,210,28,.09) !important;border:1px solid rgba(255,210,28,.22) !important;color:#ffd21c !important;margin-bottom:14px}
+#dashboardTabSection .module-icon svg{width:31px;height:31px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+#dashboardTabSection .tile-visual{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 13px;background:rgba(255,255,255,.055) !important;border:1px solid rgba(255,255,255,.09) !important;color:#e9edf3 !important}
+#dashboardTabSection .tile-visual svg{width:34px;height:30px;flex:0 0 auto;fill:none;stroke:#ffd21c;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+#dashboardTabSection .tile-visual i{width:25px;height:8px;background:#ffd21c !important;border-radius:99px;display:inline-block}
+#dashboardTabSection .tile-visual i:last-child{background:#aeb6c2 !important;opacity:.75}
+#dashboardTabSection .week-visual{display:flex;align-items:center;gap:9px;letter-spacing:0;padding-top:8px}
+#dashboardTabSection .week-visual span{font-size:.78rem;letter-spacing:1px;font-weight:850}
+#dashboardTabSection .archive-visual{gap:10px;letter-spacing:0}
+#dashboardTabSection .archive-visual b{font-size:.65rem;letter-spacing:0;color:#d7dde6}
+#dashboardTabSection .module-arrow{background:#ffd21c !important;color:#15181d !important}
+#dashboardTabSection .module-card:hover{filter:brightness(1.08) !important}
+
 </style>
 
   <!-- 1. ANINDA ÇALIŞAN ARAYÜZ & SEKME / MODAL KONTROLÜ -->
@@ -2433,6 +2463,73 @@ body{
       runRollover(false);
     }, 60000);
   </script>
+
+/* REFERANS TASARIM: siyah/antrasit Renault kurumsal dashboard */
+:root{--orsa-yellow:#ffd21c}
+.topbar{
+ background:linear-gradient(118deg,#080a0e 0%,#15191f 39%,#080a0e 67%,#171b21 100%) !important;
+ position:relative;overflow:hidden;border-bottom:3px solid #ffd21c !important;
+}
+.topbar:after{content:"";position:absolute;top:-35%;bottom:-35%;left:47%;width:110px;transform:skewX(-30deg);background:linear-gradient(90deg,transparent,#252a32 35%,#252a32 65%,transparent);pointer-events:none}
+.topbar:before{content:"";position:absolute;top:-35%;bottom:-35%;left:52%;width:13px;transform:skewX(-30deg);background:#ffd21c;pointer-events:none}
+.topbar>*{position:relative;z-index:1}
+#dashboardTabSection .dashboard-stack{max-width:1520px !important;gap:26px !important;margin:22px auto 34px !important}
+#dashboardTabSection .repair-summary-box,
+#dashboardTabSection .repair-summary-box:hover{
+ min-height:208px !important;padding:28px 34px !important;gap:20px !important;
+ background:linear-gradient(112deg,#191b20 0%,#08090c 58%,#14171c 100%) !important;
+ border:1px solid #454a53 !important;border-left:0 !important;border-radius:20px !important;
+ box-shadow:0 17px 32px rgba(0,0,0,.30) !important;transform:none !important;filter:none !important;
+ position:relative;overflow:hidden;
+}
+#dashboardTabSection .repair-summary-box:after{content:"";position:absolute;top:-35%;bottom:-35%;right:25%;width:180px;transform:skewX(-32deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.045),transparent);pointer-events:none}
+#dashboardTabSection .repair-summary-symbol{width:58px;height:58px;flex-basis:58px;border-radius:16px;background:#292d34 !important;border:1px solid #464c56 !important;color:#fff !important;display:grid;place-items:center;font-size:0;z-index:1}
+#dashboardTabSection .repair-summary-symbol svg{width:38px;height:38px;fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+#dashboardTabSection .repair-summary-copy{z-index:1}
+#dashboardTabSection .repair-summary-title{font-size:clamp(1.2rem,2.1vw,2rem) !important;letter-spacing:.2px !important}
+#dashboardTabSection .repair-summary-sub{font-size:.86rem !important;color:#bfc3ca !important}
+#dashboardTabSection .repair-summary-count-wrap{z-index:1;gap:12px}
+#dashboardTabSection .repair-summary-badge{min-width:64px;height:54px;border-radius:999px !important;background:#ffd21c !important;color:#08090c !important;font-size:1.55rem !important}
+#dashboardTabSection .repair-summary-action{z-index:1;background:#f5f5f5 !important;color:#111318 !important;border:0 !important;border-radius:999px !important;padding:14px 22px !important;font-size:.84rem !important}
+#dashboardTabSection .dashboard-tiles{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:18px !important}
+#dashboardTabSection .dashboard-tiles>.module-card,
+#dashboardTabSection .dashboard-tiles>.module-card.tile-current,
+#dashboardTabSection .dashboard-tiles>.module-card.tile-staff,
+#dashboardTabSection .dashboard-tiles>.module-card.tile-archive,
+#dashboardTabSection .dashboard-tiles>.module-card:hover,
+#dashboardTabSection .dashboard-tiles>.module-card:focus-visible{
+ --tile-accent:#ffd21c !important;min-height:340px !important;padding:24px 26px !important;
+ display:flex !important;flex-direction:column !important;align-items:flex-start !important;justify-content:flex-start !important;gap:0 !important;
+ background:linear-gradient(145deg,#292c32 0%,#111317 56%,#08090c 100%) !important;
+ border:1px solid #444951 !important;border-top:1px solid #555b64 !important;border-radius:20px !important;
+ box-shadow:0 15px 30px rgba(0,0,0,.28) !important;transform:none !important;filter:none !important;
+}
+#dashboardTabSection .dashboard-tiles>.module-card:hover{transform:translateY(-4px) !important;box-shadow:0 20px 34px rgba(0,0,0,.36) !important}
+#dashboardTabSection .dashboard-tiles>.module-card:after{border-color:rgba(255,255,255,.045) !important;right:-22px;top:15px;width:145px;height:175px}
+#dashboardTabSection .module-icon{width:72px !important;height:72px !important;border-radius:18px !important;margin:0 0 17px !important;background:linear-gradient(145deg,#3a3e45,#24272d) !important;border:1px solid #555b64 !important;color:#f8fafc !important;display:grid !important;place-items:center !important}
+#dashboardTabSection .module-icon svg{width:44px !important;height:44px !important;stroke:#f8fafc !important;stroke-width:2.35 !important}
+#dashboardTabSection .module-name{font-size:clamp(.9rem,1.1vw,1.15rem) !important;color:#f7f8fa !important;margin-bottom:9px !important;line-height:1.3}
+#dashboardTabSection .module-desc{font-size:.86rem !important;line-height:1.5 !important;color:#c5c8ce !important;min-height:48px}
+#dashboardTabSection .tile-bottom{margin-top:auto !important;padding-top:20px !important;gap:12px !important;align-items:center !important}
+#dashboardTabSection .tile-visual{min-height:68px !important;min-width:0 !important;padding:10px 15px !important;border-radius:16px !important;background:linear-gradient(145deg,#292d33,#1b1e23) !important;border:1px solid #41464e !important;color:#f8fafc !important}
+#dashboardTabSection .tile-visual svg{stroke:#f8fafc !important;width:46px !important;height:38px !important}
+#dashboardTabSection .tile-visual i{width:42px !important;height:14px !important;background:#ffd21c !important}
+#dashboardTabSection .tile-visual i:last-child{background:#777e88 !important;opacity:1 !important}
+#dashboardTabSection .week-visual{display:flex !important;flex-direction:column !important;align-items:flex-start !important;gap:7px !important}
+#dashboardTabSection .week-days{font-size:.85rem !important;letter-spacing:.2px !important;font-weight:800 !important;color:#f1f2f4 !important;white-space:nowrap}
+#dashboardTabSection .week-bars{display:flex;gap:6px;width:100%}
+#dashboardTabSection .week-bars i{height:6px;flex:1;border-radius:99px;background:#737a84}
+#dashboardTabSection .week-bars i:nth-child(3){background:#ffd21c}
+#dashboardTabSection .archive-visual{min-width:220px !important;gap:14px !important}
+#dashboardTabSection .archive-visual svg{width:76px !important;height:48px !important;stroke:#ffd21c !important;stroke-width:3.2 !important}
+#dashboardTabSection .archive-visual b{display:flex;flex-direction:column;gap:2px;font-weight:500 !important;color:#f8fafc !important;font-size:.9rem !important}
+#dashboardTabSection .archive-visual b strong{font-size:1.05rem !important;color:#fff}
+#dashboardTabSection .archive-visual b small{font-size:.7rem !important;color:#c8cbd1}
+#dashboardTabSection .module-arrow{border-radius:999px !important;padding:13px 21px !important;background:#ffd21c !important;color:#0b0c0f !important;font-size:.95rem !important;font-weight:950 !important}
+#dashboardTabSection .admin-status-card{min-height:78px !important;background:#11151b !important;color:#f8fafc !important}
+@media(max-width:900px){#dashboardTabSection .dashboard-tiles{grid-template-columns:repeat(2,minmax(0,1fr)) !important}#dashboardTabSection .repair-summary-box{flex-wrap:wrap !important;min-height:180px !important}}
+@media(max-width:620px){#dashboardTabSection .dashboard-tiles{grid-template-columns:1fr !important}#dashboardTabSection .dashboard-tiles>.module-card{min-height:300px !important;padding:20px !important}#dashboardTabSection .repair-summary-box{padding:20px !important;gap:12px !important}#dashboardTabSection .repair-summary-count-wrap{margin-left:0 !important}#dashboardTabSection .repair-summary-action{margin-left:auto !important}}
+
 </head>
 <body>
   <div class="container">
@@ -2468,7 +2565,7 @@ body{
     <section id="dashboardTabSection">
       <div class="dashboard-stack">
         <button type="button" class="repair-summary-box" onclick="window.applyDashboardFilter('GRP_ATOLYE')" aria-label="Atölyede onarım gören araçları görüntüle">
-          <span class="repair-summary-symbol" aria-hidden="true">⚒</span>
+          <span class="repair-summary-symbol" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 27l3-10a5 5 0 0 1 5-4h16a5 5 0 0 1 5 4l3 10v10h-5v-5H13v5H8z"/><path d="M13 24h22M16 17h16"/><circle cx="15" cy="31" r="2"/><circle cx="33" cy="31" r="2"/></svg></span>
           <span class="repair-summary-copy">
             <span class="repair-summary-title">ATÖLYEDE ONARIM GÖREN ARAÇLAR</span>
             <span class="repair-summary-sub">Onarımı devam eden ve son kontrolde bulunan araçlar</span>
@@ -2478,24 +2575,24 @@ body{
         </button>
         <div class="dashboard-tiles">
           <div class="module-card tile-current" onclick="window.switchTab('current')">
-            <div class="module-icon">▤</div>
+            <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 28l3-11a5 5 0 0 1 5-4h18a5 5 0 0 1 5 4l3 11v9h-5v-5H12v5H7z"/><path d="M12 24h24M15 17h18"/><circle cx="15" cy="31" r="2.5"/><circle cx="33" cy="31" r="2.5"/></svg></div>
             <div class="module-name">KAPORTA GÜNCEL DURUM LİSTESİ</div>
             <div class="module-desc">HASAR DOSYALARI, ONAY/PARÇA/ONARIM SÜREÇLERİ VE WHATSAPP BİLDİRİMLERİ</div>
-            <div class="tile-bottom"><span class="tile-visual">▣ <i></i><i></i><i></i></span><span class="module-arrow">AÇ&nbsp; →</span></div>
+            <div class="tile-bottom"><span class="tile-visual current-visual"><svg viewBox="0 0 48 32" aria-hidden="true"><path d="M8 20l3-9a4 4 0 0 1 4-3h18a4 4 0 0 1 4 3l3 9v7h-4v-4H12v4H8z"/><path d="M13 17h22M15 11h18M14 22h4m12 0h4"/></svg><i></i><i></i><i></i></span><span class="module-arrow">AÇ&nbsp; →</span></div>
           </div>
 
           <div class="module-card tile-staff" onclick="window.switchTab('staff')">
-            <div class="module-icon">♧</div>
+            <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="19" cy="13" r="7"/><path d="M5 38c0-8 5-13 14-13 5 0 9 2 11 6"/><circle cx="35" cy="33" r="9"/><path d="M35 28v5l4 2"/></svg></div>
             <div class="module-name">PERSONEL İŞE GİRİŞ LİSTESİ &amp; AYLIK TAKVİM</div>
             <div class="module-desc">6 GÜNLÜK GİRİŞ DURUMU, SAAT KAYITLARI VE GÜN BAZLI TAKVİM</div>
-            <div class="tile-bottom"><span class="tile-visual week-visual">Pzt&nbsp; Sal&nbsp; Çar&nbsp; Per&nbsp; Cum&nbsp; Cmt</span><span class="module-arrow">AÇ&nbsp; →</span></div>
+            <div class="tile-bottom"><span class="tile-visual week-visual"><span class="week-days">Pzt&nbsp; Sal&nbsp; Çar&nbsp; Per&nbsp; Cum&nbsp; Cmt</span><span class="week-bars"><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span class="module-arrow">AÇ&nbsp; →</span></div>
           </div>
 
           <div class="module-card tile-archive" onclick="window.switchTab('archive')">
-            <div class="module-icon">▣</div>
+            <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="7" y="10" width="34" height="31" rx="4"/><path d="M15 6v9M33 6v9M7 19h34M15 26h3m7 0h3m-13 7h3m7 0h3"/></svg></div>
             <div class="module-name">GEÇMİŞ AYLAR ARŞİVİ</div>
             <div class="module-desc">ÖNCEKİ AYLARDA TESLİM EDİLEN ARAÇ KAYITLARI VE ARAMA</div>
-            <div class="tile-bottom"><span class="tile-visual archive-visual">▮▮▮▮▮ <b>GEÇMİŞ KAYITLAR</b></span><span class="module-arrow">AÇ&nbsp; →</span></div>
+            <div class="tile-bottom"><span class="tile-visual archive-visual"><svg viewBox="0 0 44 34" aria-hidden="true"><path d="M4 29V18h6v11M15 29V10h6v19M26 29V4h6v25M37 29V14h4v15"/></svg><b><strong>2026</strong><small>ARŞİV KAYITLARI</small></b></span><span class="module-arrow">AÇ&nbsp; →</span></div>
           </div>
         </div>
 
