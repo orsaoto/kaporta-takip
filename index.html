@@ -1614,6 +1614,101 @@ body{
 #dashboardTabSection .admin-status-card{min-height:78px !important;background:#11151b !important;color:#f8fafc !important}
 @media(max-width:900px){#dashboardTabSection .dashboard-tiles{grid-template-columns:repeat(2,minmax(0,1fr)) !important}#dashboardTabSection .repair-summary-box{flex-wrap:wrap !important;min-height:180px !important}}
 @media(max-width:620px){#dashboardTabSection .dashboard-tiles{grid-template-columns:1fr !important}#dashboardTabSection .dashboard-tiles>.module-card{min-height:300px !important;padding:20px !important}#dashboardTabSection .repair-summary-box{padding:20px !important;gap:12px !important}#dashboardTabSection .repair-summary-count-wrap{margin-left:0 !important}#dashboardTabSection .repair-summary-action{margin-left:auto !important}}
+
+
+/* ATOLYE KARTI - kullanicinin ikinci referansindaki kompakt yerlesim */
+#dashboardTabSection .dashboard-stack{gap:22px !important}
+#dashboardTabSection .repair-summary-box,
+#dashboardTabSection .repair-summary-box:hover{
+  width:80% !important;
+  max-width:1200px !important;
+  min-height:138px !important;
+  height:138px !important;
+  margin:8px auto 0 !important;
+  padding:0 !important;
+  display:block !important;
+  position:relative !important;
+  overflow:hidden !important;
+  text-align:left !important;
+  background:linear-gradient(112deg,#191b20 0%,#08090c 58%,#14171c 100%) !important;
+  border:1px solid #454a53 !important;
+  border-radius:17px !important;
+  box-shadow:0 12px 24px rgba(0,0,0,.24) !important;
+  transform:none !important;
+  filter:none !important;
+}
+#dashboardTabSection .repair-summary-box:after{
+  content:"" !important;
+  position:absolute !important;
+  top:-45% !important; bottom:-45% !important; right:24% !important;
+  width:145px !important;
+  transform:skewX(-32deg) !important;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.045),transparent) !important;
+  pointer-events:none !important;
+}
+#dashboardTabSection .repair-summary-symbol{
+  position:absolute !important;
+  left:22px !important; top:23px !important;
+  width:40px !important; height:40px !important; flex:none !important;
+  border-radius:11px !important;
+  background:linear-gradient(145deg,#292d34,#1d2026) !important;
+  border:1px solid #464c56 !important;
+  color:#fff !important;
+  z-index:2 !important;
+}
+#dashboardTabSection .repair-summary-symbol svg{width:27px !important;height:27px !important;stroke:#f8fafc !important;stroke-width:2.4 !important}
+#dashboardTabSection .repair-summary-copy{
+  position:absolute !important;
+  top:28px !important; right:22px !important;
+  left: auto !important;
+  display:block !important;
+  text-align:right !important;
+  z-index:2 !important;
+}
+#dashboardTabSection .repair-summary-title{
+  display:block !important;
+  font-size:clamp(1rem,1.65vw,1.45rem) !important;
+  line-height:1.2 !important;
+  letter-spacing:.1px !important;
+  white-space:nowrap !important;
+  color:#f8fafc !important;
+}
+#dashboardTabSection .repair-summary-sub{display:none !important}
+#dashboardTabSection .repair-summary-count-wrap{
+  position:absolute !important;
+  left:47% !important; bottom:19px !important;
+  margin:0 !important;
+  display:flex !important; align-items:center !important; gap:8px !important;
+  z-index:2 !important;
+}
+#dashboardTabSection .repair-summary-badge{
+  min-width:42px !important; width:42px !important; height:38px !important;
+  padding:0 !important; border-radius:999px !important;
+  background:#ffd21c !important; color:#111318 !important;
+  font-size:1.05rem !important; box-shadow:none !important;
+}
+#dashboardTabSection .repair-summary-count-label{font-size:.48rem !important;letter-spacing:.45px !important;color:#d9dce1 !important;white-space:nowrap !important}
+#dashboardTabSection .repair-summary-action{
+  position:absolute !important;
+  right:22px !important; bottom:20px !important;
+  width:39% !important; min-height:31px !important;
+  margin:0 !important; padding:9px 14px !important;
+  display:flex !important; align-items:center !important;
+  background:#f5f5f5 !important; color:#111318 !important;
+  border:0 !important; border-radius:999px !important;
+  font-size:.62rem !important; font-weight:950 !important;
+  white-space:nowrap !important; z-index:2 !important;
+}
+@media(max-width:700px){
+ #dashboardTabSection .repair-summary-box,
+ #dashboardTabSection .repair-summary-box:hover{width:94% !important;height:150px !important;min-height:150px !important}
+ #dashboardTabSection .repair-summary-copy{top:24px !important;right:14px !important;left:66px !important;text-align:right !important}
+ #dashboardTabSection .repair-summary-title{font-size:.9rem !important;white-space:normal !important}
+ #dashboardTabSection .repair-summary-symbol{left:14px !important;top:20px !important;width:38px !important;height:38px !important}
+ #dashboardTabSection .repair-summary-count-wrap{left:14px !important;bottom:18px !important}
+ #dashboardTabSection .repair-summary-action{right:14px !important;bottom:18px !important;width:52% !important;padding:9px 11px !important;font-size:.58rem !important}
+}
+
   </style>
 
   <!-- 1. ANINDA ÇALIŞAN ARAYÜZ & SEKME / MODAL KONTROLÜ -->
