@@ -1540,7 +1540,7 @@
       return days;
     }
 
-    // Okul günleri her hafta otomatik uygulanır; manuel yoklama kaydı varsa o kayıt önceliklidir.
+    // Sabit okul günleri her hafta otomatik uygulanır ve manuel yoklama kayıtlarından önceliklidir.
     const APPRENTICE_SCHOOL_DAYS = {
       "TOLGA": 3, // Çarşamba
       "EMİR": 4,  // Perşembe
@@ -1658,15 +1658,15 @@
             const dateObj = parseIso(dIso);
             const dayName = weekdayNames[(dateObj.getDay() + 6) % 7];
             let statusHtml = `<span class="week-day-empty">-</span>`;
-            if (rec && rec.status === "geldi") {
+            if (getApprenticeSchoolDay(s, dIso)) {
+              statusHtml = `<span class="week-day-school-pill">🎓 OKUL</span>`;
+            } else if (rec && rec.status === "geldi") {
               statusHtml = `
                 <span class="week-day-mark mark-ok">✓</span>
                 <span class="week-day-time-pill" title="Saati değiştirmek için çift tıklayın" onclick="event.stopPropagation()" ondblclick="window.editAttendanceTime(event,'${s.id}','${dIso}')">${esc(rec.time || "08:30")}</span>
               `;
             } else if (rec && rec.status === "gelmedi") {
               statusHtml = `<span class="week-day-mark mark-no">✕</span>`;
-            } else if (getApprenticeSchoolDay(s, dIso)) {
-              statusHtml = `<span class="week-day-school-pill">🎓 OKUL</span>`;
             }
             return `
               <div class="week-day-box ${isTarget}" role="button" tabindex="0" aria-pressed="${dIso === targetDate}" title="${fmt(dIso)} — işlem yapmak için tıklayın" onclick="window.selectStaffDate('${dIso}','${s.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.selectStaffDate('${dIso}','${s.id}')}" >
@@ -1678,8 +1678,9 @@
           }).join("");
 
           const isSelectedStaff = selectedAttendanceStaffId === s.id;
+          const isSchoolTarget = getApprenticeSchoolDay(s, targetDate);
           const selectedDateLabel = fmt(targetDate);
-          const actionDisabled = isSelectedStaff ? "" : "disabled";
+          const actionDisabled = isSelectedStaff && !isSchoolTarget ? "" : "disabled";
           return `
             <div class="staff-card ${isSelectedStaff ? "attendance-person-selected" : ""}">
               <div class="staff-card-main">
@@ -1691,7 +1692,7 @@
               </div>
               <div class="staff-admin-bar admin-only">
                 <div class="att-actions-wrap">
-                  <span class="att-selection-hint ${isSelectedStaff ? "is-selected" : ""}">${isSelectedStaff ? `Seçili personel · ${selectedDateLabel}` : "Yoklama için bu personelin gün kutusunu seçin"}</span>
+                  <span class="att-selection-hint ${isSelectedStaff ? "is-selected" : ""}">${isSchoolTarget ? `🎓 Okul günü · ${selectedDateLabel} — yoklama kapalı` : (isSelectedStaff ? `Seçili personel · ${selectedDateLabel}` : "Yoklama için bu personelin gün kutusunu seçin")}</span>
                   <div class="att-btns">
                     <button type="button" class="btn-att-now" ${actionDisabled} onclick="window.markAttendance('${s.id}','now')" title="Seçilen güne mevcut saati kaydet">🕒 İşe Geldi</button>
                     <button type="button" class="btn-att-ontime" ${actionDisabled} onclick="window.markAttendance('${s.id}','ontime')" title="Seçilen güne 08:30 kaydet">⏱ Zamanında Geldi (08:30)</button>
@@ -1776,12 +1777,12 @@
       detailBox.innerHTML = `<div class="detail-stack">` + staffList.map(s => {
         const r = recMap[s.id];
         let badgeHtml = `<span class="badge-none">Kayıt Yok</span>`;
-        if (r && r.status === "geldi") {
+        if (getApprenticeSchoolDay(s, selectedCalendarDate)) {
+          badgeHtml = `<span class="badge-school">🎓 OKUL</span>`;
+        } else if (r && r.status === "geldi") {
           badgeHtml = `<span class="badge-time">✓ Geldi • ${esc(r.time || "08:30")}</span>`;
         } else if (r && r.status === "gelmedi") {
           badgeHtml = `<span class="badge-absent">✕ Gelmedi</span>`;
-        } else if (getApprenticeSchoolDay(s, selectedCalendarDate)) {
-          badgeHtml = `<span class="badge-school">🎓 Okulda</span>`;
         }
         return `
           <div class="detail-item">
@@ -1909,15 +1910,16 @@
       const recMap = (typeof attendanceMap !== "undefined" && attendanceMap[iso]) || {};
       const list = (typeof staffList !== "undefined" ? staffList : []).map(s => {
         const r = recMap[s.id];
-        return { s, r, t: r && r.status === "geldi" ? (r.time || "08:30") : null, school: !r && getApprenticeSchoolDay(s, iso) };
+        const school = getApprenticeSchoolDay(s, iso);
+        return { s, r, school, t: !school && r && r.status === "geldi" ? (r.time || "08:30") : null };
       });
       if (!list.length) { box.innerHTML = `<div class="arrival-item"><span>Kayıtlı personel yok</span></div>`; return; }
-      const rank = x => x.t ? 0 : (x.r && x.r.status === "gelmedi" ? 1 : 2);
+      const rank = x => x.school ? 0 : (x.t ? 1 : (x.r && x.r.status === "gelmedi" ? 2 : 3));
       list.sort((a, b) => rank(a) - rank(b) || (a.t || "").localeCompare(b.t || ""));
       const item = x => {
-        const badge = x.t ? `<span class="arrival-time">${esc(x.t)}</span>`
-          : (x.r && x.r.status === "gelmedi" ? `<span class="arrival-time absent">✕ Gelmedi</span>`
-          : (x.school ? `<span class="arrival-time school">🎓 Okulda</span>` : `<span class="arrival-time none">-</span>`));
+        const badge = x.school ? `<span class="arrival-time school">🎓 OKUL</span>`
+          : (x.t ? `<span class="arrival-time">${esc(x.t)}</span>`
+          : (x.r && x.r.status === "gelmedi" ? `<span class="arrival-time absent">✕ Gelmedi</span>` : `<span class="arrival-time none">-</span>`));
         return `<div class="arrival-item"><span>${esc((x.s.adSoyad || "").toUpperCase())} <small>${esc((x.s.gorev || "").toUpperCase())}</small></span>${badge}</div>`;
       };
       const isApprentice = x => /[ÇC]IRAK/.test((x.s.gorev || "").toLocaleUpperCase("tr-TR"));
@@ -2337,6 +2339,11 @@
       }
       const targetDate = $("attTargetDate")?.value || todayIso();
       const attendanceDate = parseIso(targetDate);
+      const selectedStaff = staffList.find(staff => staff.id === staffId);
+      if (getApprenticeSchoolDay(selectedStaff, targetDate)) {
+        alert("Bu personel bugün okulda. Okul günlerinde yoklama kaydı oluşturulamaz.");
+        return;
+      }
       if (attendanceDate && attendanceDate.getDay() === 0) {
         alert("Pazar günü tatildir. Yoklama yalnızca Pazartesi-Cumartesi arasında yapılabilir.");
         return;
