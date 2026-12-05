@@ -1549,9 +1549,11 @@
     function getApprenticeSchoolDay(staff, isoDate) {
       if (!staff || !isoDate) return false;
       const name = (staff.adSoyad || "").trim().toLocaleUpperCase("tr-TR");
+      const firstName = name.split(/\s+/)[0];
       const role = (staff.gorev || "").toLocaleUpperCase("tr-TR");
       if (!role.includes("ÇIRAK")) return false;
-      const expectedDay = APPRENTICE_SCHOOL_DAYS[name];
+      // Personel kaydında soyadı da bulunabilir; okul günü ilk ada göre belirlenir.
+      const expectedDay = APPRENTICE_SCHOOL_DAYS[firstName];
       if (expectedDay === undefined) return false;
       const date = parseIso(isoDate);
       return !!date && date.getDay() === expectedDay;
