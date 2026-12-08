@@ -2871,7 +2871,7 @@
 </script>
 
 <script>
-  // Günlük personel raporu: bugünün yoklama verilerini açıklayıcı WhatsApp metnine dönüştürür.
+  // Günlük personel raporu: yalnızca bugünün yoklama kayıtlarını WhatsApp metnine dönüştürür.
   window.sendDailyStaffReport = function () {
     const button = document.getElementById('sendDailyStaffBtn');
     if (typeof isAdmin !== 'undefined' && !isAdmin) {
@@ -2887,9 +2887,8 @@
     const reportDate = todayIso();
     const dateObj = parseIso(reportDate);
     const dateLabel = dateObj.toLocaleDateString('tr-TR', {
-      weekday: 'long', day: '2-digit', month: 'long', year: 'numeric'
+      day: '2-digit', month: '2-digit', year: 'numeric'
     });
-    const generatedAt = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
     const dayRecords = attendanceMap[reportDate] || {};
 
     const rows = staffList.map(person => {
@@ -2911,66 +2910,52 @@
     const groups = {
       present: rows.filter(row => row.kind === 'present').sort((a, b) => a.time.localeCompare(b.time)),
       absent: rows.filter(row => row.kind === 'absent'),
-      school: rows.filter(row => row.kind === 'school'),
-      pending: rows.filter(row => row.kind === 'pending')
+      school: rows.filter(row => row.kind === 'school')
     };
     const total = rows.length;
     const line = '━━━━━━━━━━━━━━━━━━';
-    const personLine = (row, icon, detail) => `${icon} *${row.name}* (${row.role})\n   ${detail}`;
-    const section = (title, icon, items, detailFn, emptyText) => {
-      const body = items.length
-        ? items.map(row => personLine(row, icon, detailFn(row))).join('\n\n')
-        : emptyText;
-      return `${title}\n${line}\n${body}`;
-    };
+    const personName = row => `*${row.name} (${row.role})*`;
+    const presentList = groups.present.length
+      ? groups.present.map(row => `${personName(row)}\nİşe geldi\nGiriş saati: *${row.time}*`).join('\n\n')
+      : 'Bugün işe gelen personel bulunmuyor.';
+    const absentList = groups.absent.length
+      ? groups.absent.map(row => `${personName(row)}\nİşe gelmedi`).join('\n\n')
+      : 'Gelmeyen personel bulunmuyor.';
+    const schoolList = groups.school.length
+      ? groups.school.map(row => `${personName(row)}\nOkulda`).join('\n\n')
+      : 'Okulda olan personel bulunmuyor.';
 
     const message = [
-      '🏢 *ORSA OTO | GÜNLÜK PERSONEL RAPORU*',
+      '*ORSA OTO | GÜNLÜK PERSONEL RAPORU*',
+      `*Tarih:* ${dateLabel}`,
       line,
-      `📅 *Tarih:* ${dateLabel}`,
-      `🕘 *Rapor saati:* ${generatedAt}`,
-      `📍 *Rapor kapsamı:* Yalnızca bugünün personel durumu`,
-      '',
-      '📊 *GÜNLÜK DURUM ÖZETİ*',
+      '*GÜNLÜK DURUM ÖZETİ*',
+      `Toplam personel: *${total}*`,
+      `İşe gelen: *${groups.present.length}*`,
+      `Gelmeyen: *${groups.absent.length}*`,
+      `Okulda: *${groups.school.length}*`,
       line,
-      `👥 Toplam personel: *${total}*`,
-      `🟢 İşe gelen: *${groups.present.length}*`,
-      `🔴 İşe gelmeyen: *${groups.absent.length}*`,
-      `🏫 Okulda: *${groups.school.length}*`,
-      `⏳ Durumu işaretlenmeyen: *${groups.pending.length}*`,
-      '',
-      section('🟢 *İŞE GELEN PERSONEL*', '👤', groups.present,
-        row => `🕗 Giriş saati: *${row.time}*\n   ✅ Durum: İş başında`, '   — Bugün işe gelen personel kaydı yok.'),
-      '',
-      section('🔴 *İŞE GELMEYEN PERSONEL*', '👤', groups.absent,
-        () => '❌ Durum: İşe gelmedi olarak işaretlendi', '   — Gelmedi olarak işaretlenen personel yok.'),
-      '',
-      section('🏫 *OKULDA OLAN ÇIRAKLAR*', '🎓', groups.school,
-        () => '📚 Durum: Okul günü', '   — Bugün okulda olan çırak bulunmuyor.'),
-      '',
-      section('⏳ *HENÜZ DURUMU İŞARETLENMEYENLER*', '⌛', groups.pending,
-        () => '⚠️ Durum: Yoklama kaydı henüz girilmedi', '   — İşaretlenmemiş personel yok.'),
-      '',
+      '*İŞE GELEN PERSONEL*',
+      presentList,
       line,
-      '📌 *Bilgilendirme:* Giriş saatleri personel takip sistemindeki kayıtlardan alınmıştır. Henüz işaretlenmeyen personel, gelmedi olarak değerlendirilmemiştir.',
-      '',
-      '🏢 *ORSA OTO*',
-      '⚙️ Günlük Personel Takip Sistemi',
-      line
+      '*GELMEYEN PERSONEL*',
+      absentList,
+      line,
+      '*OKULDA OLAN PERSONEL*',
+      schoolList,
+      line,
+      '*ORSA OTO*'
     ].join('\n');
 
     const phone = '905428040403';
     const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
     if (button) {
       button.disabled = true;
-      button.textContent = '⏳ WhatsApp açılıyor...';
+      button.textContent = 'WhatsApp açılıyor...';
     }
     try {
       const whatsappWindow = window.open(whatsappUrl, '_blank');
-      if (!whatsappWindow) {
-        // Açılır pencere engellenirse aynı sekmede WhatsApp bağlantısını aç.
-        window.location.href = whatsappUrl;
-      }
+      if (!whatsappWindow) window.location.href = whatsappUrl;
     } catch (error) {
       console.error('Günlük personel raporu WhatsApp bağlantısı:', error);
       alert('WhatsApp açılamadı. Lütfen tekrar deneyin.');
