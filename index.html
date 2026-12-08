@@ -2871,9 +2871,10 @@
 </script>
 
 <script>
-  // Günlük personel raporu: yalnızca bugünün yoklama kayıtlarını WhatsApp metnine dönüştürür.
+  // Günlük personel raporu: WhatsApp için UTF-8 düz metin üretir.
   window.sendDailyStaffReport = function () {
     const button = document.getElementById('sendDailyStaffBtn');
+
     if (typeof isAdmin !== 'undefined' && !isAdmin) {
       alert('Bu raporu göndermek için yönetici girişi yapmalısınız.');
       return;
@@ -2883,7 +2884,25 @@
       return;
     }
 
-    // Tarih seçicisinden bağımsız olarak yalnızca bugünün kayıtları kullanılır.
+    // Veritabanında HTML entity olarak kayıtlı olabilecek Türkçe karakterleri düz metne çevir.
+    const decodeReportText = value => {
+      const input = String(value == null ? '' : value);
+      const decoder = document.createElement('textarea');
+      decoder.innerHTML = input;
+      return decoder.value
+        .replace(/<[^>]*>/g, '')
+        .replace(/&nbsp;/gi, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    };
+
+    // Personel alanlarında kalmış eski biçimlendirme işaretlerini temizle.
+    const cleanField = value => decodeReportText(value)
+      .replace(/\\\*/g, '')
+      .replace(/\*/g, '')
+      .replace(/\\/g, '')
+      .trim();
+
     const reportDate = todayIso();
     const dateObj = parseIso(reportDate);
     const dateLabel = dateObj.toLocaleDateString('tr-TR', {
@@ -2893,13 +2912,15 @@
 
     const rows = staffList.map(person => {
       const record = dayRecords[person.id];
-      const name = (person.adSoyad || 'İsimsiz personel').trim();
-      const role = (person.gorev || 'Görev belirtilmemiş').trim();
-      if (typeof getApprenticeSchoolDay === 'function' && getApprenticeSchoolDay(person, reportDate)) {
+      const name = cleanField(person.adSoyad || 'İsimsiz personel');
+      const role = cleanField(person.gorev || 'Görev belirtilmemiş');
+
+      if (typeof getApprenticeSchoolDay === 'function' &&
+          getApprenticeSchoolDay(person, reportDate)) {
         return { name, role, time: '', kind: 'school' };
       }
       if (record && record.status === 'geldi') {
-        return { name, role, time: record.time || '08:30', kind: 'present' };
+        return { name, role, time: cleanField(record.time || '08:30'), kind: 'present' };
       }
       if (record && record.status === 'gelmedi') {
         return { name, role, time: '', kind: 'absent' };
@@ -2908,51 +2929,66 @@
     });
 
     const groups = {
-      present: rows.filter(row => row.kind === 'present').sort((a, b) => a.time.localeCompare(b.time)),
+      present: rows.filter(row => row.kind === 'present')
+        .sort((a, b) => a.time.localeCompare(b.time)),
       absent: rows.filter(row => row.kind === 'absent'),
       school: rows.filter(row => row.kind === 'school')
     };
+
     const total = rows.length;
-    const line = '━━━━━━━━━━━━━━━━━━';
-    const personName = row => `*${row.name} (${row.role})*`;
+    const separator = '━━━━━━━━━━━━━━━━━━';
+    const boldName = row => `*${row.name} (${row.role})*`;
+
     const presentList = groups.present.length
-      ? groups.present.map(row => `${personName(row)}\nİşe geldi\nGiriş saati: *${row.time}*`).join('\n\n')
+      ? groups.present.map(row =>
+          `${boldName(row)}\nİşe geldi\nGiriş saati: ${row.time}`
+        ).join('\n\n')
       : 'Bugün işe gelen personel bulunmuyor.';
+
     const absentList = groups.absent.length
-      ? groups.absent.map(row => `${personName(row)}\nİşe gelmedi`).join('\n\n')
+      ? groups.absent.map(row =>
+          `${boldName(row)}\nİşe gelmedi`
+        ).join('\n\n')
       : 'Gelmeyen personel bulunmuyor.';
+
     const schoolList = groups.school.length
-      ? groups.school.map(row => `${personName(row)}\nOkulda`).join('\n\n')
+      ? groups.school.map(row =>
+          `${boldName(row)}\nOkulda`
+        ).join('\n\n')
       : 'Okulda olan personel bulunmuyor.';
 
+    // Bu dizi doğrudan Unicode metin üretir; HTML escape/encode uygulanmaz.
     const message = [
       '*ORSA OTO | GÜNLÜK PERSONEL RAPORU*',
       `*Tarih:* ${dateLabel}`,
-      line,
+      separator,
       '*GÜNLÜK DURUM ÖZETİ*',
-      `Toplam personel: *${total}*`,
-      `İşe gelen: *${groups.present.length}*`,
-      `Gelmeyen: *${groups.absent.length}*`,
-      `Okulda: *${groups.school.length}*`,
-      line,
+      `Toplam personel: ${total}`,
+      `İşe gelen: ${groups.present.length}`,
+      `Gelmeyen: ${groups.absent.length}`,
+      `Okulda: ${groups.school.length}`,
+      separator,
       '*İŞE GELEN PERSONEL*',
       presentList,
-      line,
+      separator,
       '*GELMEYEN PERSONEL*',
       absentList,
-      line,
+      separator,
       '*OKULDA OLAN PERSONEL*',
       schoolList,
-      line,
+      separator,
       '*ORSA OTO*'
     ].join('\n');
 
     const phone = '905428040403';
-    const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+    // Metin yalnızca burada, bir kez URL-encode edilir.
+    const whatsappUrl = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(message);
+
     if (button) {
       button.disabled = true;
       button.textContent = 'WhatsApp açılıyor...';
     }
+
     try {
       const whatsappWindow = window.open(whatsappUrl, '_blank');
       if (!whatsappWindow) window.location.href = whatsappUrl;
