@@ -2871,8 +2871,8 @@
 </script>
 
 <script>
-  // Günlük personel raporu: yalnızca bugünün yoklama durumunu görsel olarak hazırlar.
-  window.sendDailyStaffReport = async function () {
+  // Günlük personel raporu: bugünün yoklama verilerini açıklayıcı WhatsApp metnine dönüştürür.
+  window.sendDailyStaffReport = function () {
     const button = document.getElementById('sendDailyStaffBtn');
     if (typeof isAdmin !== 'undefined' && !isAdmin) {
       alert('Bu raporu göndermek için yönetici girişi yapmalısınız.');
@@ -2883,115 +2883,104 @@
       return;
     }
 
-    const reportDate = todayIso(); // Tarih seçicisinden bağımsız: daima bugünün durumu.
-    const dateLabel = new Date().toLocaleDateString('tr-TR', {
+    // Tarih seçicisinden bağımsız olarak yalnızca bugünün kayıtları kullanılır.
+    const reportDate = todayIso();
+    const dateObj = parseIso(reportDate);
+    const dateLabel = dateObj.toLocaleDateString('tr-TR', {
       weekday: 'long', day: '2-digit', month: 'long', year: 'numeric'
     });
-    const generatedAt = new Date().toLocaleTimeString('tr-TR', {hour:'2-digit', minute:'2-digit'});
+    const generatedAt = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+    const dayRecords = attendanceMap[reportDate] || {};
+
     const rows = staffList.map(person => {
-      const record = (attendanceMap[reportDate] || {})[person.id];
+      const record = dayRecords[person.id];
+      const name = (person.adSoyad || 'İsimsiz personel').trim();
+      const role = (person.gorev || 'Görev belirtilmemiş').trim();
       if (typeof getApprenticeSchoolDay === 'function' && getApprenticeSchoolDay(person, reportDate)) {
-        return { name: person.adSoyad || 'İsimsiz personel', role: person.gorev || '', status: 'OKULDA', time: '', kind: 'school' };
+        return { name, role, time: '', kind: 'school' };
       }
       if (record && record.status === 'geldi') {
-        return { name: person.adSoyad || 'İsimsiz personel', role: person.gorev || '', status: 'İŞE GELDİ', time: record.time || '08:30', kind: 'present' };
+        return { name, role, time: record.time || '08:30', kind: 'present' };
       }
       if (record && record.status === 'gelmedi') {
-        return { name: person.adSoyad || 'İsimsiz personel', role: person.gorev || '', status: 'GELMEDİ', time: '', kind: 'absent' };
+        return { name, role, time: '', kind: 'absent' };
       }
-      return { name: person.adSoyad || 'İsimsiz personel', role: person.gorev || '', status: 'İŞARETLENMEDİ', time: '', kind: 'pending' };
+      return { name, role, time: '', kind: 'pending' };
     });
 
-    const width = 1200;
-    const rowHeight = 76;
-    const height = 300 + rows.length * rowHeight + 95;
-    const canvas = document.createElement('canvas');
-    canvas.width = width;
-    canvas.height = height;
-    const ctx = canvas.getContext('2d');
-
-    // Rapor zemini ve ORSA OTO başlığı
-    ctx.fillStyle = '#f1f4f8'; ctx.fillRect(0, 0, width, height);
-    ctx.fillStyle = '#172338'; ctx.fillRect(0, 0, width, 190);
-    ctx.fillStyle = '#ffd21c'; ctx.fillRect(0, 184, width, 6);
-    ctx.fillStyle = '#ffffff'; ctx.font = '900 43px Segoe UI, Arial';
-    ctx.fillText('ORSA OTO', 58, 76);
-    ctx.font = '700 24px Segoe UI, Arial';
-    ctx.fillStyle = '#dbe5f2'; ctx.fillText('GÜNLÜK PERSONEL DURUM RAPORU', 60, 122);
-    ctx.font = '600 21px Segoe UI, Arial'; ctx.fillStyle = '#ffffff';
-    ctx.fillText(dateLabel.toLocaleUpperCase('tr-TR'), 60, 160);
-    ctx.textAlign = 'right'; ctx.font = '600 18px Segoe UI, Arial';
-    ctx.fillStyle = '#dbe5f2'; ctx.fillText('Rapor saati: ' + generatedAt, width - 58, 160); ctx.textAlign = 'left';
-
-    const counts = {
-      present: rows.filter(r => r.kind === 'present').length,
-      absent: rows.filter(r => r.kind === 'absent').length,
-      school: rows.filter(r => r.kind === 'school').length,
-      pending: rows.filter(r => r.kind === 'pending').length
+    const groups = {
+      present: rows.filter(row => row.kind === 'present').sort((a, b) => a.time.localeCompare(b.time)),
+      absent: rows.filter(row => row.kind === 'absent'),
+      school: rows.filter(row => row.kind === 'school'),
+      pending: rows.filter(row => row.kind === 'pending')
     };
-    const summary = [
-      {label:'İŞE GELDİ', value:counts.present, color:'#15803d'},
-      {label:'GELMEDİ', value:counts.absent, color:'#dc2626'},
-      {label:'OKULDA', value:counts.school, color:'#a16207'},
-      {label:'İŞARETLENMEDİ', value:counts.pending, color:'#64748b'}
-    ];
-    const gap = 16, cardW = (width - 116 - gap * 3) / 4;
-    summary.forEach((item, i) => {
-      const x = 58 + i * (cardW + gap), y = 218;
-      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(x, y, cardW, 82, 13); ctx.fill();
-      ctx.fillStyle = item.color; ctx.font = '900 32px Segoe UI, Arial'; ctx.fillText(String(item.value), x + 20, y + 42);
-      ctx.fillStyle = '#475569'; ctx.font = '800 15px Segoe UI, Arial'; ctx.fillText(item.label, x + 20, y + 66);
-    });
+    const total = rows.length;
+    const line = '━━━━━━━━━━━━━━━━━━';
+    const personLine = (row, icon, detail) => `${icon} *${row.name}* (${row.role})\n   ${detail}`;
+    const section = (title, icon, items, detailFn, emptyText) => {
+      const body = items.length
+        ? items.map(row => personLine(row, icon, detailFn(row))).join('\n\n')
+        : emptyText;
+      return `${title}\n${line}\n${body}`;
+    };
 
-    let y = 326;
-    ctx.fillStyle = '#172338'; ctx.font = '900 19px Segoe UI, Arial';
-    ctx.fillText('PERSONEL LİSTESİ', 60, y);
-    y += 22;
-    rows.forEach((row, index) => {
-      const top = y + index * rowHeight;
-      ctx.fillStyle = index % 2 ? '#ffffff' : '#f8fafc';
-      ctx.beginPath(); ctx.roundRect(58, top, width - 116, 64, 10); ctx.fill();
-      ctx.fillStyle = '#172338'; ctx.font = '800 21px Segoe UI, Arial';
-      ctx.fillText(row.name, 80, top + 27);
-      ctx.fillStyle = '#64748b'; ctx.font = '600 15px Segoe UI, Arial';
-      ctx.fillText(row.role.toLocaleUpperCase('tr-TR'), 80, top + 49);
-      const statusColor = row.kind === 'present' ? '#15803d' : row.kind === 'absent' ? '#dc2626' : row.kind === 'school' ? '#a16207' : '#64748b';
-      ctx.textAlign = 'right'; ctx.fillStyle = statusColor; ctx.font = '900 18px Segoe UI, Arial';
-      ctx.fillText(row.status, width - 175, top + 29);
-      ctx.fillStyle = '#334155'; ctx.font = '700 17px Segoe UI, Arial';
-      ctx.fillText(row.time || '', width - 82, top + 29); ctx.textAlign = 'left';
-    });
-    const footerY = y + rows.length * rowHeight + 26;
-    ctx.fillStyle = '#64748b'; ctx.font = '600 15px Segoe UI, Arial';
-    ctx.fillText('Bu rapor yalnızca ' + dateLabel + ' tarihli günlük personel durumunu içerir.', 60, footerY);
+    const message = [
+      '🏢 *ORSA OTO | GÜNLÜK PERSONEL RAPORU*',
+      line,
+      `📅 *Tarih:* ${dateLabel}`,
+      `🕘 *Rapor saati:* ${generatedAt}`,
+      `📍 *Rapor kapsamı:* Yalnızca bugünün personel durumu`,
+      '',
+      '📊 *GÜNLÜK DURUM ÖZETİ*',
+      line,
+      `👥 Toplam personel: *${total}*`,
+      `🟢 İşe gelen: *${groups.present.length}*`,
+      `🔴 İşe gelmeyen: *${groups.absent.length}*`,
+      `🏫 Okulda: *${groups.school.length}*`,
+      `⏳ Durumu işaretlenmeyen: *${groups.pending.length}*`,
+      '',
+      section('🟢 *İŞE GELEN PERSONEL*', '👤', groups.present,
+        row => `🕗 Giriş saati: *${row.time}*\n   ✅ Durum: İş başında`, '   — Bugün işe gelen personel kaydı yok.'),
+      '',
+      section('🔴 *İŞE GELMEYEN PERSONEL*', '👤', groups.absent,
+        () => '❌ Durum: İşe gelmedi olarak işaretlendi', '   — Gelmedi olarak işaretlenen personel yok.'),
+      '',
+      section('🏫 *OKULDA OLAN ÇIRAKLAR*', '🎓', groups.school,
+        () => '📚 Durum: Okul günü', '   — Bugün okulda olan çırak bulunmuyor.'),
+      '',
+      section('⏳ *HENÜZ DURUMU İŞARETLENMEYENLER*', '⌛', groups.pending,
+        () => '⚠️ Durum: Yoklama kaydı henüz girilmedi', '   — İşaretlenmemiş personel yok.'),
+      '',
+      line,
+      '📌 *Bilgilendirme:* Giriş saatleri personel takip sistemindeki kayıtlardan alınmıştır. Henüz işaretlenmeyen personel, gelmedi olarak değerlendirilmemiştir.',
+      '',
+      '🏢 *ORSA OTO*',
+      '⚙️ Günlük Personel Takip Sistemi',
+      line
+    ].join('\n');
 
-    const fileName = 'ORSA-OTO-Personel-' + reportDate + '.png';
-    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
-    if (!blob) { alert('Personel raporu görseli oluşturulamadı.'); return; }
-    const file = new File([blob], fileName, {type:'image/png'});
-    const shareText = 'ORSA OTO günlük personel durum raporu - ' + dateLabel;
-    if (button) { button.disabled = true; button.textContent = '⏳ Hazırlanıyor...'; }
-
+    const phone = '905428040403';
+    const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+    if (button) {
+      button.disabled = true;
+      button.textContent = '⏳ WhatsApp açılıyor...';
+    }
     try {
-      if (navigator.share && navigator.canShare && navigator.canShare({files:[file]})) {
-        await navigator.share({title:'ORSA OTO Günlük Personel Raporu', text:shareText, files:[file]});
-      } else {
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a'); a.href = url; a.download = fileName;
-        document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 15000);
-        const phone = '905428040403';
-        const waText = encodeURIComponent(shareText + '\nRapor görseli indirildi. Lütfen WhatsApp sohbetine ekleyin.');
-        window.open('https://wa.me/' + phone + '?text=' + waText, '_blank', 'noopener');
-        alert('Rapor görseli indirildi ve yönetici WhatsApp sohbeti açıldı. Görseli sohbet ekranına ekleyip gönderebilirsiniz.');
+      const whatsappWindow = window.open(whatsappUrl, '_blank');
+      if (!whatsappWindow) {
+        // Açılır pencere engellenirse aynı sekmede WhatsApp bağlantısını aç.
+        window.location.href = whatsappUrl;
       }
-    } catch (err) {
-      if (err && err.name !== 'AbortError') {
-        console.error('Günlük personel raporu paylaşımı:', err);
-        alert('Paylaşım açılamadı. Raporu tekrar deneyin.');
-      }
+    } catch (error) {
+      console.error('Günlük personel raporu WhatsApp bağlantısı:', error);
+      alert('WhatsApp açılamadı. Lütfen tekrar deneyin.');
     } finally {
-      if (button) { button.disabled = false; button.textContent = '📲 Yöneticiye Gönder'; }
+      if (button) {
+        setTimeout(() => {
+          button.disabled = false;
+          button.textContent = '📲 Yöneticiye Gönder';
+        }, 1200);
+      }
     }
   };
 </script>
